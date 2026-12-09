@@ -1,0 +1,328 @@
+[
+  {
+    "uuid": "stage",
+    "name": "Stage",
+    "type": "stageselect",
+    "optional": false,
+    "position": 0,
+    "data": [
+      {
+        "label": "Awaiting owner information",
+        "uuid": "FEwAxC9uhNjBAzT9P",
+        "color": "#faac28"
+      },
+      {
+        "label": "Corrections needed",
+        "uuid": "jRZHCZMAe49FBMQt9",
+        "color": "#f13919"
+      },
+      {
+        "label": "Ready for review",
+        "uuid": "SmmN27Y5tocgPBYK9",
+        "color": "#3784e8"
+      },
+      {
+        "label": "Onboarded",
+        "uuid": "WfhuySq7kYsCeryEo",
+        "color": "#43b61e",
+        "type": "closed"
+      },
+      {
+        "label": "Canceled",
+        "uuid": "ker3kY2AMkRR8v3jn",
+        "color": "#838b95",
+        "type": "closed"
+      }
+    ]
+  },
+  {
+    "uuid": "ownerPrimaryContact",
+    "name": "Primary owner contact",
+    "type": "person",
+    "optional": true,
+    "pinned": true,
+    "position": 1,
+    "startCard": true
+  },
+  {
+    "uuid": "ownerAdditionalContacts",
+    "name": "Additional owner contacts",
+    "type": "persons",
+    "optional": true,
+    "pinned": false,
+    "position": 2
+  },
+  {
+    "uuid": "ownerLegalName",
+    "name": "Legal owner or entity name",
+    "type": "string",
+    "optional": true,
+    "pinned": true,
+    "position": 3,
+    "startCard": true
+  },
+  {
+    "uuid": "ownerMailingAddress",
+    "name": "Owner mailing address",
+    "type": "address",
+    "optional": true,
+    "pinned": false,
+    "position": 4
+  },
+  {
+    "uuid": "ownerRelationship",
+    "name": "Owner relationship",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 5,
+    "data": [
+      {
+        "label": "Needs review",
+        "uuid": "Js6hKPRDYyYMcPDsc"
+      },
+      {
+        "label": "New entity",
+        "uuid": "SrPkWK33MkGEvw9dW"
+      },
+      {
+        "label": "Existing entity",
+        "uuid": "XqDim9wzp2vp6wqi8"
+      }
+    ]
+  },
+  {
+    "uuid": "entityConfirmedAt",
+    "name": "Legal entity confirmed at",
+    "type": "datetime-local",
+    "optional": true,
+    "pinned": false,
+    "position": 6
+  },
+  {
+    "uuid": "msaSignStatus",
+    "name": "Management agreement signature status",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 7,
+    "data": [
+      {
+        "label": "Not sent",
+        "uuid": "Yv2aC4eotKjHchS8w"
+      },
+      {
+        "label": "Sent",
+        "uuid": "dXejZXHuZnpjuDCdc"
+      },
+      {
+        "label": "Partially signed",
+        "uuid": "ZTxW8SHop8tkLitdY"
+      },
+      {
+        "label": "Fully signed",
+        "uuid": "4PBEqomDQZY6NZwu9"
+      },
+      {
+        "label": "Declined",
+        "uuid": "xGfbqLjXSQkCQMkX5"
+      }
+    ]
+  },
+  {
+    "uuid": "managementAgreement",
+    "name": "Management agreement",
+    "type": "file",
+    "optional": true,
+    "pinned": false,
+    "position": 8
+  },
+  {
+    "uuid": "ownerIntakeSubmittedAt",
+    "name": "Owner intake submitted at",
+    "type": "datetime-local",
+    "optional": true,
+    "pinned": false,
+    "position": 9
+  },
+  {
+    "uuid": "ownerIntakeResolvedAt",
+    "name": "Owner corrections resolved at",
+    "type": "datetime-local",
+    "optional": true,
+    "pinned": false,
+    "position": 10
+  },
+  {
+    "uuid": "ownerIntakeCorrections",
+    "name": "Owner intake corrections",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 11
+  },
+  {
+    "uuid": "ownerPortalFollowUps",
+    "name": "Owner portal follow-ups",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 12
+  },
+  {
+    "uuid": "w9Applicability",
+    "name": "W-9 applicability",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 13,
+    "data": [
+      {
+        "label": "Required",
+        "uuid": "QioHaKG2TGagwkKfa"
+      },
+      {
+        "label": "Not required",
+        "uuid": "CbyjASJYdLB5aueHN"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "etTxk4zvisCS7LuBo"
+      }
+    ]
+  },
+  {
+    "uuid": "w9ReviewStatus",
+    "name": "W-9 review status",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 14,
+    "data": [
+      {
+        "label": "Not received",
+        "uuid": "tByAsSRPTkw5cPjDR"
+      },
+      {
+        "label": "Received",
+        "uuid": "7Mo5Tisz92cGLnhFL"
+      },
+      {
+        "label": "Needs correction",
+        "uuid": "bAR5PktfPGifXvHMr"
+      },
+      {
+        "label": "Accepted",
+        "uuid": "rTzNPniybvrEY86Xp"
+      }
+    ]
+  },
+  {
+    "uuid": "w9ExistingCopy",
+    "name": "W-9 existing copy",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 15,
+    "data": [
+      {
+        "label": "On file",
+        "uuid": "tRfRtzm8Xvgn8pBgr"
+      },
+      {
+        "label": "Not on file",
+        "uuid": "WHWSbQvG6kkwm27y8"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "HwDD2JgPYMexx9CWs"
+      }
+    ]
+  },
+  {
+    "uuid": "w9File",
+    "name": "W-9 document",
+    "type": "file",
+    "optional": true,
+    "pinned": false,
+    "position": 16
+  },
+  {
+    "uuid": "r5Applicability",
+    "name": "R5 applicability",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 17,
+    "data": [
+      {
+        "label": "Required",
+        "uuid": "ybYDkSrmuQSbeoP6o"
+      },
+      {
+        "label": "Not required",
+        "uuid": "AXsjPQRYto3o9i696"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "QJA4BZFRErZKxqrNj"
+      }
+    ]
+  },
+  {
+    "uuid": "r5ReviewStatus",
+    "name": "R5 review status",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 18,
+    "data": [
+      {
+        "label": "Not received",
+        "uuid": "9oqnSFrwDNDw5ZXzb"
+      },
+      {
+        "label": "Received",
+        "uuid": "7vSmp4J62wEu2L3Km"
+      },
+      {
+        "label": "Needs correction",
+        "uuid": "xNcMf9xqgeDfXSPi2"
+      },
+      {
+        "label": "Accepted",
+        "uuid": "8JWNo3jCwLvMbaTt2"
+      }
+    ]
+  },
+  {
+    "uuid": "r5ExistingCopy",
+    "name": "R5 existing copy",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 19,
+    "data": [
+      {
+        "label": "On file",
+        "uuid": "N8222QTvRj2PECw7h"
+      },
+      {
+        "label": "Not on file",
+        "uuid": "xRqtxTgzLeD7LXQ4X"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "39n3eLuWXhGpSq9HB"
+      }
+    ]
+  },
+  {
+    "uuid": "r5File",
+    "name": "R5 document",
+    "type": "file",
+    "optional": true,
+    "pinned": false,
+    "position": 20
+  }
+]

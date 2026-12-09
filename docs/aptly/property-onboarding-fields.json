@@ -1,0 +1,519 @@
+[
+  {
+    "uuid": "stage",
+    "name": "Stage",
+    "type": "stageselect",
+    "optional": false,
+    "position": 0,
+    "data": [
+      {
+        "label": "Awaiting property information",
+        "uuid": "3iYfgrHwCHWwJd6Wp",
+        "color": "#faac28"
+      },
+      {
+        "label": "Corrections needed",
+        "uuid": "uz2KHHqL6JThm7sm7",
+        "color": "#f13919"
+      },
+      {
+        "label": "Ready for review",
+        "uuid": "KEYtw8dq9L3QNc6qh",
+        "color": "#3784e8"
+      },
+      {
+        "label": "Onboarded",
+        "uuid": "mkziphPnLH2z435Bd",
+        "color": "#43b61e",
+        "type": "closed"
+      },
+      {
+        "label": "Canceled",
+        "uuid": "63CcqAHnfuBE3JjFF",
+        "color": "#838b95",
+        "type": "closed"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAddress",
+    "name": "Property address",
+    "type": "address",
+    "optional": true,
+    "pinned": true,
+    "position": 1,
+    "startCard": true
+  },
+  {
+    "uuid": "propertySquareFootage",
+    "name": "Square footage",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 2
+  },
+  {
+    "uuid": "propertyBedrooms",
+    "name": "Bedrooms",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 3
+  },
+  {
+    "uuid": "propertyFullBathrooms",
+    "name": "Full bathrooms",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 4
+  },
+  {
+    "uuid": "propertyHalfBathrooms",
+    "name": "Half bathrooms",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 5
+  },
+  {
+    "uuid": "propertyBefore1978",
+    "name": "Built before 1978?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 6,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "vhYipqtbipQJNppwW"
+      },
+      {
+        "label": "No",
+        "uuid": "dgumJitFsxpQCXEvr"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "aCwD9N6oarMSqJKLp"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyOccupancy",
+    "name": "Current occupancy",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 7,
+    "data": [
+      {
+        "label": "Owner occupied",
+        "uuid": "Cq24RNQ2estEdHBdw"
+      },
+      {
+        "label": "Vacant",
+        "uuid": "h7KExJCXehsGYG6kh"
+      },
+      {
+        "label": "Tenant occupied",
+        "uuid": "6km7ckQBFMDWZq7KR"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyMoveOutDate",
+    "name": "Expected move-out date",
+    "type": "date",
+    "optional": true,
+    "pinned": false,
+    "position": 8
+  },
+  {
+    "uuid": "inspectionOwnerAttending",
+    "name": "Will you attend the inspection?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 9,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "ouagmy6YhbjiWgAiy"
+      },
+      {
+        "label": "No",
+        "uuid": "kxWvrwCtnSmu4Xygd"
+      }
+    ]
+  },
+  {
+    "uuid": "inspectionAccessRequirements",
+    "name": "Access instructions for the team",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 10
+  },
+  {
+    "uuid": "inspectionAlarmPresent",
+    "name": "Is there an alarm?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 11,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "7BQ3sZiY5KFHz76Nc"
+      },
+      {
+        "label": "No",
+        "uuid": "KvKnGEuq2pabTRsJz"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "iTYipKQGh3JjscP2A"
+      }
+    ]
+  },
+  {
+    "uuid": "inspectionAlarmOff",
+    "name": "Can the alarm be switched off for the inspection?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 12,
+    "data": [
+      {
+        "label": "Confirmed",
+        "uuid": "GkLpK9KgPohZWzNAv"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "W4oKdN7s4YamLJ2Ga"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "jF5EDNhPYF4T2QguP"
+      }
+    ]
+  },
+  {
+    "uuid": "inspectionGatedCommunity",
+    "name": "Is the property in a gated community?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 13,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "5aWpbRDsDTg7NS6Fa"
+      },
+      {
+        "label": "No",
+        "uuid": "Zt47CMBYa2cr44K53"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "HhmA5Dtsar4JpN93E"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyElectricityProvider",
+    "name": "Electricity provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 14
+  },
+  {
+    "uuid": "propertyGasProvider",
+    "name": "Gas provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 15
+  },
+  {
+    "uuid": "propertyWaterProvider",
+    "name": "Water provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 16
+  },
+  {
+    "uuid": "propertySewerProvider",
+    "name": "Sewer provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 17
+  },
+  {
+    "uuid": "propertyTrashProvider",
+    "name": "Trash provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 18
+  },
+  {
+    "uuid": "propertyLawnCare",
+    "name": "Who handles lawn care?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 19,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "gBJbG62dtw3ypLAsm"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "pEwJy4YDBB4z9dvEP"
+      },
+      {
+        "label": "Other",
+        "uuid": "qMaFeWvcZA8yr55op"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "7sQJSoqm8igXzaZir"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyLawnCareDetails",
+    "name": "Lawn care details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 20
+  },
+  {
+    "uuid": "propertyAppliances",
+    "name": "Included appliances",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 21
+  },
+  {
+    "uuid": "propertyWarrantyDetails",
+    "name": "Warranty details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 22
+  },
+  {
+    "uuid": "propertyWarrantyFiles",
+    "name": "Warranty documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 23
+  },
+  {
+    "uuid": "propertyWaterShutoff",
+    "name": "Main water shutoff location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 24
+  },
+  {
+    "uuid": "propertyMailbox",
+    "name": "Mailbox location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 25
+  },
+  {
+    "uuid": "propertyParking",
+    "name": "Parking instructions",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 26
+  },
+  {
+    "uuid": "propertyHasAssociation",
+    "name": "Is there an HOA or condo association?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 27,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "6zWwDHuuvCHFjmfKr"
+      },
+      {
+        "label": "No",
+        "uuid": "z4BCASmyXxPjjM36h"
+      },
+      {
+        "label": "Unsure",
+        "uuid": "yZHwuxzzzdeovoLFg"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAssociationName",
+    "name": "Association name",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 28
+  },
+  {
+    "uuid": "propertyAssociationRules",
+    "name": "Rules and tenant or amenity requirements",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 29
+  },
+  {
+    "uuid": "propertyAssociationDocuments",
+    "name": "Association paperwork",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 30
+  },
+  {
+    "uuid": "propertyAssociationApprovalRequired",
+    "name": "Is rental approval required?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 31,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "BYHmJ7AwYSphiv6SJ"
+      },
+      {
+        "label": "No",
+        "uuid": "j35GZe4qQScw2E2Sg"
+      },
+      {
+        "label": "Unsure",
+        "uuid": "ezCzbWZTCK6bFowtG"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAssociationApprovalStatus",
+    "name": "Has rental approval been obtained?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 32,
+    "data": [
+      {
+        "label": "Obtained",
+        "uuid": "c6DJyctJYnoEYzj95"
+      },
+      {
+        "label": "Not started",
+        "uuid": "FWC9YHBqkJrQcs4rG"
+      },
+      {
+        "label": "Pending",
+        "uuid": "EPbtX2vHRysK3vFav"
+      },
+      {
+        "label": "Needs help",
+        "uuid": "6cDaYYyB5KC5aikLg"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAssociationApprovalEvidence",
+    "name": "Approval evidence",
+    "type": "file",
+    "optional": true,
+    "pinned": false,
+    "position": 33
+  },
+  {
+    "uuid": "propertyPricingQuestions",
+    "name": "Pricing question (optional)",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 34
+  },
+  {
+    "uuid": "propertyAssociationContact",
+    "name": "Association contact",
+    "type": "person",
+    "optional": true,
+    "pinned": false,
+    "position": 35
+  },
+  {
+    "uuid": "hoaContactName",
+    "name": "Proposed association contact name",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 36
+  },
+  {
+    "uuid": "hoaContactEmail",
+    "name": "Proposed association contact email",
+    "type": "email",
+    "optional": true,
+    "pinned": false,
+    "position": 37
+  },
+  {
+    "uuid": "hoaContactPhone",
+    "name": "Proposed association contact phone",
+    "type": "tel",
+    "optional": true,
+    "pinned": false,
+    "position": 38
+  },
+  {
+    "uuid": "propertyIntakeSubmittedAt",
+    "name": "Property intake submitted at",
+    "type": "datetime-local",
+    "optional": true,
+    "pinned": false,
+    "position": 39
+  },
+  {
+    "uuid": "propertyReviewCorrections",
+    "name": "Property review corrections",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 40
+  },
+  {
+    "uuid": "portalFollowUps",
+    "name": "Portal follow-ups",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 41
+  },
+  {
+    "uuid": "hoaContacts",
+    "name": "Association contacts",
+    "type": "persons",
+    "optional": true,
+    "pinned": false,
+    "position": 42
+  }
+]

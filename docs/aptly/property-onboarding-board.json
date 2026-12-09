@@ -1,0 +1,11 @@
+{
+  "uuid": "iaK4g9zZ2az7Ky6tt",
+  "name": "Property Onboarding",
+  "ownerBoardId": "iR26Sp874uyGEWF66",
+  "pendingRelationship": {
+    "name": "Owner Onboarding",
+    "type": "relatedAptlets",
+    "target": "iR26Sp874uyGEWF66"
+  },
+  "createdFields": 42
+}

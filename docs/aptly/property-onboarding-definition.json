@@ -1,0 +1,396 @@
+{
+  "name": "Property Onboarding",
+  "boardType": "ticket",
+  "stages": [
+    {
+      "label": "Awaiting property information",
+      "color": "#faac28"
+    },
+    {
+      "label": "Corrections needed",
+      "color": "#f13919"
+    },
+    {
+      "label": "Ready for review",
+      "color": "#3784e8"
+    },
+    {
+      "label": "Onboarded",
+      "color": "#43b61e",
+      "closed": true
+    },
+    {
+      "label": "Canceled",
+      "color": "#838b95",
+      "closed": true
+    }
+  ],
+  "fields": [
+    {
+      "uuid": "propertyAddress",
+      "name": "Property address",
+      "type": "address",
+      "pinned": true,
+      "startCard": true
+    },
+    {
+      "uuid": "propertySquareFootage",
+      "name": "Square footage",
+      "type": "number",
+      "optional": true
+    },
+    {
+      "uuid": "propertyBedrooms",
+      "name": "Bedrooms",
+      "type": "number",
+      "optional": true
+    },
+    {
+      "uuid": "propertyFullBathrooms",
+      "name": "Full bathrooms",
+      "type": "number",
+      "optional": true
+    },
+    {
+      "uuid": "propertyHalfBathrooms",
+      "name": "Half bathrooms",
+      "type": "number",
+      "optional": true
+    },
+    {
+      "uuid": "propertyBefore1978",
+      "name": "Built before 1978?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        },
+        {
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyOccupancy",
+      "name": "Current occupancy",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Owner occupied"
+        },
+        {
+          "label": "Vacant"
+        },
+        {
+          "label": "Tenant occupied"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyMoveOutDate",
+      "name": "Expected move-out date",
+      "type": "date",
+      "optional": true
+    },
+    {
+      "uuid": "inspectionOwnerAttending",
+      "name": "Will you attend the inspection?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "uuid": "inspectionAccessRequirements",
+      "name": "Access instructions for the team",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "inspectionAlarmPresent",
+      "name": "Is there an alarm?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        },
+        {
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "uuid": "inspectionAlarmOff",
+      "name": "Can the alarm be switched off for the inspection?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Confirmed"
+        },
+        {
+          "label": "To confirm"
+        },
+        {
+          "label": "Not applicable"
+        }
+      ]
+    },
+    {
+      "uuid": "inspectionGatedCommunity",
+      "name": "Is the property in a gated community?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        },
+        {
+          "label": "Unknown"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyElectricityProvider",
+      "name": "Electricity provider",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyGasProvider",
+      "name": "Gas provider",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyWaterProvider",
+      "name": "Water provider",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertySewerProvider",
+      "name": "Sewer provider",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyTrashProvider",
+      "name": "Trash provider",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyLawnCare",
+      "name": "Who handles lawn care?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Tenant"
+        },
+        {
+          "label": "HOA or condo"
+        },
+        {
+          "label": "Other"
+        },
+        {
+          "label": "To confirm"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyLawnCareDetails",
+      "name": "Lawn care details",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "propertyAppliances",
+      "name": "Included appliances",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "propertyWarrantyDetails",
+      "name": "Warranty details",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "propertyWarrantyFiles",
+      "name": "Warranty documents",
+      "type": "files",
+      "optional": true
+    },
+    {
+      "uuid": "propertyWaterShutoff",
+      "name": "Main water shutoff location",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyMailbox",
+      "name": "Mailbox location",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyParking",
+      "name": "Parking instructions",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyHasAssociation",
+      "name": "Is there an HOA or condo association?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        },
+        {
+          "label": "Unsure"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyAssociationName",
+      "name": "Association name",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "propertyAssociationRules",
+      "name": "Rules and tenant or amenity requirements",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "propertyAssociationDocuments",
+      "name": "Association paperwork",
+      "type": "files",
+      "optional": true
+    },
+    {
+      "uuid": "propertyAssociationApprovalRequired",
+      "name": "Is rental approval required?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        },
+        {
+          "label": "Unsure"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyAssociationApprovalStatus",
+      "name": "Has rental approval been obtained?",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Obtained"
+        },
+        {
+          "label": "Not started"
+        },
+        {
+          "label": "Pending"
+        },
+        {
+          "label": "Needs help"
+        }
+      ]
+    },
+    {
+      "uuid": "propertyAssociationApprovalEvidence",
+      "name": "Approval evidence",
+      "type": "file",
+      "optional": true
+    },
+    {
+      "uuid": "propertyPricingQuestions",
+      "name": "Pricing question (optional)",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "propertyAssociationContact",
+      "name": "Association contact",
+      "type": "person",
+      "optional": true
+    },
+    {
+      "uuid": "hoaContactName",
+      "name": "Proposed association contact name",
+      "type": "string",
+      "optional": true
+    },
+    {
+      "uuid": "hoaContactEmail",
+      "name": "Proposed association contact email",
+      "type": "email",
+      "optional": true
+    },
+    {
+      "uuid": "hoaContactPhone",
+      "name": "Proposed association contact phone",
+      "type": "tel",
+      "optional": true
+    },
+    {
+      "uuid": "propertyIntakeSubmittedAt",
+      "name": "Property intake submitted at",
+      "type": "datetime-local",
+      "optional": true
+    },
+    {
+      "uuid": "propertyReviewCorrections",
+      "name": "Property review corrections",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "portalFollowUps",
+      "name": "Portal follow-ups",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "hoaContacts",
+      "name": "Association contacts",
+      "type": "persons",
+      "optional": true
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "name": "Owner Onboarding",
+  "boardType": "ticket",
+  "stages": [
+    {
+      "label": "Awaiting owner information",
+      "color": "#faac28"
+    },
+    {
+      "label": "Corrections needed",
+      "color": "#f13919"
+    },
+    {
+      "label": "Ready for review",
+      "color": "#3784e8"
+    },
+    {
+      "label": "Onboarded",
+      "color": "#43b61e",
+      "closed": true
+    },
+    {
+      "label": "Canceled",
+      "color": "#838b95",
+      "closed": true
+    }
+  ],
+  "fields": [
+    {
+      "uuid": "ownerPrimaryContact",
+      "name": "Primary owner contact",
+      "type": "person",
+      "optional": true,
+      "pinned": true,
+      "startCard": true
+    },
+    {
+      "uuid": "ownerAdditionalContacts",
+      "name": "Additional owner contacts",
+      "type": "persons",
+      "optional": true
+    },
+    {
+      "uuid": "ownerLegalName",
+      "name": "Legal owner or entity name",
+      "type": "string",
+      "optional": true,
+      "pinned": true,
+      "startCard": true
+    },
+    {
+      "uuid": "ownerMailingAddress",
+      "name": "Owner mailing address",
+      "type": "address",
+      "optional": true
+    },
+    {
+      "uuid": "ownerRelationship",
+      "name": "Owner relationship",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Needs review"
+        },
+        {
+          "label": "New entity"
+        },
+        {
+          "label": "Existing entity"
+        }
+      ]
+    },
+    {
+      "uuid": "entityConfirmedAt",
+      "name": "Legal entity confirmed at",
+      "type": "datetime-local",
+      "optional": true
+    },
+    {
+      "uuid": "msaSignStatus",
+      "name": "Management agreement signature status",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Not sent"
+        },
+        {
+          "label": "Sent"
+        },
+        {
+          "label": "Partially signed"
+        },
+        {
+          "label": "Fully signed"
+        },
+        {
+          "label": "Declined"
+        }
+      ]
+    },
+    {
+      "uuid": "managementAgreement",
+      "name": "Management agreement",
+      "type": "file",
+      "optional": true
+    },
+    {
+      "uuid": "ownerIntakeSubmittedAt",
+      "name": "Owner intake submitted at",
+      "type": "datetime-local",
+      "optional": true
+    },
+    {
+      "uuid": "ownerIntakeResolvedAt",
+      "name": "Owner corrections resolved at",
+      "type": "datetime-local",
+      "optional": true
+    },
+    {
+      "uuid": "ownerIntakeCorrections",
+      "name": "Owner intake corrections",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "ownerPortalFollowUps",
+      "name": "Owner portal follow-ups",
+      "type": "text",
+      "optional": true
+    },
+    {
+      "uuid": "w9Applicability",
+      "name": "W-9 applicability",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Required"
+        },
+        {
+          "label": "Not required"
+        },
+        {
+          "label": "To confirm"
+        }
+      ]
+    },
+    {
+      "uuid": "w9ReviewStatus",
+      "name": "W-9 review status",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Not received"
+        },
+        {
+          "label": "Received"
+        },
+        {
+          "label": "Needs correction"
+        },
+        {
+          "label": "Accepted"
+        }
+      ]
+    },
+    {
+      "uuid": "w9ExistingCopy",
+      "name": "W-9 existing copy",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "On file"
+        },
+        {
+          "label": "Not on file"
+        },
+        {
+          "label": "To confirm"
+        }
+      ]
+    },
+    {
+      "uuid": "w9File",
+      "name": "W-9 document",
+      "type": "file",
+      "optional": true
+    },
+    {
+      "uuid": "r5Applicability",
+      "name": "R5 applicability",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Required"
+        },
+        {
+          "label": "Not required"
+        },
+        {
+          "label": "To confirm"
+        }
+      ]
+    },
+    {
+      "uuid": "r5ReviewStatus",
+      "name": "R5 review status",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "Not received"
+        },
+        {
+          "label": "Received"
+        },
+        {
+          "label": "Needs correction"
+        },
+        {
+          "label": "Accepted"
+        }
+      ]
+    },
+    {
+      "uuid": "r5ExistingCopy",
+      "name": "R5 existing copy",
+      "type": "singleselect",
+      "optional": true,
+      "data": [
+        {
+          "label": "On file"
+        },
+        {
+          "label": "Not on file"
+        },
+        {
+          "label": "To confirm"
+        }
+      ]
+    },
+    {
+      "uuid": "r5File",
+      "name": "R5 document",
+      "type": "file",
+      "optional": true
+    }
+  ]
+}
