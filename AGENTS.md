@@ -32,3 +32,5 @@ via the GitHub Actions workflow already checked in at
 ## Aptly board setup preference
 
 When creating Aptly boards, finish setup by assigning a relevant icon, a visible background color, and the appropriate existing folder. Owner and property onboarding boards belong in Owner CRM. Verify these settings rather than leaving new boards in Other. If folder placement is unavailable through the API, use the Aptly UI when available.
+
+Group new board fields into logical sections and configure the staff-facing Start Card form. Hide tasks and unrelated system/review fields from initial creation. Do not copy customer-specific forms such as RedSail R5 into Peak’s workflow.

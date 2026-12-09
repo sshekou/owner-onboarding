@@ -33,7 +33,11 @@
         "color": "#838b95",
         "type": "closed"
       }
-    ]
+    ],
+    "startCard": false,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerPrimaryContact",
@@ -42,7 +46,9 @@
     "optional": true,
     "pinned": true,
     "position": 1,
-    "startCard": true
+    "startCard": true,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerAdditionalContacts",
@@ -50,7 +56,10 @@
     "type": "persons",
     "optional": true,
     "pinned": false,
-    "position": 2
+    "position": 2,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerLegalName",
@@ -59,7 +68,9 @@
     "optional": true,
     "pinned": true,
     "position": 3,
-    "startCard": true
+    "startCard": true,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerMailingAddress",
@@ -67,7 +78,10 @@
     "type": "address",
     "optional": true,
     "pinned": false,
-    "position": 4
+    "position": 4,
+    "startCard": true,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerRelationship",
@@ -89,7 +103,11 @@
         "label": "Existing entity",
         "uuid": "XqDim9wzp2vp6wqi8"
       }
-    ]
+    ],
+    "startCard": true,
+    "reference": false,
+    "needsTypeformQuestion": false,
+    "defaultValue": "Needs review"
   },
   {
     "uuid": "entityConfirmedAt",
@@ -97,7 +115,10 @@
     "type": "datetime-local",
     "optional": true,
     "pinned": false,
-    "position": 6
+    "position": 6,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "msaSignStatus",
@@ -127,7 +148,10 @@
         "label": "Declined",
         "uuid": "xGfbqLjXSQkCQMkX5"
       }
-    ]
+    ],
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "managementAgreement",
@@ -135,7 +159,10 @@
     "type": "file",
     "optional": true,
     "pinned": false,
-    "position": 8
+    "position": 8,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerIntakeSubmittedAt",
@@ -143,7 +170,10 @@
     "type": "datetime-local",
     "optional": true,
     "pinned": false,
-    "position": 9
+    "position": 9,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerIntakeResolvedAt",
@@ -151,7 +181,10 @@
     "type": "datetime-local",
     "optional": true,
     "pinned": false,
-    "position": 10
+    "position": 10,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerIntakeCorrections",
@@ -159,7 +192,10 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 11
+    "position": 11,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "ownerPortalFollowUps",
@@ -167,7 +203,10 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 12
+    "position": 12,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "w9Applicability",
@@ -189,7 +228,10 @@
         "label": "To confirm",
         "uuid": "etTxk4zvisCS7LuBo"
       }
-    ]
+    ],
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "w9ReviewStatus",
@@ -215,7 +257,10 @@
         "label": "Accepted",
         "uuid": "rTzNPniybvrEY86Xp"
       }
-    ]
+    ],
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "w9ExistingCopy",
@@ -237,7 +282,10 @@
         "label": "To confirm",
         "uuid": "HwDD2JgPYMexx9CWs"
       }
-    ]
+    ],
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "w9File",
@@ -245,84 +293,210 @@
     "type": "file",
     "optional": true,
     "pinned": false,
-    "position": 16
+    "position": 16,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
-    "uuid": "r5Applicability",
-    "name": "R5 applicability",
+    "uuid": "ownerPaymentMethod",
+    "name": "Owner payment method",
     "type": "singleselect",
     "optional": true,
     "pinned": false,
     "position": 17,
+    "startCard": false,
     "data": [
       {
-        "label": "Required",
-        "uuid": "ybYDkSrmuQSbeoP6o"
-      },
-      {
-        "label": "Not required",
-        "uuid": "AXsjPQRYto3o9i696"
-      },
-      {
         "label": "To confirm",
-        "uuid": "QJA4BZFRErZKxqrNj"
+        "uuid": "PhFzGMKoqgiAoL8ML"
+      },
+      {
+        "label": "ACH",
+        "uuid": "Wy6FN8Lk9EoDr6Y4D"
+      },
+      {
+        "label": "Check",
+        "uuid": "RwZsoGzZRs7ePxD2S"
+      },
+      {
+        "label": "Other",
+        "uuid": "A7ukEsdZkZxTsWkdL"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
-    "uuid": "r5ReviewStatus",
-    "name": "R5 review status",
+    "uuid": "achAuthorizationStatus",
+    "name": "ACH authorization status",
     "type": "singleselect",
     "optional": true,
     "pinned": false,
     "position": 18,
+    "startCard": false,
     "data": [
       {
-        "label": "Not received",
-        "uuid": "9oqnSFrwDNDw5ZXzb"
+        "label": "Not requested",
+        "uuid": "cjCNFnjo8L6py6jp6"
+      },
+      {
+        "label": "Requested",
+        "uuid": "FHGgJKm7Rd7ZrjciP"
       },
       {
         "label": "Received",
-        "uuid": "7vSmp4J62wEu2L3Km"
+        "uuid": "dJo42cf6wMeg7WJ27"
       },
       {
         "label": "Needs correction",
-        "uuid": "xNcMf9xqgeDfXSPi2"
+        "uuid": "ENYoFB4pb4KR7EMwo"
       },
       {
-        "label": "Accepted",
-        "uuid": "8JWNo3jCwLvMbaTt2"
+        "label": "Approved",
+        "uuid": "AGPDtCL8JJic6mfrJ"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
-    "uuid": "r5ExistingCopy",
-    "name": "R5 existing copy",
-    "type": "singleselect",
+    "uuid": "achAuthorizationReceivedAt",
+    "name": "ACH authorization received at",
+    "type": "datetime-local",
     "optional": true,
     "pinned": false,
     "position": 19,
-    "data": [
-      {
-        "label": "On file",
-        "uuid": "N8222QTvRj2PECw7h"
-      },
-      {
-        "label": "Not on file",
-        "uuid": "xRqtxTgzLeD7LXQ4X"
-      },
-      {
-        "label": "To confirm",
-        "uuid": "39n3eLuWXhGpSq9HB"
-      }
-    ]
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
-    "uuid": "r5File",
-    "name": "R5 document",
-    "type": "file",
+    "uuid": "achAuthorizationReviewedBy",
+    "name": "ACH authorization reviewed by",
+    "type": "user",
     "optional": true,
     "pinned": false,
-    "position": 20
+    "position": 20,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "ownerPaymentSetupStatus",
+    "name": "Payment setup status",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 21,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Not started",
+        "uuid": "pHv2itsZeJct4Xxf6"
+      },
+      {
+        "label": "Waiting for authorization",
+        "uuid": "eKdHncKRadS3ddQJH"
+      },
+      {
+        "label": "Needs attention",
+        "uuid": "JLTcDxnenSxYzbqmA"
+      },
+      {
+        "label": "Ready for payments",
+        "uuid": "3tDsCWEin6CrTAGhR"
+      }
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "ownerPaymentSetupNotes",
+    "name": "Payment setup follow-up notes",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 22,
+    "startCard": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "tags",
+    "name": "Tags",
+    "type": "tags",
+    "default": true,
+    "position": 3,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "checklist",
+    "name": "Tasks",
+    "type": "checkboxlist",
+    "default": true,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "lastAction",
+    "name": "Last Action",
+    "tooltip": "Last action taken on the card. Will be auto-updated by outgoing activity, but can also be manually set.",
+    "type": "singleselect",
+    "data": [
+      {
+        "label": "Email",
+        "uuid": "email"
+      },
+      {
+        "label": "SMS",
+        "uuid": "sms"
+      },
+      {
+        "label": "Call",
+        "uuid": "voice"
+      },
+      {
+        "label": "Walk-In",
+        "uuid": "walkin"
+      }
+    ],
+    "position": 10,
+    "default": false,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "files",
+    "name": "Files",
+    "type": "files",
+    "default": true,
+    "position": 18,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "dueAt",
+    "name": "Due At",
+    "type": "date",
+    "default": true,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   }
 ]

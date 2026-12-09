@@ -4,7 +4,7 @@ Created and verified December 9, 2026 using Peak Properties’ Doppler `prd` cre
 
 | Board | Board ID | Custom fields |
 | --- | --- | --- |
-| Owner Onboarding | `iR26Sp874uyGEWF66` | 20 |
+| Owner Onboarding | `iR26Sp874uyGEWF66` | 22 |
 | Property Onboarding | `iaK4g9zZ2az7Ky6tt` | 42 |
 
 Each board also has a Stage field with five stages. The original combined board `kxntc7pGLhv43drMA` and its records were not modified. No automations, test contacts, or onboarding cards were created.
@@ -59,10 +59,6 @@ Field keys match the original portal mapping where used. All custom fields are o
 | W-9 review status | `w9ReviewStatus` | singleselect — Not received; Received; Needs correction; Accepted |
 | W-9 existing copy | `w9ExistingCopy` | singleselect — On file; Not on file; To confirm |
 | W-9 document | `w9File` | file |
-| R5 applicability | `r5Applicability` | singleselect — Required; Not required; To confirm |
-| R5 review status | `r5ReviewStatus` | singleselect — Not received; Received; Needs correction; Accepted |
-| R5 existing copy | `r5ExistingCopy` | singleselect — On file; Not on file; To confirm |
-| R5 document | `r5File` | file |
 
 ### Property Onboarding
 
@@ -111,10 +107,19 @@ Field keys match the original portal mapping where used. All custom fields are o
 | Portal follow-ups | `portalFollowUps` | text |
 | Association contacts | `hoaContacts` | persons |
 
-`hoaContacts` is the multiple-contact field used by the original form mapping. `propertyAssociationContact` is available as an optional primary association contact; it does not replace `hoaContacts`. W-9/R5 fields preserve the original document-review schema; their applicability can be set by Peak staff.
+`hoaContacts` is the multiple-contact field used by the original form mapping. `propertyAssociationContact` is available as an optional primary association contact; it does not replace `hoaContacts`. W-9 review fields are retained; the inherited R5 fields and section were removed at the user’s request.
 
 Source: https://docs.getaptly.com/api-reference/boards/create-a-board and https://docs.getaptly.com/api-reference/board/add-a-field.
 
 ## Icons, colors, and folder
 
 Owner Onboarding: `fa-solid fa-user-check`, purple `#7c3aed`. Property Onboarding: `fa-solid fa-house-chimney`, blue `#1095e7`. Both icon/color values were saved and read back through the API. Target folder: Owner CRM. Folder placement was not confirmed; browser interaction paused when apparent user input appeared in the folder picker.
+
+## Owner board organization and staff entry form
+
+The owner board has five groups: Owner details; Entity and management agreement; Onboarding review; W-9 documents; Payment setup and ACH authorization. All 22 custom fields are assigned to these groups.
+
+The start card shows legal owner/entity name, primary owner contact, owner relationship (default Needs review), and optional owner mailing address, in that order. Aptly’s standard card title remains. Tasks, tags, last action, general file uploads, due date, and review-only custom fields are hidden from initial creation. System-field visibility required the Aptly Start Card UI; these fields were absent from the original configuration-fields API.
+
+Payment setup tracks owner payment method, ACH authorization status (Not requested, Requested, Received, Needs correction, Approved), receipt date/time, reviewer, overall payment readiness, and follow-up notes. The separately collected ACH form remains the place for bank details; this board tracks its receipt and review. No automated payment or external-form integration was added.
+

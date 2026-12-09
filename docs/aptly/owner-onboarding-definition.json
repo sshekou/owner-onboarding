@@ -38,7 +38,8 @@
       "uuid": "ownerAdditionalContacts",
       "name": "Additional owner contacts",
       "type": "persons",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "ownerLegalName",
@@ -52,7 +53,8 @@
       "uuid": "ownerMailingAddress",
       "name": "Owner mailing address",
       "type": "address",
-      "optional": true
+      "optional": true,
+      "startCard": true
     },
     {
       "uuid": "ownerRelationship",
@@ -69,13 +71,16 @@
         {
           "label": "Existing entity"
         }
-      ]
+      ],
+      "startCard": true,
+      "defaultValue": "Needs review"
     },
     {
       "uuid": "entityConfirmedAt",
       "name": "Legal entity confirmed at",
       "type": "datetime-local",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "msaSignStatus",
@@ -98,37 +103,43 @@
         {
           "label": "Declined"
         }
-      ]
+      ],
+      "startCard": false
     },
     {
       "uuid": "managementAgreement",
       "name": "Management agreement",
       "type": "file",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "ownerIntakeSubmittedAt",
       "name": "Owner intake submitted at",
       "type": "datetime-local",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "ownerIntakeResolvedAt",
       "name": "Owner corrections resolved at",
       "type": "datetime-local",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "ownerIntakeCorrections",
       "name": "Owner intake corrections",
       "type": "text",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "ownerPortalFollowUps",
       "name": "Owner portal follow-ups",
       "type": "text",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
       "uuid": "w9Applicability",
@@ -145,7 +156,8 @@
         {
           "label": "To confirm"
         }
-      ]
+      ],
+      "startCard": false
     },
     {
       "uuid": "w9ReviewStatus",
@@ -165,7 +177,8 @@
         {
           "label": "Accepted"
         }
-      ]
+      ],
+      "startCard": false
     },
     {
       "uuid": "w9ExistingCopy",
@@ -182,39 +195,49 @@
         {
           "label": "To confirm"
         }
-      ]
+      ],
+      "startCard": false
     },
     {
       "uuid": "w9File",
       "name": "W-9 document",
       "type": "file",
-      "optional": true
+      "optional": true,
+      "startCard": false
     },
     {
-      "uuid": "r5Applicability",
-      "name": "R5 applicability",
+      "uuid": "ownerPaymentMethod",
+      "name": "Owner payment method",
       "type": "singleselect",
       "optional": true,
+      "startCard": false,
       "data": [
         {
-          "label": "Required"
-        },
-        {
-          "label": "Not required"
-        },
-        {
           "label": "To confirm"
+        },
+        {
+          "label": "ACH"
+        },
+        {
+          "label": "Check"
+        },
+        {
+          "label": "Other"
         }
       ]
     },
     {
-      "uuid": "r5ReviewStatus",
-      "name": "R5 review status",
+      "uuid": "achAuthorizationStatus",
+      "name": "ACH authorization status",
       "type": "singleselect",
       "optional": true,
+      "startCard": false,
       "data": [
         {
-          "label": "Not received"
+          "label": "Not requested"
+        },
+        {
+          "label": "Requested"
         },
         {
           "label": "Received"
@@ -223,32 +246,51 @@
           "label": "Needs correction"
         },
         {
-          "label": "Accepted"
+          "label": "Approved"
         }
       ]
     },
     {
-      "uuid": "r5ExistingCopy",
-      "name": "R5 existing copy",
+      "uuid": "achAuthorizationReceivedAt",
+      "name": "ACH authorization received at",
+      "type": "datetime-local",
+      "optional": true,
+      "startCard": false
+    },
+    {
+      "uuid": "achAuthorizationReviewedBy",
+      "name": "ACH authorization reviewed by",
+      "type": "user",
+      "optional": true,
+      "startCard": false
+    },
+    {
+      "uuid": "ownerPaymentSetupStatus",
+      "name": "Payment setup status",
       "type": "singleselect",
       "optional": true,
+      "startCard": false,
       "data": [
         {
-          "label": "On file"
+          "label": "Not started"
         },
         {
-          "label": "Not on file"
+          "label": "Waiting for authorization"
         },
         {
-          "label": "To confirm"
+          "label": "Needs attention"
+        },
+        {
+          "label": "Ready for payments"
         }
       ]
     },
     {
-      "uuid": "r5File",
-      "name": "R5 document",
-      "type": "file",
-      "optional": true
+      "uuid": "ownerPaymentSetupNotes",
+      "name": "Payment setup follow-up notes",
+      "type": "text",
+      "optional": true,
+      "startCard": false
     }
   ]
 }
