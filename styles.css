@@ -49,7 +49,7 @@ svg { vertical-align: middle; flex: 0 0 auto; }
 
 .auth-layout { min-height: calc(100dvh - 148px); display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
 .welcome-photo { display: flex; align-items: flex-end; position: relative; isolation: isolate; min-height: 610px; background: #312521; color: #fff; overflow: hidden; }
-.welcome-photo::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #291a1400 33%, #24171344 56%, #201513f5 100%), url("/assets/welcome-home.jpg") center 55%/cover; }
+.welcome-photo::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, #291a1400 33%, #24171344 56%, #201513f5 100%), url("/assets/flatirons-hero.jpg") 66% 50%/cover; }
 .welcome-copy { margin: clamp(27px, 5.5vw, 84px); max-width: 515px; }
 .welcome-copy::before { content: ""; display: block; width: 38px; height: 3px; background: #f28b83; margin-bottom: 21px; }
 .welcome-copy h2 { font: 400 clamp(2.4rem, 4.4vw, 4.25rem)/1.02 Georgia, serif; letter-spacing: -.052em; }
@@ -168,7 +168,7 @@ body[data-accessibility-mode="high"] .brand img { background: #fff; }
   .help-link span { display: none; }
   .auth-layout { display: flex; flex-direction: column; }
   .welcome-photo { min-height: 205px; background-size: cover; }
-  .welcome-photo::before { background-position: center, center 58%; }
+  .welcome-photo::before { background-position: center, 66% 50%; }
   .welcome-copy { margin: 23px; }
   .welcome-copy::before { margin-bottom: 9px; width: 30px; }
   .welcome-copy h2 { max-width: 300px; font-size: 2.15rem; }
