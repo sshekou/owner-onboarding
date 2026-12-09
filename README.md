@@ -1,3 +1,5 @@
+> Current owner intake: the portal creates/resumes cards on the new **Owner Onboarding** board and maps owner form submissions to its typed fields. Property APIs remain on the legacy combined board until the separate property phase is wired. See the latest section in `docs/FUTUREBUILT-BUILD-PLAN.md`.
+
 # Peak Properties owner onboarding
 
 Static HTML/CSS/JavaScript with the existing Cloudflare Pages Functions backend.

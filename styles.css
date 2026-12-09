@@ -254,3 +254,5 @@ label.button { cursor: pointer; }
 
 .profile-portfolios { margin-top: 22px; padding: 18px; border-radius: 12px; background: #f6f6f8; }
 .profile-portfolios p, .profile-portfolios ul { margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
+
+.owner-review { display: grid; gap: 12px; margin: 18px 0; } .owner-review > div { display: flex; justify-content: space-between; gap: 20px; } .owner-review dd { margin: 0; color: var(--muted); }

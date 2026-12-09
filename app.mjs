@@ -1,4 +1,3 @@
-import { portalEntry } from './portal-entry.mjs';
 import { steps, validateStep, visibleGroups } from './schema.mjs';
 
 const main = document.querySelector('main');
@@ -266,7 +265,7 @@ function portalShell(section = 'properties') {
   main.innerHTML = `<div class="portal-layout"><aside class="portal-sidebar" aria-label="Owner portal">
     <div class="portal-brand"><img src="/assets/peak-logo.png" alt="Peak Properties"><span>Owner portal</span></div>
     <div class="portal-contact"><span class="owner-avatar" aria-hidden="true">${escape((profile.firstname?.[0] || profile.email[0]).toUpperCase())}${escape(profile.lastname?.[0] || '')}</span><strong>${escape(profile.name || 'Welcome, owner')}</strong><span>${escape(profile.email)}</span>${profile.phone ? `<span>${escape(profile.phone)}</span>` : ''}<small>Verified email</small></div>
-    <nav aria-label="Your account"><button type="button" data-action="profile" ${section === 'profile' ? 'aria-current="page"' : ''}>${icon('info', 20)} My Profile</button><button type="button" data-action="properties" ${section === 'properties' ? 'aria-current="page"' : ''}>${icon('home', 20)} My Properties</button></nav>
+    <nav aria-label="Your account">${ownerIntake ? `<button type="button" data-action="owner-onboarding" ${section === 'owner' ? 'aria-current="page"' : ''}>${icon('check',20)} Owner Onboarding</button>` : ''}<button type="button" data-action="profile" ${section === 'profile' ? 'aria-current="page"' : ''}>${icon('info', 20)} My Profile</button><button type="button" data-action="properties" ${section === 'properties' ? 'aria-current="page"' : ''}>${icon('home', 20)} My Properties</button></nav>
     <div class="portal-sidebar-bottom"><p>Here for you and your home.</p><a href="/help">Contact &amp; help</a><button type="button" class="text-button" data-action="portal-exit">Sign out</button></div>
   </aside></div>`;
   main.querySelector('.portal-layout').append(content);
@@ -302,17 +301,13 @@ async function renderProperties(focus = true) {
 async function showCases(next, focus = true) {
   await loadProfiles();
   cases = next;
-  if (!cases.length) {
-    let result = await api('owner-intake');
-    if (result.intake.status === 'available') result = await api('owner-intake/start', {});
-    if (result.intake.status === 'case') {
-      cases = (await api('cases')).cases;
-      if (!cases.length) throw new Error('Your onboarding is being prepared. Please refresh to continue.');
-    }
+  let result = await api('owner-intake');
+  if (result.intake.status === 'available') result = await api('owner-intake/start', {});
+  ownerIntake = result.intake;
+  if (result.intake.status === 'open' || result.intake.status === 'staff-link') {
+    renderOwnerIntake(result.intake, focus);
+    return;
   }
-  const entry = portalEntry(cases);
-  if (entry.screen === 'onboarding') return openCase(entry.caseId);
-  if (entry.screen === 'chooser') { route('/onboarding'); renderChooser(focus, entry.cases); return; }
   await renderProperties(focus);
 }
 
@@ -337,7 +332,8 @@ function renderOwnerIntake(intake, focus = true) {
     content = `${intake.corrections ? `<p class="notice info">${escape(intake.corrections)}</p>` : ''}
       <p class="muted">Verified email · ${escape(intake.email)}</p>
       <form id="owner-intake-form" class="flow-form" novalidate>
-        ${field('legalName', 'Legal owner or entity name', 200, true)}
+        <section class="section-card"><h2>Owner details</h2>${field('legalName', 'Legal owner or entity name', 200, true)}</section>
+        <section class="section-card"><h2>Primary contact</h2><div class="fields">${field('contactName', 'Full name', 200)}${field('contactPhone', 'Phone number (optional)', 40)}</div><p class="muted">Email: ${escape(intake.email)} · Verified</p></section>
         <section class="section-card">
           <h2>Mailing address (optional)</h2>
           <div class="fields">
@@ -348,6 +344,7 @@ function renderOwnerIntake(intake, focus = true) {
             ${field('mailingZip', 'Postal code', 30)}
           </div>
         </section>
+        <section class="section-card"><h2>Owner payments</h2><label for="owner-paymentMethod">Preferred payment method</label><select class="control" id="owner-paymentMethod" name="paymentMethod">${['To confirm', 'ACH', 'Check', 'Other'].map(value => `<option ${draft.paymentMethod === value ? 'selected' : ''}>${escape(value)}</option>`).join('')}</select><small class="field-error" id="owner-error-paymentMethod" hidden></small><p class="muted">Peak Properties will arrange payment setup separately. ACH authorization is collected through a separate form.</p></section>
         ${intake.draft.savedAt ? '<p class="muted" role="status">Draft saved.</p>' : ''}
         <div class="form-buttons">
           <button type="submit" class="button primary" data-owner-action="submit">Submit owner information ${icon('arrow')}</button>
@@ -357,7 +354,7 @@ function renderOwnerIntake(intake, focus = true) {
   } else if (intake.status === 'submitted') {
     title = intake.stage === 'Ready for review' ? 'Owner information received' : 'Owner onboarding';
     lead = intake.stage === 'Ready for review'
-      ? 'Your owner information is ready for Peak Properties to review.'
+      ? 'Your owner details have been saved. Peak Properties will review your setup. Property onboarding is the next step.'
       : 'Peak Properties is handling your owner onboarding. Contact Peak Properties if you have a question.';
   } else {
     title = 'No linked onboarding yet';
@@ -371,11 +368,14 @@ function renderOwnerIntake(intake, focus = true) {
     <p class="lead">${lead}</p>
     <p class="form-status" role="alert" tabindex="-1"></p>
     ${content}
+    ${intake.review ? `<section class="section-card"><h2>Setup progress</h2><dl class="owner-review">${[['Management agreement', intake.review.agreement], ['W-9 review', intake.review.w9], ['ACH authorization', intake.review.ach], ['Payment setup', intake.review.paymentSetup]].map(([label,value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><p class="muted">Peak Properties updates these statuses as your documents are received and reviewed.</p></section>` : ''}
     <div class="form-buttons">
+      ${intake.status === 'submitted' ? '<button type="button" class="button primary" data-action="properties">Go to My Properties</button>' : ''}
       <a class="button secondary" href="/help">Contact Peak Properties</a>
-      <button class="text-button" type="button" data-action="exit">Sign out</button>
+      <button class="text-button" type="button" data-action="portal-exit">Sign out</button>
     </div>
   </article>`;
+  portalShell('owner');
   if (focus) focusTitle();
 }
 
@@ -698,7 +698,8 @@ main.addEventListener('submit', event => {
       stage = 0;
       const resumeId = recovery?.id;
       cases = result.cases;
-      const match = resumeId && cases.find(item => item.id === resumeId);
+      const currentOwnerIntake = (await api('owner-intake')).intake;
+      const match = currentOwnerIntake.status === 'submitted' && resumeId && cases.find(item => item.id === resumeId);
       if (match) {
         await openCase(match.id);
         if (recovery?.id === state.engagement.id && !state.receipt) {
@@ -727,6 +728,7 @@ main.addEventListener('submit', event => {
     run(async () => {
       try {
         const result = await api('owner-intake/' + action, { answers: values, revision: ownerIntake.draft.revision });
+        if (action === 'submit') await loadProfiles();
         renderOwnerIntake(result.intake, action === 'submit');
         if (action === 'draft') status('Draft saved.', 'info', true);
       } catch (error) {
@@ -804,15 +806,20 @@ main.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || busy) return;
   const { action, key } = button.dataset;
-  if (action === 'profile' || action === 'properties' || action === 'portal-exit') {
+  if (action === 'profile' || action === 'properties' || action === 'portal-exit' || action === 'owner-onboarding') {
     run(async () => {
       if (mode === 'profile' && document.querySelector('#profile-form')?.dataset.dirty === 'true') {
         if (!window.confirm('Leave without saving your profile changes?')) return;
       }
+      if (mode === 'owner-intake' && ownerIntake?.status === 'open') {
+        const form = document.querySelector('#owner-intake-form');
+        if (form) ownerIntake = (await api('owner-intake/draft', { answers: Object.fromEntries(new FormData(form)), revision: ownerIntake.draft.revision })).intake;
+      }
       if (mode === 'wizard' && dirty && !state.receipt) await save(step);
       if (action === 'portal-exit') { await api('auth/exit', {}); exitScreen('You are signed out.', false); return; }
       route('/onboarding');
-      if (action === 'profile') {
+      if (action === 'owner-onboarding') { renderOwnerIntake((await api('owner-intake')).intake); }
+      else if (action === 'profile') {
         await loadProfiles();
         portfolios = (await api('profile/portfolios')).portfolios;
         renderProfile();

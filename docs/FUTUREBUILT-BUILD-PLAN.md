@@ -341,3 +341,16 @@ On sign-in or session restoration, load the verified contact's onboarding cards.
 When no card exists, reuse the contact found by verified email (create the contact only if absent), atomically claim intake creation, create the combined Owner / Property Onboarding card with that contact as Primary Owner, and open the existing six-step form. Resume the same card on retries. Drafts and submissions remain attached to this board. A completed/closed historical card must not trigger duplicate creation. Ambiguous multiple contacts still require staff linking.
 
 My Profile uses the same contact ID attached to Portfolios → Owners (`portfolio` board, `owners` persons field). Load and display only portfolios whose explicit Owners list contains a verified session contact, and recheck every returned result. Save profile edits to that existing contact so its portfolio association remains intact; do not create a second contact or write onboarding form answers to portfolio cards. Missing portfolio links must not block onboarding. Fetch portfolio context only when the user opens My Profile.
+
+
+## New Owner Onboarding board: live form mapping
+
+Owner intake now uses `APTLY_OWNER_BOARD_ID`, defaulting to Peak’s new Owner Onboarding board `iR26Sp874uyGEWF66`. The property case APIs still use the original combined board during this staged transition. The new Property Onboarding board `iaK4g9zZ2az7Ky6tt` is not yet connected to the portal.
+
+After sign-in, look up the verified contact’s owner card. Reuse a single existing explicitly linked owner card, or create one atomically when none exists. Open the owner form first for unfinished intakes. Preserve the same card and server-side draft on return visits. Use the new board ID in intake and draft keys so legacy combined-board drafts cannot be confused with owner-only drafts.
+
+Submission mapping: `legalName` → `ownerLegalName`; mailing inputs → `ownerMailingAddress`; `paymentMethod` → `ownerPaymentMethod`. The primary owner contact is bound server-side to the verified contact ID. Name and phone changes update that contact while preserving additional phone numbers and verified email. Set `ownerIntakeSubmittedAt` and stage `Ready for review`; a correction round also sets `ownerIntakeResolvedAt`. Draft saves stay in D1 until submission.
+
+Display agreement, W-9, ACH authorization, and payment setup status as read-only values from the card. Owners cannot mark ACH approved, mark an agreement signed, select a different primary contact, or change relationship classification through the form. Preserve staff notes and review fields. ACH authorization itself is collected separately. R5 is not part of Peak’s form.
+
+Owner completion shows a receipt with access to My Properties. The next property phase must link one owner onboarding card to many property onboarding cards, with a single owner-card relationship on each property intake. Do not silently remap old combined-board submissions or drafts.

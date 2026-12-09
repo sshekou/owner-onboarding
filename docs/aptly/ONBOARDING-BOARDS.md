@@ -123,3 +123,9 @@ The start card shows legal owner/entity name, primary owner contact, owner relat
 
 Payment setup tracks owner payment method, ACH authorization status (Not requested, Requested, Received, Needs correction, Approved), receipt date/time, reviewer, overall payment readiness, and follow-up notes. The separately collected ACH form remains the place for bank details; this board tracks its receipt and review. No automated payment or external-form integration was added.
 
+
+## Property field organization
+
+All 42 property custom fields are assigned to seven groups: Property details; Inspection and access; Utilities; Home features and maintenance; Association details and contacts; Property documents; Submission and review. The Stage field remains outside these groups. The intended relationship is one Owner Onboarding card to multiple Property Onboarding cards; the relationship field still needs to be created and mapped.
+
+The owner portal now writes owner intake to the new Owner Onboarding board. Property case APIs still target the original combined board pending the separate property integration.

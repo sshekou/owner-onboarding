@@ -1,0 +1,114 @@
+[
+  {
+    "uuid": "0974d17253c54b379439c8743fcf8ba5",
+    "name": "Property details",
+    "fieldUuids": [
+      "propertyAddress",
+      "propertySquareFootage",
+      "propertyBedrooms",
+      "propertyFullBathrooms",
+      "propertyHalfBathrooms",
+      "propertyBefore1978",
+      "propertyOccupancy",
+      "propertyMoveOutDate"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.127Z"
+  },
+  {
+    "uuid": "839b13eaf49b4f4dafc77bb0e72764e8",
+    "name": "Inspection and access",
+    "fieldUuids": [
+      "inspectionOwnerAttending",
+      "inspectionAccessRequirements",
+      "inspectionAlarmPresent",
+      "inspectionAlarmOff",
+      "inspectionGatedCommunity"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.254Z"
+  },
+  {
+    "uuid": "118d2d5ee9354c07b3c9437758815160",
+    "name": "Utilities",
+    "fieldUuids": [
+      "propertyElectricityProvider",
+      "propertyGasProvider",
+      "propertyWaterProvider",
+      "propertySewerProvider",
+      "propertyTrashProvider"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.374Z"
+  },
+  {
+    "uuid": "ec721dec6ebf4736ae854294598fe9bb",
+    "name": "Home features and maintenance",
+    "fieldUuids": [
+      "propertyLawnCare",
+      "propertyLawnCareDetails",
+      "propertyAppliances",
+      "propertyWarrantyDetails",
+      "propertyWaterShutoff",
+      "propertyMailbox",
+      "propertyParking"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.526Z"
+  },
+  {
+    "uuid": "42ae6120fbb64ed4ba43b0b935557d94",
+    "name": "Association details and contacts",
+    "fieldUuids": [
+      "propertyHasAssociation",
+      "propertyAssociationName",
+      "propertyAssociationContact",
+      "hoaContacts",
+      "hoaContactName",
+      "hoaContactEmail",
+      "hoaContactPhone",
+      "propertyAssociationRules",
+      "propertyAssociationApprovalRequired",
+      "propertyAssociationApprovalStatus"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.652Z"
+  },
+  {
+    "uuid": "fd110c36ead54382af004a19e038d76c",
+    "name": "Property documents",
+    "fieldUuids": [
+      "propertyWarrantyFiles",
+      "propertyAssociationDocuments",
+      "propertyAssociationApprovalEvidence"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.794Z"
+  },
+  {
+    "uuid": "c455e197609a4ba6baf272c4b7456855",
+    "name": "Submission and review",
+    "fieldUuids": [
+      "propertyPricingQuestions",
+      "propertyIntakeSubmittedAt",
+      "propertyReviewCorrections",
+      "portalFollowUps"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:07:52.918Z"
+  }
+]

@@ -56,7 +56,7 @@ export { personIds };
 
 /** Owner documents Peak Properties still needs, read from the owner card. Staff own these fields. */
 export function pendingDocuments(owner) {
-  return [['w9', 'W-9'], ['r5', 'R5']]
+  return [['w9', 'W-9']]
     .filter(([key]) => owner[key + 'Applicability'] === 'Required' && owner[key + 'ReviewStatus'] !== 'Accepted' && owner[key + 'ExistingCopy'] !== 'On file')
     .map(([, label]) => ({ label }));
 }
