@@ -2,6 +2,9 @@
 
 Static HTML/CSS/JavaScript with the existing Cloudflare Pages Functions backend.
 
+For the workshop walkthrough, mapping questionnaire, and reusable AI-coder prompt,
+see [the FutureBuilt build plan](docs/FUTUREBUILT-BUILD-PLAN.md).
+
 ## Account and workflow
 
 The backend uses `APTLY_API_KEY` from Doppler project `peak-properties`, config `prd`.
