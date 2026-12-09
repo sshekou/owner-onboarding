@@ -14,7 +14,7 @@ const headers = {
 
 export const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), { status, headers: { ...headers, ...extra } });
 
-const unavailable = 'This onboarding request is unavailable. Contact RedSail for help.';
+const unavailable = 'This onboarding request is unavailable. Contact Peak Properties for help.';
 export const unavailableError = () => new HttpError(403, unavailable);
 
 /**
@@ -27,7 +27,7 @@ export const handle = (method, run) => async context => {
     const { request } = context;
     if (request.method !== method) throw new HttpError(405, 'This action is not available.');
     if (method !== 'GET' && request.headers.get('Origin') !== new URL(request.url).origin) {
-      throw new HttpError(403, 'This request must come from the RedSail owner portal.');
+      throw new HttpError(403, 'This request must come from the Peak Properties owner portal.');
     }
     return await run(context);
   } catch (error) {

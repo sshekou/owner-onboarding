@@ -1,12 +1,21 @@
+import { peakBoard } from './peak-board.js';
 import { HttpError } from './http.js';
 
 const defaultBase = 'https://core-api.getaptly.com';
 const idPattern = /^[A-Za-z0-9]{8,40}$/;
 
-export const ownerBoard = 'tkQT4j6xQw7LQvupq';
-export const propertyBoard = 'ZDHsGNbryfnYpjofR';
-export const ownerBoardId = env => checkedId(env.REDSAIL_OWNER_BOARD_ID || ownerBoard);
-export const propertyBoardId = env => checkedId(env.REDSAIL_PROPERTY_BOARD_ID || propertyBoard);
+// Account-specific board IDs must be explicitly configured; never fall back to another account.
+export const ownerBoardId = env => configuredBoard(env.APTLY_ONBOARDING_BOARD_ID || peakBoard);
+export const propertyBoardId = env => configuredBoard(env.APTLY_ONBOARDING_BOARD_ID || peakBoard);
+function configuredBoard(value) {
+  if (!value) throw new HttpError(503, 'The owner portal boards are not configured yet.');
+  return checkedId(value);
+}
+export function apiToken(env) {
+  const token = env.APTLY_API_KEY || env.APTLY_API_TOKEN;
+  if (!token) throw new HttpError(503, 'The owner portal is not configured yet.');
+  return token;
+}
 
 export class AptlyError extends Error {
   constructor(status, label) {
@@ -25,8 +34,7 @@ export function checkedId(value) {
 
 // `APTLY_API_BASE` exists only so local runs and tests can point the portal at a stand-in server.
 export async function aptly(env, method, path, { body, form, label } = {}) {
-  if (!env.APTLY_API_TOKEN) throw new HttpError(503, 'The owner portal is not configured yet.');
-  const headers = { 'x-token': env.APTLY_API_TOKEN, Accept: 'application/json' };
+  const headers = { 'x-token': apiToken(env), Accept: 'application/json' };
   let payload;
   if (form) {
     payload = form;

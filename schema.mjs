@@ -1,8 +1,8 @@
 export const steps = [
-  { label: 'Owner details', title: 'Confirm owner details', description: 'Review the legal owner and primary contact RedSail has on file.' },
+  { label: 'Owner details', title: 'Confirm owner details', description: 'Review the legal owner and primary contact Peak Properties has on file.' },
   { label: 'Property details', title: 'Tell us about the property', description: 'Confirm the address, home details, and current occupancy.' },
   { label: 'Inspection & access', title: 'Plan the inspection', description: 'Help our team coordinate access to the property.' },
-  { label: 'Utilities & home', title: 'Utilities and home details', description: 'Share the information the RedSail team will need to manage the home.' },
+  { label: 'Utilities & home', title: 'Utilities and home details', description: 'Share the information the Peak Properties team will need to manage the home.' },
   { label: 'HOA or condo', title: 'HOA or condo association', description: 'Let us know if an association has rules or approvals for renting this property.' },
   { label: 'Documents & review', title: 'Review and submit', description: 'Check your answers and see which documents still need attention.' },
 ];
@@ -34,9 +34,9 @@ export const groups = [
     ] },
     { title: 'Primary contact', kind: 'contact', fields: [
       field('contactName', 'Full name', { required: true }),
-      field('contactEmail', 'Email address', { type: 'email', required: true, help: 'The email you signed in with. To change it, contact RedSail.' }),
+      field('contactEmail', 'Email address', { type: 'email', required: true, help: 'The email you signed in with. To change it, contact Peak Properties.' }),
       field('contactPhone', 'Phone number (optional)', { type: 'tel' }),
-      note('existingOwnerCorrection', 'What should RedSail correct?', { when: is('requestOwnerCorrection', 'Yes') }),
+      note('existingOwnerCorrection', 'What should Peak Properties correct?', { when: is('requestOwnerCorrection', 'Yes') }),
     ] },
     { title: 'Legal entity mailing address', kind: 'mailing', fields: address('mailing', false) },
   ],

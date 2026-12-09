@@ -2,7 +2,7 @@ import { fileFields, groups, steps, visibleGroups } from '../../schema.mjs';
 
 /*
  * Translation between the onboarding form and the two Aptly boards. Everything here is pure, so it is
- * tested without a network. The select mappings were approved with RedSail: the form asks yes / no /
+ * tested without a network. The select mappings were approved with Peak Properties: the form asks yes / no /
  * unknown questions and the boards use staff-facing statuses.
  */
 
@@ -54,7 +54,7 @@ export function addressAnswers(address, prefix) {
 const personIds = value => [].concat(value ?? []).map(person => person?._id).filter(Boolean);
 export { personIds };
 
-/** Owner documents RedSail still needs, read from the owner card. Staff own these fields. */
+/** Owner documents Peak Properties still needs, read from the owner card. Staff own these fields. */
 export function pendingDocuments(owner) {
   return [['w9', 'W-9'], ['r5', 'R5']]
     .filter(([key]) => owner[key + 'Applicability'] === 'Required' && owner[key + 'ReviewStatus'] !== 'Accepted' && owner[key + 'ExistingCopy'] !== 'On file')
@@ -155,7 +155,7 @@ export function proposeSubmission({ engagement, answers, files, property, owner,
     followUps.push({ reason: 'Owner details correction', proposed: answers.existingOwnerCorrection });
   }
   if (answers.propertyBefore1978 && engagement.signedBefore1978 && answers.propertyBefore1978 !== engagement.signedBefore1978) {
-    // The agreement RedSail already has wins; staff decide whether the answer changes it.
+    // The agreement Peak Properties already has wins; staff decide whether the answer changes it.
     propertyFields.propertyBefore1978 = engagement.signedBefore1978;
     followUps.push({ reason: 'Year-built answer differs from the signed agreement', proposed: answers.propertyBefore1978 });
   }

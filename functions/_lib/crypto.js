@@ -1,3 +1,4 @@
+import { apiToken } from './aptly.js';
 import { HttpError } from './http.js';
 
 const encoder = new TextEncoder();
@@ -16,10 +17,9 @@ export const base64url = {
 
 /** Signing keys are derived from the Aptly token, so the portal needs only one secret. */
 async function signingKey(env, label) {
-  if (!env.APTLY_API_TOKEN) throw new HttpError(503, 'The owner portal is not configured yet.');
-  const base = await crypto.subtle.importKey('raw', encoder.encode(env.APTLY_API_TOKEN), 'HKDF', false, ['deriveKey']);
+  const base = await crypto.subtle.importKey('raw', encoder.encode(apiToken(env)), 'HKDF', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
-    { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('redsail-owner-portal'), info: encoder.encode(label) },
+    { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('peak-properties-owner-portal'), info: encoder.encode(label) },
     base, { name: 'HMAC', hash: 'SHA-256', length: 256 }, false, ['sign', 'verify'],
   );
 }

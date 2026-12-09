@@ -8,7 +8,7 @@ const absoluteLimit = 4 * 60 * 60_000;
 const label = 'session';
 
 const secure = request => new URL(request.url).protocol === 'https:';
-const cookieName = request => (secure(request) ? '__Host-rs_session' : 'rs_session');
+const cookieName = request => (secure(request) ? '__Host-peak_session' : 'peak_session');
 
 function cookieValue(request) {
   const wanted = cookieName(request) + '=';

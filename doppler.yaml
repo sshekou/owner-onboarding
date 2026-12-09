@@ -1,0 +1,3 @@
+setup:
+  project: peak-properties
+  config: prd

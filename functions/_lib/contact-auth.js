@@ -1,4 +1,4 @@
-import { AptlyError, contactsByEmail, saveContact, startEmailVerification } from './aptly.js';
+import { apiToken, AptlyError, contactsByEmail, saveContact, startEmailVerification } from './aptly.js';
 import { randomId, sha256 } from './crypto.js';
 import { allow, createChallenge, fillChallenge, replaceChallenge, resendableChallenge } from './db.js';
 import { HttpError, clientAddress, json, readJson, tooMany } from './http.js';
@@ -38,7 +38,8 @@ async function deliver(env, challenge, email, registration) {
     if (!ids.length) return;
 
     const sent = await startEmailVerification(env, email, {
-      emailSubject: 'Your RedSail owner portal code', replyTo: 'info@redsailpm.com',
+      emailSubject: 'Your Peak Properties owner portal code',
+      ...(env.PORTAL_REPLY_TO ? { replyTo: env.PORTAL_REPLY_TO } : {}),
     });
     const requestId = sent?.requestId ?? sent?.data?.requestId;
     if (requestId) await fillChallenge(env, challenge, requestId, ids);
@@ -54,7 +55,7 @@ async function checkSendLimits(env, addressHash, emailHash) {
 }
 
 export async function startContactAuth({ request, env, waitUntil }, register = false) {
-  if (!env.APTLY_API_TOKEN) throw new HttpError(503, 'The owner portal is not configured yet.');
+  apiToken(env);
   const body = await readJson(request, 4000);
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (email.length > 254 || !emailPattern.test(email)) throw new HttpError(422, 'Enter a valid email address.');
@@ -78,7 +79,7 @@ export async function startContactAuth({ request, env, waitUntil }, register = f
 
 /** A resend carries forward the existing challenge’s address and security check. */
 export async function resendContactAuth({ request, env, waitUntil }) {
-  if (!env.APTLY_API_TOKEN) throw new HttpError(503, 'The owner portal is not configured yet.');
+  apiToken(env);
   const { challenge: previousId } = await readJson(request, 4000);
   const restart = new HttpError(403, 'Start a new verification to receive another code.');
   if (typeof previousId !== 'string' || !/^[A-Za-z0-9_-]{24}$/.test(previousId)) throw restart;

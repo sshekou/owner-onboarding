@@ -37,8 +37,9 @@ svg { vertical-align: middle; flex: 0 0 auto; }
 .header-inner, .footer-inner { max-width: 1440px; margin: auto; padding-inline: clamp(22px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header-inner { min-height: 83px; }
 .brand { display: flex; align-items: center; gap: 27px; }
-.brand a { display: block; }
-.brand img { display: block; width: 172px; height: auto; }
+.brand a { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-name { font-size: 1.05rem; line-height: 1.1; }
+.brand img { display: block; width: 59px; height: auto; }
 .brand > span { color: var(--muted); font-size: .86rem; font-weight: 600; border-left: 1px solid var(--line); padding: 9px 0 9px 26px; white-space: nowrap; }
 .help-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap; font-size: .88rem; font-weight: 650; padding-block: 10px; }
 .help-link span { width: 19px; height: 19px; border: 1px solid currentColor; border-radius: 50%; text-align: center; font-size: .77rem; line-height: 17px; }
@@ -160,7 +161,8 @@ body[data-accessibility-mode="high"] .brand img { background: #fff; }
 @media (max-width: 680px) {
   .header-inner { min-height: 67px; }
   .brand { gap: 12px; }
-  .brand img { width: 125px; }
+  .brand img { width: 47px; }
+  .brand-name { font-size: .95rem; }
   .brand > span { padding-left: 12px; font-size: .74rem; }
   .help-link { font-size: .78rem; }
   .help-link span { display: none; }

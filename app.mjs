@@ -108,8 +108,8 @@ function exitScreen(note, keepEdits = true) {
 function accessDescription() {
   if (stage === 1) return 'Enter the six-digit code from your email. It expires in ten minutes.';
   return registering
-    ? 'Enter your name and the email address you want to use with RedSail.'
-    : 'Enter the email address RedSail has for you. We will email you a verification code.';
+    ? 'Enter your name and the email address you want to use with Peak Properties.'
+    : 'Enter the email address Peak Properties has for you. We will email you a verification code.';
 }
 
 function renderAuth(focus = false) {
@@ -120,7 +120,7 @@ function renderAuth(focus = false) {
       <section class="welcome-photo" aria-label="About owner onboarding">
         <div class="welcome-copy">
           <h2>A smoother start<br>for your property.</h2>
-          <p>Confirm the details RedSail needs to begin managing your home.</p>
+          <p>Confirm the details Peak Properties needs to begin managing your home.</p>
         </div>
       </section>
       <section class="auth-content" aria-labelledby="page-title">
@@ -224,7 +224,7 @@ function renderChooser(focus = false) {
   main.innerHTML = `<article class="message-page">
     <div class="icon-tile">${icon('home', 24)}</div>
     <h1 tabindex="-1">Choose a property</h1>
-    <p class="lead">RedSail has more than one property waiting on you. Pick one to start or resume.</p>
+    <p class="lead">Peak Properties has more than one property waiting on you. Pick one to start or resume.</p>
     <ul class="case-list">${cases.map(item => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(item.id)}">
       <span><strong>${escape(item.address)}</strong><small>${escape(item.ownerName)} · ${statusLabels[item.status]}</small></span>
       <span class="case-arrow">${icon('arrow')}</span></button></li>`).join('')}</ul>
@@ -263,7 +263,7 @@ function renderOwnerIntake(intake, focus = true) {
   let content = '';
   if (intake.status === 'open') {
     title = 'Owner information';
-    lead = 'Confirm your legal owner or entity details so RedSail can review your onboarding.';
+    lead = 'Confirm your legal owner or entity details so Peak Properties can review your onboarding.';
     const { answers: draft } = intake.draft;
     const field = (key, label, max, full = false) => `
       <div class="field ${full ? 'full' : ''}">
@@ -295,11 +295,11 @@ function renderOwnerIntake(intake, focus = true) {
   } else if (intake.status === 'submitted') {
     title = intake.stage === 'Ready for review' ? 'Owner information received' : 'Owner onboarding';
     lead = intake.stage === 'Ready for review'
-      ? 'Your owner information is ready for RedSail to review.'
-      : 'RedSail is handling your owner onboarding. Contact RedSail if you have a question.';
+      ? 'Your owner information is ready for Peak Properties to review.'
+      : 'Peak Properties is handling your owner onboarding. Contact Peak Properties if you have a question.';
   } else {
     title = 'No linked onboarding yet';
-    lead = 'Your email is verified. If you already started onboarding with another email, ask RedSail to link your owner contact.';
+    lead = 'Your email is verified. If you already started onboarding with another email, ask Peak Properties to link your owner contact.';
     if (intake.status === 'available') {
       content = '<div class="form-buttons"><button class="button primary" type="button" data-action="start-owner-intake">Start owner onboarding</button></div>';
     }
@@ -310,7 +310,7 @@ function renderOwnerIntake(intake, focus = true) {
     <p class="form-status" role="alert" tabindex="-1"></p>
     ${content}
     <div class="form-buttons">
-      <a class="button secondary" href="/help">Contact RedSail</a>
+      <a class="button secondary" href="/help">Contact Peak Properties</a>
       <button class="text-button" type="button" data-action="exit">Sign out</button>
     </div>
   </article>`;
@@ -327,7 +327,7 @@ function fileControl({ key, label, multiple }) {
   return `<div class="field full file-field">
     <span id="${key}">${label}</span>
     <span class="hint">PDF, JPG, PNG, HEIC or DOCX, up to 10 MB each.${multiple ? ' You can attach up to 5.' : ''}</span>
-    ${onFile.length ? `<ul class="file-list" aria-label="Already with RedSail">${onFile.map(file => `<li><span>${escape(file.name)}</span><span class="muted">Already with RedSail</span></li>`).join('')}</ul>` : ''}
+    ${onFile.length ? `<ul class="file-list" aria-label="Already with Peak Properties">${onFile.map(file => `<li><span>${escape(file.name)}</span><span class="muted">Already with Peak Properties</span></li>`).join('')}</ul>` : ''}
     ${added.length ? `<ul class="file-list" aria-label="Attached now">${added.map(file => `<li><span>${escape(file.name)} <span class="muted">${size(file.size)}</span></span>
       <button class="text-button" type="button" data-action="remove-file" data-key="${key}" data-file="${escape(file.id)}" aria-label="Remove ${escape(file.name)}">Remove</button></li>`).join('')}</ul>` : ''}
     ${hideChooser ? '' : `<div class="file-actions"><input class="visually-hidden" type="file" id="file-${key}" data-upload="${key}" accept="${fileTypes}" aria-describedby="status-${key}">
@@ -371,7 +371,7 @@ function sectionCard(group) {
   const { owner } = state.engagement;
   let summary = '';
   if (group.kind === 'entity') summary = `<p class="signed-value">${escape(owner.legalName)}</p>
-    <p class="muted">Legal name on the signed management agreement</p>
+    <p class="muted">Owner name on the onboarding record</p>
     ${toggleCorrection('requestLegalCorrection', 'Suggest a legal name correction', 'proposedLegalName')}`;
   if (group.kind === 'contact' && owner.relationship === 'existing') {
     summary = `<p class="signed-value">${escape(owner.contact.name)}</p>
@@ -382,7 +382,7 @@ function sectionCard(group) {
     const { mailingStreet, mailingUnit, mailingCity, mailingState, mailingZip } = owner.mailing;
     summary = `<p>${escape([mailingStreet, mailingUnit, mailingCity, mailingState, mailingZip].filter(Boolean).join(', '))}</p>`;
   }
-  if (group.kind === 'inspection') summary = '<p class="muted">RedSail will use these details to coordinate the inspection.</p>';
+  if (group.kind === 'inspection') summary = '<p class="muted">Peak Properties will use these details to coordinate the inspection.</p>';
   return `<section class="section-card"><h2>${group.title}</h2>${summary}
     ${group.fields.length ? `<div class="fields">${group.fields.map(control).join('')}</div>` : ''}
   </section>`;
@@ -397,14 +397,14 @@ function reviewSections() {
     }
     rows.push(...fields.filter(({ key, type }) => (type === 'file' ? state.draft.files?.[key]?.length : answers[key]))
       .map(({ key, label, type }) => [label, type === 'file' ? state.draft.files[key].map(file => file.name).join(', ') : answers[key]]));
-    if (index === 2 && answers.propertyOccupancy === 'Tenant occupied') rows.push(['Inspection', 'RedSail will coordinate with the tenant']);
+    if (index === 2 && answers.propertyOccupancy === 'Tenant occupied') rows.push(['Inspection', 'Peak Properties will coordinate with the tenant']);
     return `<section class="review-section"><header><h3>${label}</h3>
       <button class="text-button" type="button" data-action="go" data-step="${index}" aria-label="Edit ${escape(label)}">Edit</button></header>
       ${rows.length ? `<dl>${rows.map(([name, value]) => `<dt>${escape(name)}</dt><dd>${escape(value || 'To confirm')}</dd>`).join('')}</dl>` : '<p class="muted">No details entered.</p>'}</section>`;
   }).join('');
   const documents = state.documents.length
     ? `<ul class="document-list">${state.documents.map(({ label }) => `<li><strong>${label}</strong> · Outstanding</li>`).join('')}</ul>
-      <p class="muted">RedSail will follow up on outstanding forms.</p>`
+      <p class="muted">Peak Properties will follow up on outstanding forms.</p>`
     : '<p class="muted">No owner documents are currently due.</p>';
   return `<section class="section-card"><h2>Owner documents</h2>${documents}</section>
     ${sectionCard(visibleGroups(step, state.engagement, answers)[0])}
@@ -422,13 +422,13 @@ function stepBody() {
     </div>`;
   }
   if (step === 2 && answers.propertyOccupancy === 'Tenant occupied') {
-    content += '<p class="notice info">RedSail will coordinate the inspection directly with the tenant.</p>';
+    content += '<p class="notice info">Peak Properties will coordinate the inspection directly with the tenant.</p>';
   }
   if (step === 4 && answers.propertyHasAssociation === 'Unsure') {
-    content += '<p class="notice info">The RedSail team will help confirm whether an association applies.</p>';
+    content += '<p class="notice info">The Peak Properties team will help confirm whether an association applies.</p>';
   }
   if (step === 4 && answers.propertyHasAssociation === 'Yes' && answers.propertyAssociationApprovalRequired === 'Yes' && answers.propertyAssociationApprovalStatus !== 'Yes') {
-    content += '<p class="notice info">The RedSail team will follow up on the outstanding approval.</p>';
+    content += '<p class="notice info">The Peak Properties team will follow up on the outstanding approval.</p>';
   }
   return content;
 }
@@ -449,8 +449,8 @@ function receiptPage() {
   main.innerHTML = `<article class="message-page">
     <div class="icon-tile">${icon('check', 24)}</div>
     <h1 tabindex="-1">Submission received</h1>
-    <p class="lead">RedSail has your onboarding answers for ${escape(property.propertyStreet)}. Our team will review them and be in touch if anything else is needed.</p>
-    ${receipt.followUps === null ? '<p class="notice success">RedSail will contact you if anything else is needed.</p>' : receipt.followUps.length ? `<section class="section-card"><h2>RedSail follow-up</h2><ul class="follow-up-list">
+    <p class="lead">Peak Properties has your onboarding answers for ${escape(property.propertyStreet)}. Our team will review them and be in touch if anything else is needed.</p>
+    ${receipt.followUps === null ? '<p class="notice success">Peak Properties will contact you if anything else is needed.</p>' : receipt.followUps.length ? `<section class="section-card"><h2>Peak Properties follow-up</h2><ul class="follow-up-list">
       ${receipt.followUps.map(({ reason }) => `<li>${escape(reason)}</li>`).join('')}
     </ul></section>` : '<p class="notice success">There are no outstanding items.</p>'}
     <div class="form-buttons">
@@ -465,7 +465,7 @@ function correctionsNotice() {
   const { corrections } = state;
   if (!corrections) return '';
   const notes = [corrections.owner && ['Owner details', corrections.owner], corrections.property && ['Property details', corrections.property]].filter(Boolean);
-  return `<section class="notice info corrections" role="status"><strong>RedSail asked for changes.</strong>
+  return `<section class="notice info corrections" role="status"><strong>Peak Properties asked for changes.</strong>
     ${notes.length ? notes.map(([title, note]) => `<p><span class="muted">${title}</span><br>${escape(note)}</p>`).join('') : '<p>Review your answers, update anything that needs it, then submit again.</p>'}</section>`;
 }
 
@@ -525,9 +525,9 @@ function renderWizard(focus = false) {
 function renderInfo(path) {
   let content;
   if (path === '/help') {
-    content = '<h1 tabindex="-1">Contact &amp; help</h1><p class="lead">For help signing in, with an onboarding question, or to correct something you have already submitted, contact RedSail at <a href="mailto:info@redsailpm.com">info@redsailpm.com</a> or through your existing onboarding conversation.</p><p>Sign in with the email address RedSail has on file for you. If your code does not arrive, check your spam folder or ask RedSail to confirm that address.</p>';
+    content = '<h1 tabindex="-1">Contact &amp; help</h1><p class="lead">For help signing in, with an onboarding question, or to correct something you have already submitted, contact Peak Properties through your existing onboarding conversation.</p><p>Sign in with the email address Peak Properties has on file for you. If your code does not arrive, check your spam folder or ask Peak Properties to confirm that address.</p>';
   } else if (path === '/accessibility') {
-    content = '<h1 tabindex="-1">Accessibility</h1><p class="lead">Use the Accessibility tools button in the lower-left corner to adjust text size, contrast, font, and link underlining.</p><p>If you need help completing onboarding, contact RedSail at <a href="mailto:info@redsailpm.com">info@redsailpm.com</a> or through your existing onboarding conversation.</p>';
+    content = '<h1 tabindex="-1">Accessibility</h1><p class="lead">Use the Accessibility tools button in the lower-left corner to adjust text size, contrast, font, and link underlining.</p><p>If you need help completing onboarding, contact Peak Properties through your existing onboarding conversation.</p>';
   } else {
     content = '<h1 tabindex="-1">Page unavailable</h1><p class="lead">Return to the owner portal to open or resume your onboarding.</p>';
   }
