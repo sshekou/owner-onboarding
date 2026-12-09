@@ -1,3 +1,4 @@
+import { portalEntry } from './portal-entry.mjs';
 import { steps, validateStep, visibleGroups } from './schema.mjs';
 
 const main = document.querySelector('main');
@@ -15,6 +16,7 @@ const route = path => window.history.replaceState(null, '', path);
 const sessionExpired = 'Your session expired. Verify your access again to resume.';
 let state;
 let profiles = [];
+let portfolios = [];
 let profileId;
 let managed = [];
 let portalSection = 'properties';
@@ -93,6 +95,7 @@ function exitScreen(note, keepEdits = true) {
   clearTimeout(expiryTimer);
   state = undefined;
   profiles = [];
+  portfolios = [];
   ownerIntake = undefined;
   cases = [];
   caseId = undefined;
@@ -224,13 +227,13 @@ function mountTurnstile() {
 
 const statusLabels = { open: 'Ready to start', corrections: 'Changes requested', submitted: 'Submitted' };
 
-function renderChooser(focus = false) {
+function renderChooser(focus = false, choices = cases) {
   mode = 'chooser';
   main.innerHTML = `<article class="message-page">
     <div class="icon-tile">${icon('home', 24)}</div>
     <h1 tabindex="-1">Choose a property</h1>
     <p class="lead">Peak Properties has more than one property waiting on you. Pick one to start or resume.</p>
-    <ul class="case-list">${cases.map(item => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(item.id)}">
+    <ul class="case-list">${choices.map(item => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(item.id)}">
       <span><strong>${escape(item.address)}</strong><small>${escape(item.ownerName)} · ${statusLabels[item.status]}</small></span>
       <span class="case-arrow">${icon('arrow')}</span></button></li>`).join('')}</ul>
     <p class="form-status" role="alert" tabindex="-1"></p>
@@ -275,7 +278,8 @@ function renderProfile(focus = true) {
   main.innerHTML = `<article class="portal-page"><p class="eyebrow">YOUR ACCOUNT</p><h1 tabindex="-1">My Profile</h1><p class="lead">Keep your contact details up to date with Peak Properties.</p>
     <form id="profile-form" class="profile-card">
     ${profiles.length > 1 ? `<label>Contact profile<select id="profile-select">${profiles.map(p => `<option value="${escape(p.id)}" ${p.id === profile.id ? 'selected' : ''}>${escape(p.name || p.email)}</option>`).join('')}</select></label>` : ''}
-    <h2>Personal information</h2><p class="profile-note">These details are saved to your Aptly contact.</p><div class="profile-fields">
+    <h2>Personal information</h2><p class="profile-note">Keep your contact information current for your portfolio.</p>
+    <section class="profile-portfolios" aria-label="Linked portfolios"><h3>Your portfolios</h3>${portfolios.filter(p => p.contactIds.includes(profile.id)).length ? `<ul>${portfolios.filter(p => p.contactIds.includes(profile.id)).map(p => `<li>${escape(p.name)}</li>`).join('')}</ul>` : '<p>Your portfolio will appear here when Peak Properties links it to your contact. You can complete onboarding before then.</p>'}</section><div class="profile-fields">
     <label>First name<input name="firstname" autocomplete="given-name" required maxlength="100" value="${escape(profile.firstname)}"></label><label>Last name<input name="lastname" autocomplete="family-name" required maxlength="100" value="${escape(profile.lastname)}"></label>
     <label>Email address<input type="email" value="${escape(profile.email)}" readonly aria-describedby="email-note"><small id="email-note">Verified. Contact Peak Properties to change this address.</small></label><label>Primary phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" value="${escape(profile.phone)}"></label></div>
     <p class="form-status" role="status" tabindex="-1"></p><button class="button primary" type="submit">Save profile</button></form></article>`;
@@ -301,8 +305,14 @@ async function showCases(next, focus = true) {
   if (!cases.length) {
     let result = await api('owner-intake');
     if (result.intake.status === 'available') result = await api('owner-intake/start', {});
-    if (result.intake.status === 'case') cases = (await api('cases')).cases;
+    if (result.intake.status === 'case') {
+      cases = (await api('cases')).cases;
+      if (!cases.length) throw new Error('Your onboarding is being prepared. Please refresh to continue.');
+    }
   }
+  const entry = portalEntry(cases);
+  if (entry.screen === 'onboarding') return openCase(entry.caseId);
+  if (entry.screen === 'chooser') { route('/onboarding'); renderChooser(focus, entry.cases); return; }
   await renderProperties(focus);
 }
 
@@ -506,7 +516,7 @@ function receiptPage() {
       ${receipt.followUps.map(({ reason }) => `<li>${escape(reason)}</li>`).join('')}
     </ul></section>` : '<p class="notice success">There are no outstanding items.</p>'}
     <div class="form-buttons">
-      ${cases.length > 1 ? `<button type="button" class="button secondary" data-action="switch">${icon('back')} Your properties</button>` : ''}
+      <button type="button" class="button secondary" data-action="properties">Go to My Properties</button>
       <button type="button" class="button primary" data-action="exit">Sign out ${icon('arrow')}</button>
     </div>
     <p class="form-status" role="alert" tabindex="-1"></p>
@@ -802,7 +812,11 @@ main.addEventListener('click', event => {
       if (mode === 'wizard' && dirty && !state.receipt) await save(step);
       if (action === 'portal-exit') { await api('auth/exit', {}); exitScreen('You are signed out.', false); return; }
       route('/onboarding');
-      if (action === 'profile') { await loadProfiles(); renderProfile(); }
+      if (action === 'profile') {
+        await loadProfiles();
+        portfolios = (await api('profile/portfolios')).portfolios;
+        renderProfile();
+      }
       else { cases = (await api('cases')).cases; await renderProperties(); }
     });
   } else if (action === 'auth-back' || action === 'register') {

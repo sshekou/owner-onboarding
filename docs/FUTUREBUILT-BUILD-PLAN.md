@@ -332,3 +332,12 @@ My Properties reads the Units board (`unit`) using its confirmed `owners` person
 For another account, ask: Which board holds managed units? Which explicit owner relationship field authorizes access? Are owner links direct or inherited through portfolios? Which inactive/archive flags should hide a unit? Which address/status/bed/bath fields should be shown? Which contact fields may owners edit? How should contacts representing companies be handled? Do not infer ownership from email mentions, tenants, relatedContacts, or a property address. Peak currently uses direct Units → Owners relationships; units without that explicit link will not appear.
 
 Acceptance checks: unauthorized contact IDs fail; email/role fields cannot be overwritten; other phone numbers survive saves; unrelated, tenant-only, inactive and archived unit results are excluded even when returned by upstream; profile save updates the sidebar; navigation saves dirty onboarding drafts first; empty portfolios show guidance; production credentials never enter browser code. Local browser checks use synthetic records, not real owner mutations.
+
+
+## Default entry and portfolio context (December 9, 2026 update)
+
+On sign-in or session restoration, load the verified contact's onboarding cards. Open the only unfinished request directly, or show a chooser containing unfinished requests when several exist. Submitted requests must not force a returning owner back into onboarding; show My Properties instead. After successful submission retain the receipt and provide Go to My Properties.
+
+When no card exists, reuse the contact found by verified email (create the contact only if absent), atomically claim intake creation, create the combined Owner / Property Onboarding card with that contact as Primary Owner, and open the existing six-step form. Resume the same card on retries. Drafts and submissions remain attached to this board. A completed/closed historical card must not trigger duplicate creation. Ambiguous multiple contacts still require staff linking.
+
+My Profile uses the same contact ID attached to Portfolios → Owners (`portfolio` board, `owners` persons field). Load and display only portfolios whose explicit Owners list contains a verified session contact, and recheck every returned result. Save profile edits to that existing contact so its portfolio association remains intact; do not create a second contact or write onboarding form answers to portfolio cards. Missing portfolio links must not block onboarding. Fetch portfolio context only when the user opens My Profile.

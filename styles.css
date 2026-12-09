@@ -251,3 +251,6 @@ label.button { cursor: pointer; }
 .portal-content .message-page { margin: 30px auto; }
 @media(max-width:1100px) { .portal-content .wizard-grid { grid-template-columns: 1fr; } .portal-content .sidebar { border-right: 0; } }
 @media(max-width:760px) { .portal-layout { grid-template-columns: 1fr; padding: 14px; gap: 12px; } .portal-sidebar { position: static; min-height: 0; padding: 14px; border-radius: 20px; } .portal-brand { display: none; } .portal-contact { padding: 8px; display: grid; grid-template-columns: 42px 1fr; gap: 2px 12px; } .owner-avatar { grid-row: span 4; width: 42px; height: 42px; } .portal-contact > :not(.owner-avatar) { grid-column: 2; } .portal-sidebar nav { grid-template-columns: 1fr 1fr; margin-top: 12px; } .portal-sidebar-bottom { padding: 12px 8px 0; display: flex; justify-content: space-between; } .portal-sidebar-bottom p { display: none; } .portal-page { padding: 20px 4px; } .profile-card { padding: 20px; } .profile-fields { grid-template-columns: 1fr; } .portal-content .wizard-content { padding: 20px; } }
+
+.profile-portfolios { margin-top: 22px; padding: 18px; border-radius: 12px; background: #f6f6f8; }
+.profile-portfolios p, .profile-portfolios ul { margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
