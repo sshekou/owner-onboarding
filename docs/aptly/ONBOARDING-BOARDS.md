@@ -114,3 +114,7 @@ Field keys match the original portal mapping where used. All custom fields are o
 `hoaContacts` is the multiple-contact field used by the original form mapping. `propertyAssociationContact` is available as an optional primary association contact; it does not replace `hoaContacts`. W-9/R5 fields preserve the original document-review schema; their applicability can be set by Peak staff.
 
 Source: https://docs.getaptly.com/api-reference/boards/create-a-board and https://docs.getaptly.com/api-reference/board/add-a-field.
+
+## Icons, colors, and folder
+
+Owner Onboarding: `fa-solid fa-user-check`, purple `#7c3aed`. Property Onboarding: `fa-solid fa-house-chimney`, blue `#1095e7`. Both icon/color values were saved and read back through the API. Target folder: Owner CRM. Folder placement was not confirmed; browser interaction paused when apparent user input appeared in the folder picker.

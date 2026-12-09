@@ -28,3 +28,7 @@ via the GitHub Actions workflow already checked in at
 - If a request genuinely seems to need a different architecture (e.g. real
   interactivity, a backend, a build step that doesn't exist yet), say so
   and ask before restructuring the repo — don't decide that silently.
+
+## Aptly board setup preference
+
+When creating Aptly boards, finish setup by assigning a relevant icon, a visible background color, and the appropriate existing folder. Owner and property onboarding boards belong in Owner CRM. Verify these settings rather than leaving new boards in Other. If folder placement is unavailable through the API, use the Aptly UI when available.
