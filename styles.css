@@ -256,3 +256,12 @@ label.button { cursor: pointer; }
 .profile-portfolios p, .profile-portfolios ul { margin: 8px 0 0; color: var(--muted); font-size: .875rem; }
 
 .owner-review { display: grid; gap: 12px; margin: 18px 0; } .owner-review > div { display: flex; justify-content: space-between; gap: 20px; } .owner-review dd { margin: 0; color: var(--muted); }
+
+/* Expanded onboarding sections */
+.checklist { border:0; padding:0; margin:0; min-width:0; }
+.checklist legend { font-size:1rem; font-weight:600; margin-bottom:12px; }
+.choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.choice-grid .check { align-items:flex-start; font-size:.95rem; }
+.choice-grid input { flex-shrink:0; }
+.property-section > .button { margin-bottom:18px; }
+@media(max-width:600px) { .choice-grid {grid-template-columns:1fr;} }

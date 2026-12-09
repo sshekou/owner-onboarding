@@ -33,7 +33,10 @@
         "color": "#838b95",
         "type": "closed"
       }
-    ]
+    ],
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAddress",
@@ -42,7 +45,9 @@
     "optional": true,
     "pinned": true,
     "position": 1,
-    "startCard": true
+    "startCard": true,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertySquareFootage",
@@ -50,7 +55,9 @@
     "type": "number",
     "optional": true,
     "pinned": false,
-    "position": 2
+    "position": 2,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyBedrooms",
@@ -58,7 +65,9 @@
     "type": "number",
     "optional": true,
     "pinned": false,
-    "position": 3
+    "position": 3,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyFullBathrooms",
@@ -66,7 +75,9 @@
     "type": "number",
     "optional": true,
     "pinned": false,
-    "position": 4
+    "position": 4,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyHalfBathrooms",
@@ -74,7 +85,9 @@
     "type": "number",
     "optional": true,
     "pinned": false,
-    "position": 5
+    "position": 5,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyBefore1978",
@@ -96,7 +109,9 @@
         "label": "Unknown",
         "uuid": "aCwD9N6oarMSqJKLp"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyOccupancy",
@@ -118,7 +133,9 @@
         "label": "Tenant occupied",
         "uuid": "6km7ckQBFMDWZq7KR"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyMoveOutDate",
@@ -126,7 +143,9 @@
     "type": "date",
     "optional": true,
     "pinned": false,
-    "position": 8
+    "position": 8,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "inspectionOwnerAttending",
@@ -144,7 +163,9 @@
         "label": "No",
         "uuid": "kxWvrwCtnSmu4Xygd"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "inspectionAccessRequirements",
@@ -152,7 +173,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 10
+    "position": 10,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "inspectionAlarmPresent",
@@ -174,7 +197,9 @@
         "label": "Unknown",
         "uuid": "iTYipKQGh3JjscP2A"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "inspectionAlarmOff",
@@ -196,7 +221,9 @@
         "label": "Not applicable",
         "uuid": "jF5EDNhPYF4T2QguP"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "inspectionGatedCommunity",
@@ -218,7 +245,9 @@
         "label": "Unknown",
         "uuid": "HhmA5Dtsar4JpN93E"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyElectricityProvider",
@@ -226,7 +255,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 14
+    "position": 14,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyGasProvider",
@@ -234,7 +265,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 15
+    "position": 15,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyWaterProvider",
@@ -242,7 +275,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 16
+    "position": 16,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertySewerProvider",
@@ -250,7 +285,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 17
+    "position": 17,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyTrashProvider",
@@ -258,7 +295,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 18
+    "position": 18,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyLawnCare",
@@ -284,7 +323,9 @@
         "label": "To confirm",
         "uuid": "7sQJSoqm8igXzaZir"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyLawnCareDetails",
@@ -292,7 +333,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 20
+    "position": 20,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAppliances",
@@ -300,7 +343,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 21
+    "position": 21,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyWarrantyDetails",
@@ -308,7 +353,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 22
+    "position": 22,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyWarrantyFiles",
@@ -316,7 +363,9 @@
     "type": "files",
     "optional": true,
     "pinned": false,
-    "position": 23
+    "position": 23,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyWaterShutoff",
@@ -324,7 +373,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 24
+    "position": 24,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyMailbox",
@@ -332,7 +383,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 25
+    "position": 25,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyParking",
@@ -340,7 +393,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 26
+    "position": 26,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyHasAssociation",
@@ -362,7 +417,9 @@
         "label": "Unsure",
         "uuid": "yZHwuxzzzdeovoLFg"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationName",
@@ -370,7 +427,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 28
+    "position": 28,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationRules",
@@ -378,7 +437,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 29
+    "position": 29,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationDocuments",
@@ -386,7 +447,9 @@
     "type": "files",
     "optional": true,
     "pinned": false,
-    "position": 30
+    "position": 30,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationApprovalRequired",
@@ -408,7 +471,9 @@
         "label": "Unsure",
         "uuid": "ezCzbWZTCK6bFowtG"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationApprovalStatus",
@@ -434,7 +499,9 @@
         "label": "Needs help",
         "uuid": "6cDaYYyB5KC5aikLg"
       }
-    ]
+    ],
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationApprovalEvidence",
@@ -442,7 +509,9 @@
     "type": "file",
     "optional": true,
     "pinned": false,
-    "position": 33
+    "position": 33,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyPricingQuestions",
@@ -450,7 +519,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 34
+    "position": 34,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyAssociationContact",
@@ -458,7 +529,9 @@
     "type": "person",
     "optional": true,
     "pinned": false,
-    "position": 35
+    "position": 35,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "hoaContactName",
@@ -466,7 +539,9 @@
     "type": "string",
     "optional": true,
     "pinned": false,
-    "position": 36
+    "position": 36,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "hoaContactEmail",
@@ -474,7 +549,9 @@
     "type": "email",
     "optional": true,
     "pinned": false,
-    "position": 37
+    "position": 37,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "hoaContactPhone",
@@ -482,7 +559,9 @@
     "type": "tel",
     "optional": true,
     "pinned": false,
-    "position": 38
+    "position": 38,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyIntakeSubmittedAt",
@@ -490,7 +569,9 @@
     "type": "datetime-local",
     "optional": true,
     "pinned": false,
-    "position": 39
+    "position": 39,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "propertyReviewCorrections",
@@ -498,7 +579,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 40
+    "position": 40,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "portalFollowUps",
@@ -506,7 +589,9 @@
     "type": "text",
     "optional": true,
     "pinned": false,
-    "position": 41
+    "position": 41,
+    "reference": false,
+    "needsTypeformQuestion": false
   },
   {
     "uuid": "hoaContacts",
@@ -514,6 +599,1903 @@
     "type": "persons",
     "optional": true,
     "pinned": false,
-    "position": 42
+    "position": 42,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "name": "Owner Onboarding",
+    "typeformDescription": "",
+    "type": "relatedAptlets",
+    "optional": true,
+    "needsTypeformQuestion": false,
+    "pinned": false,
+    "readOnly": false,
+    "aggregateChildren": false,
+    "defaultValue": "",
+    "reference": false,
+    "startCard": true,
+    "groupUuid": "0974d17253c54b379439c8743fcf8ba5",
+    "filter": {
+      "aptletUuids": [
+        "iR26Sp874uyGEWF66"
+      ],
+      "aptletTypes": [
+        "ticket",
+        "deal"
+      ]
+    },
+    "uuid": "3TKbQRDLq3SuEvNxJ"
+  },
+  {
+    "uuid": "tags",
+    "name": "Tags",
+    "type": "tags",
+    "default": true,
+    "position": 3,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "checklist",
+    "name": "Tasks",
+    "type": "checkboxlist",
+    "default": true,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "lastAction",
+    "name": "Last Action",
+    "tooltip": "Last action taken on the card. Will be auto-updated by outgoing activity, but can also be manually set.",
+    "type": "singleselect",
+    "data": [
+      {
+        "label": "Email",
+        "uuid": "email"
+      },
+      {
+        "label": "SMS",
+        "uuid": "sms"
+      },
+      {
+        "label": "Call",
+        "uuid": "voice"
+      },
+      {
+        "label": "Walk-In",
+        "uuid": "walkin"
+      }
+    ],
+    "position": 10,
+    "default": false,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "files",
+    "name": "Files",
+    "type": "files",
+    "default": true,
+    "position": 18,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "dueAt",
+    "name": "Due At",
+    "type": "date",
+    "default": true,
+    "startCard": false,
+    "optional": true,
+    "pinned": false,
+    "reference": false,
+    "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "propertySubdivision",
+    "name": "Subdivision",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 43,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyYearBuilt",
+    "name": "Year built",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 44,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyTaxesCurrent",
+    "name": "Are property taxes current?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 45,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "RfDMMwWQ33geASm65"
+      },
+      {
+        "label": "No",
+        "uuid": "tyYNxxGPg58QJn4Tn"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "SoZTvePk7TKFN8MA7"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyDesign",
+    "name": "Property type and design",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 46,
+    "startCard": false,
+    "data": [
+      {
+        "label": "House",
+        "uuid": "mbpm7dtcsjB8KZ7bq"
+      },
+      {
+        "label": "Townhome",
+        "uuid": "ZJyEoCGdS92QrZcAA"
+      },
+      {
+        "label": "Condo",
+        "uuid": "5Jte6CkZvDPrvrSLp"
+      },
+      {
+        "label": "Duplex",
+        "uuid": "pB69W2mbZSDCGH8SH"
+      },
+      {
+        "label": "Triplex",
+        "uuid": "7e3HCCfBXawekei6d"
+      },
+      {
+        "label": "Fourplex",
+        "uuid": "nRDNS5mgAoMCYyTvS"
+      },
+      {
+        "label": "5+ units",
+        "uuid": "F7w5NSFkr2iEMLuXw"
+      },
+      {
+        "label": "Ranch / rambler",
+        "uuid": "qq9wx5KTBEhGNhZva"
+      },
+      {
+        "label": "2 stories",
+        "uuid": "4zCuky6ymf7NFa82D"
+      },
+      {
+        "label": "3 stories",
+        "uuid": "NWoHWhZNMhKoHSfHe"
+      },
+      {
+        "label": "Split level",
+        "uuid": "YAHgBXKynEiwdzNgJ"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyMarketingInfo",
+    "name": "Nearby schools, parks and amenities",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 47,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyLockPreference",
+    "name": "Preferred access setup",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 48,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Existing keypad",
+        "uuid": "Fvz2DE8iojEED6gDh"
+      },
+      {
+        "label": "New keypad",
+        "uuid": "CZPgnLNNtfzJit6e8"
+      },
+      {
+        "label": "Permanent lockbox",
+        "uuid": "wBjLqiNm6RDzGB2vL"
+      },
+      {
+        "label": "Discuss with Peak",
+        "uuid": "dWc7LP2PfA4S37zEB"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyHouseKeysAvailable",
+    "name": "House keys available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 49,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "cjT7Z75XvhXKEv679"
+      },
+      {
+        "label": "No",
+        "uuid": "NFHTT6y3MnGgDw9ub"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "wDm2raYCFZxbZhDLf"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyHouseKeysCount",
+    "name": "House keys count",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 50,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyHouseKeysInfo",
+    "name": "House keys details",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 51,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyMailboxKeysAvailable",
+    "name": "Mailbox keys available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 52,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "Nmr8RCb2Lm2rLS3k3"
+      },
+      {
+        "label": "No",
+        "uuid": "5Sy7793PshQXBvyDR"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "rvMaSiayftiaZFmsF"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyMailboxKeysCount",
+    "name": "Mailbox keys count",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 53,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyMailboxKeysInfo",
+    "name": "Mailbox keys details",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 54,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyGarageOpenersAvailable",
+    "name": "Garage door openers available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 55,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "BjRAvoPMQa9xtAYia"
+      },
+      {
+        "label": "No",
+        "uuid": "wms4xjv27J5vdTTGQ"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "WsFtWdMT7PZrBfMAK"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyGarageOpenersCount",
+    "name": "Garage door openers count",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 56,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyGarageOpenersInfo",
+    "name": "Garage door openers details",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 57,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyCommunityFobsAvailable",
+    "name": "Community keys / fobs available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 58,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "2t2WHAstP68GbGRyo"
+      },
+      {
+        "label": "No",
+        "uuid": "vkBNRDmq4eRpsndGE"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "ssypjwedmh97Xwuhk"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyCommunityFobsCount",
+    "name": "Community keys / fobs count",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 59,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyCommunityFobsInfo",
+    "name": "Community keys / fobs details",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 60,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyMailboxNumber",
+    "name": "Mailbox number",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 61,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyParkingSpot",
+    "name": "Assigned parking space",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 62,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyGarageKeypadAvailable",
+    "name": "Garage keypad code available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 63,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "YRTawLQhMfps5Mvh6"
+      },
+      {
+        "label": "No",
+        "uuid": "W79ELuCzDd8uzfhaP"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "wzy23s4o9gn9XmY2Q"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAlarmCodeAvailable",
+    "name": "Alarm code available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 64,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "xHGZ7FKM8GbTCB2o5"
+      },
+      {
+        "label": "No",
+        "uuid": "XcTtXqYz3EEfp2Zcd"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "yf8G7rGAybvsQr63S"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyFrontDoorCodeAvailable",
+    "name": "Front door code available?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 65,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "9gXDK36pes2My27gQ"
+      },
+      {
+        "label": "No",
+        "uuid": "vvFbrQv6GTeQt2AuY"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "gbjJA9mCXS3ewpX2g"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyAccessHandoff",
+    "name": "Access handoff arrangements",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 66,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyPrimaryBedroomLocation",
+    "name": "Primary bedroom location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 67,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyBasement",
+    "name": "Basement",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 68,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Finished",
+        "uuid": "g6JJhuA6o9mo52Bu6"
+      },
+      {
+        "label": "Unfinished",
+        "uuid": "QMvqJ6pGMF3FR2NGm"
+      },
+      {
+        "label": "Partially finished",
+        "uuid": "tJBF5wXuGhTCXkCk9"
+      },
+      {
+        "label": "None",
+        "uuid": "xRAcgYtYDjSQiq9hn"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "w2nDEGgps6gfpmffx"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyFireplace",
+    "name": "Fireplace?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 69,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "YgS2jKEu2cAJJLEqj"
+      },
+      {
+        "label": "No",
+        "uuid": "aZKQuzapHH4c2q69t"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "EJcnJg88AbuyZMkBX"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyFireplaceLocation",
+    "name": "Fireplace location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 70,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyFireplaceType",
+    "name": "Fireplace type",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 71,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Gas",
+        "uuid": "nehYbS8yms2ak9Y5R"
+      },
+      {
+        "label": "Wood burning",
+        "uuid": "FywkFKHHTgYMSwwEo"
+      },
+      {
+        "label": "Electric",
+        "uuid": "DRW7rzmDwTLF5mEHb"
+      },
+      {
+        "label": "Other",
+        "uuid": "ew37xyJMTw8XWZbrx"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyParkingTypes",
+    "name": "Parking types",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 72,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Garage",
+        "uuid": "8TsqzD5b3s4oALjhx"
+      },
+      {
+        "label": "Carport",
+        "uuid": "afPQHHrAtsWxTDdJN"
+      },
+      {
+        "label": "Driveway",
+        "uuid": "bodWzwKjeJCAoFfaA"
+      },
+      {
+        "label": "Community parking",
+        "uuid": "CKtdP7YW2q73XWLrY"
+      },
+      {
+        "label": "Off-street",
+        "uuid": "sLBoKgoQNTAZ6DPCs"
+      },
+      {
+        "label": "Street only",
+        "uuid": "7f7vvjCLEDJaTh6kh"
+      },
+      {
+        "label": "None",
+        "uuid": "iCkwwbE8FkE7cgkeP"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyStove",
+    "name": "Range / stove",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 73,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Gas",
+        "uuid": "zp9gRWYMLDcDFomSb"
+      },
+      {
+        "label": "Electric",
+        "uuid": "Er5sracX7JN65zNpf"
+      },
+      {
+        "label": "Induction",
+        "uuid": "KdXoAkeJm3XRGTgPC"
+      },
+      {
+        "label": "None",
+        "uuid": "JNg3PAW2XXCGQjhww"
+      },
+      {
+        "label": "Other",
+        "uuid": "XjQTnmnWbRqtB7FpH"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "ajAphGGWkkwqEofiJ"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyOtherAppliances",
+    "name": "Other appliance details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 74,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyWaterHeater",
+    "name": "Water heater",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 75,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Gas",
+        "uuid": "YcNC7BfjKZqP5PTuD"
+      },
+      {
+        "label": "Electric",
+        "uuid": "AzBNqKjyP7mdZEQWx"
+      },
+      {
+        "label": "Tankless",
+        "uuid": "ntWb9FoABHh6M27b2"
+      },
+      {
+        "label": "Other",
+        "uuid": "bPJJ7umMvMDN9xkdt"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "PT9zZ7rubJCnMpBBe"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyCooling",
+    "name": "Air conditioning",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 76,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Central air",
+        "uuid": "ApuTA9uZt7QWLeN3f"
+      },
+      {
+        "label": "Wall unit",
+        "uuid": "mroyRSCgnz6unRcEk"
+      },
+      {
+        "label": "Window unit",
+        "uuid": "FBXmqYipQnaFNxozF"
+      },
+      {
+        "label": "Evaporative cooler",
+        "uuid": "vGwP3KLa6Gvdoa5aG"
+      },
+      {
+        "label": "None",
+        "uuid": "Cu3YnN9M5pnxLZRND"
+      },
+      {
+        "label": "Other",
+        "uuid": "zRQ7JHn9H9ac45Sb5"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "mWdzDug9h9Hs4Gzjk"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyHeating",
+    "name": "Heat source",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 77,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Furnace",
+        "uuid": "EncthcxWJHWbDxRic"
+      },
+      {
+        "label": "Hot water / steam",
+        "uuid": "WbJH9bwpmZAA6SsJR"
+      },
+      {
+        "label": "Electric floor",
+        "uuid": "nzu9PCLA3aJ7Z8STi"
+      },
+      {
+        "label": "Wall",
+        "uuid": "fkyktGJAGfTaMDcdz"
+      },
+      {
+        "label": "Room heater",
+        "uuid": "dp76gg2HwYY6H7CYx"
+      },
+      {
+        "label": "Heat pump",
+        "uuid": "Ckj796rdMcPYkKbBJ"
+      },
+      {
+        "label": "Other",
+        "uuid": "KYSjvnnrr7jTz3ya4"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "pAod9xYappzBh5Kgt"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyFilterSize",
+    "name": "Furnace filter size",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 78,
+    "startCard": false
+  },
+  {
+    "uuid": "propertySprinklerControls",
+    "name": "Sprinkler control box location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 79,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyBreakerBox",
+    "name": "Breaker box / fuse location",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 80,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyElectricityResponsibility",
+    "name": "Electricity paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 81,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "QAQa7evkyPnz2LtQA"
+      },
+      {
+        "label": "Owner",
+        "uuid": "Ec2Tn5FRR2YR27cCR"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "JQqjfisXBBpfBoqBi"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "cdaXeHaJMKuQtaa2g"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "hfRKTJGvQfydYtdSh"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyGasResponsibility",
+    "name": "Gas paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 82,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "GZiDvyCduSEpwTNbk"
+      },
+      {
+        "label": "Owner",
+        "uuid": "hpY5GK785rmK9xHq8"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "TxKLczAxXPNJssppS"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "MPTM6CNoS4JhmpcG5"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "ZDPt5NnTHXfLBSAkL"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyWaterResponsibility",
+    "name": "Water paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 83,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "rRKLzGucH56bteoRw"
+      },
+      {
+        "label": "Owner",
+        "uuid": "Ywowb58Msom9yKMCn"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "mmNE88LuFNBjeBh7G"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "xtpR8zJTu3eWvCHQG"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "weAfmE6FAahvmGkoK"
+      }
+    ]
+  },
+  {
+    "uuid": "propertySewerResponsibility",
+    "name": "Sewer paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 84,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "4xPgpHpAoarf2wFnm"
+      },
+      {
+        "label": "Owner",
+        "uuid": "d2CS6Yg6fMGcrmbWF"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "TdWnkbkB73Sf2yBAs"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "KnRt9n8WiQRfAC559"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "WBW8SjyaGuCxafKEh"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyTrashResponsibility",
+    "name": "Trash paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 85,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "uMWJj8TJjNRNZL2i9"
+      },
+      {
+        "label": "Owner",
+        "uuid": "gbFxzY6bcNJ6iEF2F"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "2f5aFeSQCWiNpmhy9"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "9rsr9kTTKFY5RWJ6S"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "DfCTbwi2To4GSb2j7"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyCableProvider",
+    "name": "Cable provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 86,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyCableResponsibility",
+    "name": "Cable paid by",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 87,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "3sYQLg4pRXtc3zQ3P"
+      },
+      {
+        "label": "Owner",
+        "uuid": "X44tkA65fFpxfWwPw"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "sYYfYvMGhYXQPcvCn"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "oyRohjFghhHSNtKof"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "qLgGnfasHJ5nFb99L"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyTrashDays",
+    "name": "Trash collection days",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 88,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Monday",
+        "uuid": "jqCJLjzpnZvGPipXF"
+      },
+      {
+        "label": "Tuesday",
+        "uuid": "auqRNboyaGYd6eJyx"
+      },
+      {
+        "label": "Wednesday",
+        "uuid": "u2c7RDnfo4cAJotC7"
+      },
+      {
+        "label": "Thursday",
+        "uuid": "EfioeZaMhS5dpcoMT"
+      },
+      {
+        "label": "Friday",
+        "uuid": "hMkfqHfAGcDEdqxJz"
+      },
+      {
+        "label": "Saturday",
+        "uuid": "HEQYbXbXGh6B8Ni5B"
+      },
+      {
+        "label": "Sunday",
+        "uuid": "YDLTeXbHAZFvq7dsk"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "wnMddNNXQKmZNxqFE"
+      }
+    ]
+  },
+  {
+    "uuid": "propertySatelliteAllowed",
+    "name": "Satellite dish allowed?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 89,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "GW6eADGGJjatwemNg"
+      },
+      {
+        "label": "No",
+        "uuid": "DCunvyFKuZQdTtnn8"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "fbRQNjRYATz9psspo"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyOtherUtilities",
+    "name": "Other utility details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 90,
+    "startCard": false
+  },
+  {
+    "uuid": "propertySnowRemoval",
+    "name": "Snow removal responsibility",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 91,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "RqpkK6y4E99TqB9wz"
+      },
+      {
+        "label": "Owner",
+        "uuid": "bMFLNKLufjA86FxnK"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "WkncCC6fqfxwX3x58"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "faHHK7JovSoeBkPf4"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "M4MYPm8C9maRcxcX9"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyIrrigation",
+    "name": "Irrigation responsibility",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 92,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Tenant",
+        "uuid": "yjzmAhZjBsWLXGGLS"
+      },
+      {
+        "label": "Owner",
+        "uuid": "34jKJtzER2iBiWzSP"
+      },
+      {
+        "label": "HOA or condo",
+        "uuid": "MTvGGNZnF3Xqa2wXd"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "2Kd3gKoerSN2nkPPv"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "jf5WN6qeXma62h28c"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyFencedYard",
+    "name": "Fenced backyard",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 93,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "nhSrDnaZktZMdxuXS"
+      },
+      {
+        "label": "No",
+        "uuid": "Z49T2SftRH38opeqD"
+      },
+      {
+        "label": "Partial",
+        "uuid": "ruhm5QZyRiERksDY5"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "FFbwp2XrYWHxsz5sR"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyWarrantyProvider",
+    "name": "Maintenance / warranty provider",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 94,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyWarrantyAccount",
+    "name": "Policy or account reference",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 95,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyAssociationRulesAvailable",
+    "name": "Do you have the rules and bylaws?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 96,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "qjrWRMC3BNsi3qExB"
+      },
+      {
+        "label": "No",
+        "uuid": "9ENxyJN4ZP6YhrsNv"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "sHTNfPYajvQRxs9aj"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyRentalRestrictions",
+    "name": "Known rental restrictions?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 97,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "r2FX76HLs2riowRXL"
+      },
+      {
+        "label": "No",
+        "uuid": "Tb5X49gHcgH6b6qmw"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "jTjNenK8tMWxfGkiw"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyRentalRestrictionDetails",
+    "name": "Rental restriction details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 98,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyCommunityAmenities",
+    "name": "Community amenities",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 99,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Clubhouse",
+        "uuid": "uEzKP83XXeNKg7biY"
+      },
+      {
+        "label": "Pool",
+        "uuid": "hA6HRtPkXjpwYjruq"
+      },
+      {
+        "label": "Playground",
+        "uuid": "g4DWTPAp75YvQLcLY"
+      },
+      {
+        "label": "Tennis court",
+        "uuid": "vFGDNzTPPBGMJZeTM"
+      },
+      {
+        "label": "Fitness center",
+        "uuid": "mSBT26yJpFmjTZqCF"
+      },
+      {
+        "label": "Other",
+        "uuid": "sxYBpesg5vPdYKqY6"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyOtherAmenities",
+    "name": "Other community amenities",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 100,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyViolations",
+    "name": "Known building code or HOA violations?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 101,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "7GAtjsYzAZnDwcE6G"
+      },
+      {
+        "label": "No",
+        "uuid": "aNxvcFpHbz6zSDBAd"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "eqFkHQhRvmW2NPMcf"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyViolationDetails",
+    "name": "Violation details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 102,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyInsuranceStatus",
+    "name": "Property and liability insurance",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 103,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "9hBRWf8NdnfEhqdSh"
+      },
+      {
+        "label": "No",
+        "uuid": "cfgzmDjZrS6nJrT2z"
+      },
+      {
+        "label": "In progress",
+        "uuid": "danrfSYeTbXbKzrdm"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "nPGDMiDzj2XzsvJjT"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyInsuranceCarrier",
+    "name": "Insurance carrier",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 104,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyInsuranceAgent",
+    "name": "Insurance agent name",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 105,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyAdditionalInsured",
+    "name": "Peak listed as additional insured?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 106,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "vRcgESr8T6C9GNZH4"
+      },
+      {
+        "label": "No",
+        "uuid": "rJLP4dbsgsreY7YTg"
+      },
+      {
+        "label": "In progress",
+        "uuid": "Y8dHNe7wBcf6gnkEj"
+      },
+      {
+        "label": "To confirm",
+        "uuid": "MbWTfd9MGofgiL6YA"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyInsuranceFiles",
+    "name": "Insurance declaration page",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 107,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyBillsRequested",
+    "name": "Would you like Peak to review bills to pay on your behalf?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 108,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "LW6JMoLXak5xMsnzq"
+      },
+      {
+        "label": "No",
+        "uuid": "iA6bWDZ2m5tXENdLC"
+      },
+      {
+        "label": "Unknown",
+        "uuid": "jCQNKgxxPGn5AKP5P"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyBillDetails",
+    "name": "Bill and service details",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 109,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyPetsDogs",
+    "name": "Dogs",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 110,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "Wxvisx78JkppXvZEv"
+      },
+      {
+        "label": "No",
+        "uuid": "SjbcqsLnThDZ3avvb"
+      },
+      {
+        "label": "Property manager can decide",
+        "uuid": "uc6fEr2tsjJQwH3jP"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyPetsDogsCount",
+    "name": "Dogs maximum per household",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 111,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyPetsCats",
+    "name": "Cats",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 112,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "9QCagowTBQwhTuCgE"
+      },
+      {
+        "label": "No",
+        "uuid": "96xcaXCrnrXYjhtNi"
+      },
+      {
+        "label": "Property manager can decide",
+        "uuid": "9DDW69jj8ZwPXLTpp"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyPetsCatsCount",
+    "name": "Cats maximum per household",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 113,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyPetsSmallAnimals",
+    "name": "Other small animals",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 114,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "dnLGXaNbtXwgmgY8i"
+      },
+      {
+        "label": "No",
+        "uuid": "67spihgnq9ii43jXc"
+      },
+      {
+        "label": "Property manager can decide",
+        "uuid": "53bNRtDAifL5tnR4g"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyPetsSmallAnimalsCount",
+    "name": "Other small animals maximum per household",
+    "type": "number",
+    "optional": true,
+    "pinned": false,
+    "position": 115,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyPetNotes",
+    "name": "Pet preference notes",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 116,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyDocumentLeases",
+    "name": "Current tenant leases",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 117,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "HzMMH7fp6K5xikRYT"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "hdeTziccctQi3AYqa"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "uRKqKrXKDzTMW8JrZ"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyLeaseFiles",
+    "name": "Current tenant leases documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 118,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyDocumentMoveIn",
+    "name": "Move-in reports, photos and ledgers",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 119,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "4NXAtcoDAEK3T7Yqe"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "8tAHqBBRQgNRDwM5e"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "SwDM5jovBkbpFBAue"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyTenantFiles",
+    "name": "Move-in reports, photos and ledgers documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 120,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyDocumentInsurance",
+    "name": "Insurance declaration",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 121,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "es8xCBAvsixGvkJRM"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "HWmRGWwM8yAk33WJc"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "whrkYEmPfGzea95S7"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyDocumentEvictions",
+    "name": "Eviction orders and filings",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 122,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "3ghCkC7EpLY7NJNab"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "dXPoPoCBj9KckeFsL"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "LE43MR3xomqp8CCvs"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyEvictionFiles",
+    "name": "Eviction orders and filings documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 123,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyDocumentSubsidies",
+    "name": "Subsidy contracts and statements",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 124,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "L9mwcjcQ2WPu2kDLf"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "iqZgM9CaoNeeJwySi"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "dH9EnX2fPK5eSrxak"
+      }
+    ]
+  },
+  {
+    "uuid": "propertySubsidyFiles",
+    "name": "Subsidy contracts and statements documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 125,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyDocumentAssociation",
+    "name": "HOA declarations, rules and bylaws",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 126,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "YiMRcRk3k22FFw7mp"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "JK3kznHLWvq3kNdD6"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "FYYaYdueqRSropQ7p"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyDocumentServices",
+    "name": "Other service contracts",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 127,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Attached",
+        "uuid": "DdpZffyQfxzLrdybQ"
+      },
+      {
+        "label": "Not applicable",
+        "uuid": "rChtYppyTZ3cBsuLi"
+      },
+      {
+        "label": "Will send later",
+        "uuid": "7Rd47bWBryG88WbbK"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyServiceFiles",
+    "name": "Other service contracts documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 128,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyRentReadyHelp",
+    "name": "Would you like help preparing the property?",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 129,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "bvseHJt6u6hNMANEA"
+      },
+      {
+        "label": "No",
+        "uuid": "EtreJ99FPSsmRM2m4"
+      },
+      {
+        "label": "Let’s discuss",
+        "uuid": "XarnR998Faj4Gcym6"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyRentReadyNotes",
+    "name": "Preparation needs",
+    "type": "text",
+    "optional": true,
+    "pinned": false,
+    "position": 130,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyRentReadyItems",
+    "name": "Areas that need attention",
+    "type": "multiselect",
+    "optional": true,
+    "pinned": false,
+    "position": 131,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Appliances",
+        "uuid": "voY4xrvYEKtrw72mD"
+      },
+      {
+        "label": "Cabinets and drawers",
+        "uuid": "kp4vGc4YjTZsH4yMM"
+      },
+      {
+        "label": "Lights and bulbs",
+        "uuid": "ehz2s3H5pobKuZWhz"
+      },
+      {
+        "label": "Trim and baseboards",
+        "uuid": "ATdKC9Rr5MLZTdDMs"
+      },
+      {
+        "label": "Window coverings",
+        "uuid": "jBPQSkr3wMc7rMd3q"
+      },
+      {
+        "label": "Walls and ceilings",
+        "uuid": "qmtB6TTteRFw3Rwc5"
+      },
+      {
+        "label": "Heating systems and filters",
+        "uuid": "4Lzoa5osM8wtatFR3"
+      },
+      {
+        "label": "Fireplace",
+        "uuid": "RMkbf75fMbxF5Jxve"
+      },
+      {
+        "label": "Plumbing fixtures",
+        "uuid": "84AEJMkygfi9b6iym"
+      },
+      {
+        "label": "Bathroom tile and enclosures",
+        "uuid": "DNdEKQgHM8bDkq4iR"
+      },
+      {
+        "label": "Windows and tracks",
+        "uuid": "ZdTjcbaD39skES3v9"
+      },
+      {
+        "label": "Doors and tracks",
+        "uuid": "SkvabKrXbpNqYstfE"
+      },
+      {
+        "label": "Outdoor areas and garage",
+        "uuid": "jyjbemGHD6hhRMTGp"
+      },
+      {
+        "label": "Hard floors",
+        "uuid": "wr2Lpc5vC92tThY7X"
+      },
+      {
+        "label": "Carpets",
+        "uuid": "BgcLiHWaCd3Tm6AaN"
+      },
+      {
+        "label": "Lawn and landscaping",
+        "uuid": "aAd7XWkPuqNGh24kA"
+      },
+      {
+        "label": "Satellite equipment",
+        "uuid": "vhwc6m7ZEnRDrP5iQ"
+      },
+      {
+        "label": "Smoke / carbon monoxide alarms",
+        "uuid": "SeaNzji7gZc7GjsiW"
+      }
+    ]
+  },
+  {
+    "uuid": "propertySubmittedBy",
+    "name": "Your full name",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 132,
+    "startCard": false
+  },
+  {
+    "uuid": "propertyInformationConfirmed",
+    "name": "I reviewed these answers and believe they are accurate",
+    "type": "singleselect",
+    "optional": true,
+    "pinned": false,
+    "position": 133,
+    "startCard": false,
+    "data": [
+      {
+        "label": "Yes",
+        "uuid": "QKJGDrdHK8hrWerSX"
+      }
+    ]
+  },
+  {
+    "uuid": "propertyPortalRequestId",
+    "name": "Portal creation request",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 134,
+    "startCard": false
   }
 ]

@@ -1,4 +1,3 @@
-import { peakBoard } from './peak-board.js';
 import { HttpError } from './http.js';
 
 const defaultBase = 'https://core-api.getaptly.com';
@@ -6,7 +5,7 @@ const idPattern = /^[A-Za-z0-9]{8,40}$/;
 
 // Account-specific board IDs must be explicitly configured; never fall back to another account.
 export const ownerBoardId = env => configuredBoard(env.APTLY_OWNER_BOARD_ID || 'iR26Sp874uyGEWF66');
-export const propertyBoardId = env => configuredBoard(env.APTLY_ONBOARDING_BOARD_ID || peakBoard);
+export const propertyBoardId = env => configuredBoard(env.APTLY_PROPERTY_BOARD_ID || 'iaK4g9zZ2az7Ky6tt');
 function configuredBoard(value) {
   if (!value) throw new HttpError(503, 'The owner portal boards are not configured yet.');
   return checkedId(value);

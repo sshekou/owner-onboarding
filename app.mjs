@@ -1,5 +1,7 @@
 import { steps, validateStep, visibleGroups } from './schema.mjs';
 
+const lastStep = steps.length - 1;
+let newPropertyRequestId;
 const main = document.querySelector('main');
 const icons = {
   arrow: '<path d="M4 8h11m-4-4 4 4-4 4"/>',
@@ -293,7 +295,7 @@ async function renderProperties(focus = true) {
   main.innerHTML = `<article class="portal-page"><p class="eyebrow">YOUR PORTFOLIO</p><h1 tabindex="-1">My Properties</h1><p class="lead">Your homes, all in one place. Review managed properties and complete your onboarding.</p>
     <section class="property-section"><div class="section-heading"><h2>Managed properties</h2><span>${managed.length}</span></div>
     ${managed.length ? `<div class="managed-grid">${managed.map(p => `<article class="managed-card"><div class="property-card-icon">${icon('home', 26)}</div><span class="property-status">${escape(p.status)}</span><h3>${escape(p.address)}</h3><p>${[p.beds !== null ? escape(p.beds) + ' beds' : '', p.baths !== null ? escape(p.baths) + ' baths' : ''].filter(Boolean).join(' · ') || 'Managed by Peak Properties'}</p></article>`).join('')}</div>` : '<div class="portal-empty"><h3>No managed properties linked yet</h3><p>Your properties appear here when Peak Properties links your contact as an owner. You can still complete onboarding below.</p></div>'}</section>
-    <section class="property-section"><div class="section-heading"><h2>Onboarding</h2><span>${cases.length}</span></div><ul class="case-list">${cases.map(c => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(c.id)}"><span><strong>${escape(c.address || 'New property onboarding')}</strong><small>${statusLabels[c.status] || escape(c.status)}</small></span><span>View</span></button></li>`).join('')}</ul>${!cases.length ? '<div class="portal-empty"><p>No active onboarding requests. Contact Peak Properties if you expected to see one.</p></div>' : ''}</section><p class="form-status" role="alert" tabindex="-1"></p></article>`;
+    <section class="property-section"><div class="section-heading"><h2>Onboarding</h2><span>${cases.length}</span></div>${ownerIntake?.status === 'submitted' && ['Ready for review','Onboarded'].includes(ownerIntake.stage) ? '<button class="button primary" type="button" data-action="add-property">Add a property</button>' : '<p class="notice info">Complete your Owner Onboarding before adding properties.</p>'}<ul class="case-list">${cases.map(c => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(c.id)}"><span><strong>${escape(c.address || 'New property onboarding')}</strong><small>${statusLabels[c.status] || escape(c.status)}</small></span><span>View</span></button></li>`).join('')}</ul>${!cases.length ? '<div class="portal-empty"><p>No property onboarding started yet. Add your first property when your owner information is complete.</p></div>' : ''}</section><p class="form-status" role="alert" tabindex="-1"></p></article>`;
   portalShell();
   if (focus) focusTitle();
 }
@@ -332,7 +334,7 @@ function renderOwnerIntake(intake, focus = true) {
     content = `${intake.corrections ? `<p class="notice info">${escape(intake.corrections)}</p>` : ''}
       <p class="muted">Verified email · ${escape(intake.email)}</p>
       <form id="owner-intake-form" class="flow-form" novalidate>
-        <section class="section-card"><h2>Owner details</h2>${field('legalName', 'Legal owner or entity name', 200, true)}</section>
+        <section class="section-card"><h2>Owner details</h2>${field('legalName', 'Legal owner or entity name', 200, true)}${field('coOwnerName', 'Co-owner name (if applicable)', 200, true)}</section>
         <section class="section-card"><h2>Primary contact</h2><div class="fields">${field('contactName', 'Full name', 200)}${field('contactPhone', 'Phone number (optional)', 40)}</div><p class="muted">Email: ${escape(intake.email)} · Verified</p></section>
         <section class="section-card">
           <h2>Mailing address (optional)</h2>
@@ -341,10 +343,11 @@ function renderOwnerIntake(intake, focus = true) {
             ${field('mailingUnit', 'Unit or suite', 80, true)}
             ${field('mailingCity', 'City', 100)}
             ${field('mailingState', 'State', 100)}
-            ${field('mailingZip', 'Postal code', 30)}
+            ${field('mailingZip', 'Postal code', 30)}${field('mailingCountry', 'Country', 100)}
           </div>
         </section>
-        <section class="section-card"><h2>Owner payments</h2><label for="owner-paymentMethod">Preferred payment method</label><select class="control" id="owner-paymentMethod" name="paymentMethod">${['To confirm', 'ACH', 'Check', 'Other'].map(value => `<option ${draft.paymentMethod === value ? 'selected' : ''}>${escape(value)}</option>`).join('')}</select><small class="field-error" id="owner-error-paymentMethod" hidden></small><p class="muted">Peak Properties will arrange payment setup separately. ACH authorization is collected through a separate form.</p></section>
+        <section class="section-card"><h2>Tax documents and payments</h2><p class="muted">Peak will arrange secure collection of your W-9 and tax identifier separately.</p><label for="owner-paymentMethod">Preferred payment method</label><select class="control" id="owner-paymentMethod" name="paymentMethod">${['To confirm', 'ACH', 'Check', 'Other'].map(value => `<option ${draft.paymentMethod === value ? 'selected' : ''}>${escape(value)}</option>`).join('')}</select><small class="field-error" id="owner-error-paymentMethod" hidden></small><p class="muted">Peak Properties will arrange payment setup separately. ACH authorization is collected through a separate form.</p></section>
+        <section class="section-card"><h2>Entity documents</h2><p class="muted">Attach articles of incorporation or other entity formation documents, if applicable.</p><ul class="file-list">${(intake.entityFiles||[]).map(f=>`<li>${escape(f.name)}</li>`).join('')}</ul><label class="button secondary" for="owner-entity-file">Choose a document</label><input class="visually-hidden" id="owner-entity-file" type="file" data-owner-upload="true" accept=".pdf,.jpg,.jpeg,.png,.heic,.docx"><p class="muted">Up to 5 files, 10 MB each. Files are sent to Peak when selected.</p></section>
         ${intake.draft.savedAt ? '<p class="muted" role="status">Draft saved.</p>' : ''}
         <div class="form-buttons">
           <button type="submit" class="button primary" data-owner-action="submit">Submit owner information ${icon('arrow')}</button>
@@ -388,11 +391,11 @@ function fileControl({ key, label, multiple }) {
   const hideChooser = !multiple && added.length > 0;
   return `<div class="field full file-field">
     <span id="${key}">${label}</span>
-    <span class="hint">PDF, JPG, PNG, HEIC or DOCX, up to 10 MB each.${multiple ? ' You can attach up to 5.' : ''}</span>
+    <span class="hint">PDF, JPG, PNG, HEIC or DOCX, up to 10 MB each.${multiple ? ' You can attach up to 5 new files.' : ''}</span>
     ${onFile.length ? `<ul class="file-list" aria-label="Already with Peak Properties">${onFile.map(file => `<li><span>${escape(file.name)}</span><span class="muted">Already with Peak Properties</span></li>`).join('')}</ul>` : ''}
     ${added.length ? `<ul class="file-list" aria-label="Attached now">${added.map(file => `<li><span>${escape(file.name)} <span class="muted">${size(file.size)}</span></span>
       <button class="text-button" type="button" data-action="remove-file" data-key="${key}" data-file="${escape(file.id)}" aria-label="Remove ${escape(file.name)}">Remove</button></li>`).join('')}</ul>` : ''}
-    ${hideChooser ? '' : `<div class="file-actions"><input class="visually-hidden" type="file" id="file-${key}" data-upload="${key}" accept="${fileTypes}" aria-describedby="status-${key}">
+    ${hideChooser ? '' : `<div class="file-actions"><input class="visually-hidden" type="file" id="file-${key}" data-upload="${key}" aria-label="${escape(label)}" accept="${fileTypes}" aria-describedby="status-${key}">
       <label class="button secondary" for="file-${key}">${added.length ? 'Add another file' : 'Choose a file'}</label></div>`}
     <small class="field-error" role="status" id="status-${key}">${escape(fileMessages[key] || '')}</small>
   </div>`;
@@ -406,7 +409,9 @@ function control(field) {
   const described = [help ? 'hint-' + key : '', error ? 'error-' + key : ''].filter(Boolean).join(' ');
   const attr = `class="control" id="${key}" name="${key}" maxlength="1000" ${described ? `aria-describedby="${described}"` : ''} ${error ? 'aria-invalid="true"' : ''} ${field.required || ['proposedLegalName', 'existingOwnerCorrection'].includes(key) ? 'required' : ''} ${key === 'contactEmail' ? 'readonly' : ''}`;
   let widget;
-  if (type === 'select') {
+  if (type === 'checklist') {
+    return `<fieldset class="field full checklist"><legend>${escape(label)}</legend><div class="choice-grid">${field.options.map((option,index)=>`<label class="check"><input type="checkbox" name="${key}" id="${key}-${index}" data-checklist="true" value="${escape(option)}" ${value.split('\n').includes(option)?'checked':''}><span>${escape(option)}</span></label>`).join('')}</div>${help?`<small class="hint">${help}</small>`:''}</fieldset>`;
+  } else if (type === 'select') {
     widget = `<select ${attr}><option value="">Select an option</option>${field.options.map(option => `<option ${value === option ? 'selected' : ''}>${escape(option)}</option>`).join('')}</select>`;
   } else if (type === 'textarea') {
     widget = `<textarea ${attr} rows="3">${escape(value)}</textarea>`;
@@ -451,9 +456,9 @@ function sectionCard(group) {
 }
 
 function reviewSections() {
-  const cards = steps.slice(0, 5).map(({ label }, index) => {
+  const cards = steps.slice(0, lastStep).map(({ label }, index) => {
     const fields = visibleGroups(index, state.engagement, answers).flatMap(group => group.fields);
-    const rows = index === 0 ? [['Signed legal name', state.engagement.owner.legalName], ['Owner details reviewed', answers.ownerConfirmed]] : [];
+    const rows = index === 0 ? [['Legal owner name', state.engagement.owner.legalName], ['Owner details reviewed', answers.ownerConfirmed]] : [];
     if (index === 0 && state.engagement.owner.relationship === 'existing') {
       rows.push(['Primary contact on file', state.engagement.owner.contact.name]);
     }
@@ -462,7 +467,7 @@ function reviewSections() {
     if (index === 2 && answers.propertyOccupancy === 'Tenant occupied') rows.push(['Inspection', 'Peak Properties will coordinate with the tenant']);
     return `<section class="review-section"><header><h3>${label}</h3>
       <button class="text-button" type="button" data-action="go" data-step="${index}" aria-label="Edit ${escape(label)}">Edit</button></header>
-      ${rows.length ? `<dl>${rows.map(([name, value]) => `<dt>${escape(name)}</dt><dd>${escape(value || 'To confirm')}</dd>`).join('')}</dl>` : '<p class="muted">No details entered.</p>'}</section>`;
+      ${rows.length ? `<dl>${rows.map(([name, value]) => `<dt>${escape(name)}</dt><dd>${escape(String(value || 'To confirm').replaceAll('\n', ', '))}</dd>`).join('')}</dl>` : '<p class="muted">No details entered.</p>'}</section>`;
   }).join('');
   const documents = state.documents.length
     ? `<ul class="document-list">${state.documents.map(({ label }) => `<li><strong>${label}</strong> · Outstanding</li>`).join('')}</ul>
@@ -474,7 +479,7 @@ function reviewSections() {
 }
 
 function stepBody() {
-  if (step === 5) return reviewSections();
+  if (step === lastStep) return reviewSections();
   let content = visibleGroups(step, state.engagement, answers).map(sectionCard).join('');
   if (step === 0) {
     content += `<div><label class="check ${errors.ownerConfirmed ? 'error' : ''}"><input type="checkbox" id="ownerConfirmed"
@@ -486,10 +491,10 @@ function stepBody() {
   if (step === 2 && answers.propertyOccupancy === 'Tenant occupied') {
     content += '<p class="notice info">Peak Properties will coordinate the inspection directly with the tenant.</p>';
   }
-  if (step === 4 && answers.propertyHasAssociation === 'Unsure') {
+  if (step === 5 && answers.propertyHasAssociation === 'Unsure') {
     content += '<p class="notice info">The Peak Properties team will help confirm whether an association applies.</p>';
   }
-  if (step === 4 && answers.propertyHasAssociation === 'Yes' && answers.propertyAssociationApprovalRequired === 'Yes' && answers.propertyAssociationApprovalStatus !== 'Yes') {
+  if (step === 5 && answers.propertyHasAssociation === 'Yes' && answers.propertyAssociationApprovalRequired === 'Yes' && answers.propertyAssociationApprovalStatus !== 'Yes') {
     content += '<p class="notice info">The Peak Properties team will follow up on the outstanding approval.</p>';
   }
   return content;
@@ -547,7 +552,7 @@ function renderWizard(focus = false) {
     const property = state.engagement.property;
     const meta = steps[step];
     main.innerHTML = `<div class="workspace">
-      <div class="workspace-bar"><p>Owner onboarding</p><div>
+      <div class="workspace-bar"><p>Property onboarding</p><div>
         ${cases.length > 1 ? '<button class="button secondary" type="button" data-action="switch">Your properties</button>' : ''}
         <button class="button secondary" type="button" data-action="save-exit">Save and exit</button>
       </div></div>
@@ -555,8 +560,8 @@ function renderWizard(focus = false) {
         <aside class="sidebar">
           <section class="property-summary">
             <div class="icon-tile">${icon('home', 18)}</div>
-            <h2>${escape(property.propertyStreet)}</h2>
-            <p>${escape(property.propertyCity)}, ${escape(property.propertyState)} ${escape(property.propertyZip)}</p>
+            <h2>${escape(property.propertyStreet || 'New property')}</h2>
+            <p>${escape([property.propertyCity, property.propertyState, property.propertyZip].filter(Boolean).join(' ')) || 'Add the address to get started.'}</p>
           </section>
           ${wizardNav()}
         </aside>
@@ -572,8 +577,8 @@ function renderWizard(focus = false) {
             <div class="wizard-actions">
               <div>${step > 0 ? `<button class="button secondary" type="button" data-action="go" data-step="${step - 1}">${icon('back')} Back</button>` : ''}</div>
               <div class="form-buttons">
-                ${step < 5 && maxVisited === 5 ? '<button class="text-button" type="button" data-action="go" data-step="5">Return to review</button>' : ''}
-                <button class="button primary" type="submit">${step === 5 ? 'Submit onboarding' : 'Continue'} ${icon('arrow')}</button>
+                ${step < lastStep && maxVisited === lastStep ? `<button class="text-button" type="button" data-action="go" data-step="${lastStep}">Return to review</button>` : ''}
+                <button class="button primary" type="submit">${step === lastStep ? 'Submit onboarding' : 'Continue'} ${icon('arrow')}</button>
               </div>
             </div>
           </form>
@@ -756,7 +761,7 @@ main.addEventListener('submit', event => {
     return;
   }
   run(async () => {
-    await save(Math.min(step + 1, 5), { advance: step < 5, submit: step === 5 });
+    await save(Math.min(step + 1, lastStep), { advance: step < lastStep, submit: step === lastStep });
     renderWizard(true);
   });
 });
@@ -764,6 +769,7 @@ main.addEventListener('submit', event => {
 const conditional = new Set([
   'propertyOccupancy', 'inspectionOwnerAttending', 'inspectionAlarmPresent', 'propertyLawnCare',
   'propertyHasAssociation', 'propertyAssociationApprovalRequired', 'propertyAssociationApprovalStatus',
+  'propertyFireplace','propertyRentalRestrictions','propertyViolations','propertyBillsRequested',
 ]);
 main.addEventListener('input', event => {
   const ownerField = event.target.closest('#owner-intake-form [aria-invalid]');
@@ -774,7 +780,7 @@ main.addEventListener('input', event => {
   }
   const field = event.target;
   if (mode !== 'wizard' || !field.name || !field.closest('#flow-form')) return;
-  answers[field.name] = field.type === 'checkbox' ? (field.checked ? 'Yes' : '') : field.value;
+  answers[field.name] = field.dataset.checklist ? Array.from(main.querySelectorAll('input[data-checklist]:checked')).filter(e=>e.name===field.name).map(e=>e.value).join('\n') : field.type === 'checkbox' ? (field.checked ? 'Yes' : '') : field.value;
   dirty = true;
   if (errors[field.name]) {
     delete errors[field.name];
@@ -791,6 +797,17 @@ main.addEventListener('input', event => {
 
 main.addEventListener('change', event => {
   const field = event.target;
+  if (mode === 'owner-intake' && field.dataset.ownerUpload && field.files?.[0]) {
+    const file=field.files[0];
+    const values=Object.fromEntries(new FormData(document.querySelector('#owner-intake-form')));
+    run(async()=>{
+      ownerIntake=(await api('owner-intake/draft',{answers:values,revision:ownerIntake.draft.revision})).intake;
+      const form=new FormData();form.append('file',file);
+      const response=await fetch('/api/owner-intake/upload',{method:'POST',body:form});
+      const data=await response.json();if(!response.ok)throw new Error(data.message);
+      renderOwnerIntake(data.intake,false);
+    });return;
+  }
   if (mode === 'wizard' && field.dataset.upload && field.files?.[0]) {
     const [file] = field.files;
     run(() => upload(field.dataset.upload, file));
@@ -806,14 +823,28 @@ main.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || busy) return;
   const { action, key } = button.dataset;
+  if (action === 'add-property') {
+    run(async()=>{
+      newPropertyRequestId ||= crypto.randomUUID();
+      const next = await api('cases/start',{requestId:newPropertyRequestId});
+      caseId = next.engagement.id;
+      applyState(next);
+      newPropertyRequestId = undefined;
+      cases = (await api('cases')).cases;
+      route('/onboarding'); renderWizard(true);
+    });
+    return;
+  }
   if (action === 'profile' || action === 'properties' || action === 'portal-exit' || action === 'owner-onboarding') {
+    const ownerForm = document.querySelector('#owner-intake-form');
+    const ownerValues = ownerForm ? Object.fromEntries(new FormData(ownerForm)) : null;
     run(async () => {
       if (mode === 'profile' && document.querySelector('#profile-form')?.dataset.dirty === 'true') {
         if (!window.confirm('Leave without saving your profile changes?')) return;
       }
       if (mode === 'owner-intake' && ownerIntake?.status === 'open') {
         const form = document.querySelector('#owner-intake-form');
-        if (form) ownerIntake = (await api('owner-intake/draft', { answers: Object.fromEntries(new FormData(form)), revision: ownerIntake.draft.revision })).intake;
+        if (form) ownerIntake = (await api('owner-intake/draft', { answers: ownerValues, revision: ownerIntake.draft.revision })).intake;
       }
       if (mode === 'wizard' && dirty && !state.receipt) await save(step);
       if (action === 'portal-exit') { await api('auth/exit', {}); exitScreen('You are signed out.', false); return; }

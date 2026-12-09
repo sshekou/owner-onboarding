@@ -7,13 +7,15 @@
       "ownerPrimaryContact",
       "ownerRelationship",
       "ownerMailingAddress",
-      "ownerAdditionalContacts"
+      "ownerAdditionalContacts",
+      "ownerCoOwnerName",
+      "ownerMailingCountry"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
     "createdAt": "2026-12-09T16:01:28.059Z",
-    "updatedAt": "2026-12-09T16:04:25.339Z"
+    "updatedAt": "2026-12-09T16:17:36.923Z"
   },
   {
     "uuid": "7a379921320d4df0892c7a62f42e6256",
@@ -21,12 +23,14 @@
     "fieldUuids": [
       "entityConfirmedAt",
       "msaSignStatus",
-      "managementAgreement"
+      "managementAgreement",
+      "ownerEntityDocuments"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:01:28.334Z"
+    "createdAt": "2026-12-09T16:01:28.334Z",
+    "updatedAt": "2026-12-09T16:17:37.033Z"
   },
   {
     "uuid": "dcfe04357707419fb4abd94b9fe35bbc",
@@ -40,7 +44,8 @@
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:01:28.453Z"
+    "createdAt": "2026-12-09T16:01:28.453Z",
+    "updatedAt": "2026-12-09T16:17:37.129Z"
   },
   {
     "uuid": "9391aa03580341c6a3146473ad7c5390",
@@ -54,7 +59,8 @@
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:01:28.594Z"
+    "createdAt": "2026-12-09T16:01:28.594Z",
+    "updatedAt": "2026-12-09T16:17:37.231Z"
   },
   {
     "uuid": "c5c885ab782f4a90b7db510e2840613b",
@@ -72,6 +78,6 @@
     "pinned": false,
     "createdAt": "2026-12-09T16:01:28.716Z",
     "description": "Track receipt and review of the separately collected ACH authorization. Keep bank account and routing numbers in the separate payment setup system.",
-    "updatedAt": "2026-12-09T16:03:22.211Z"
+    "updatedAt": "2026-12-09T16:17:37.339Z"
   }
 ]

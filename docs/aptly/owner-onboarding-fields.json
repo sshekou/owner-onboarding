@@ -498,5 +498,32 @@
     "pinned": false,
     "reference": false,
     "needsTypeformQuestion": false
+  },
+  {
+    "uuid": "ownerCoOwnerName",
+    "name": "Co-owner name",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 23,
+    "startCard": false
+  },
+  {
+    "uuid": "ownerMailingCountry",
+    "name": "Mailing country",
+    "type": "string",
+    "optional": true,
+    "pinned": false,
+    "position": 24,
+    "startCard": false
+  },
+  {
+    "uuid": "ownerEntityDocuments",
+    "name": "Entity formation documents",
+    "type": "files",
+    "optional": true,
+    "pinned": false,
+    "position": 25,
+    "startCard": false
   }
 ]

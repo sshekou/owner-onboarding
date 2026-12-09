@@ -1,4 +1,4 @@
-import { fileFields, groups, steps, visibleGroups } from '../../schema.mjs';
+import { fileFields, groups, steps, visibleGroups, documentChecklist } from '../../schema.mjs';
 
 /*
  * Translation between the onboarding form and the two Aptly boards. Everything here is pure, so it is
@@ -79,7 +79,7 @@ export function buildEngagement({ owner, property, contact, ownerEditable }) {
 
 // Fields in a `when` group are hidden until answered, so read every field regardless of visibility.
 const everyField = groups.flatMap(step => step.flatMap(section => section.fields));
-const boardField = ({ key }) => /^(property|inspection)/.test(key) && !/^property(Street|Unit|City|State|Zip)$/.test(key);
+const boardField = ({ key }) => /^(property|inspection|hoaContact)/.test(key) && !/^property(Street|Unit|City|State|Zip)$/.test(key);
 
 /** Starting answers: what is on the cards today. A saved draft replaces them. */
 export function initialAnswers({ engagement, property, hoaContact }) {
@@ -95,8 +95,8 @@ export function initialAnswers({ engagement, property, hoaContact }) {
     if (field.key === 'propertyAssociationApprovalRequired' && value === 'Unsure') value = 'Unknown';
     if (field.key === 'propertyAssociationApprovalStatus') value = approvalStatusBack[value] ?? '';
     if (field.type === 'date') value = text(value).slice(0, 10);
-    value = text(value);
-    if (field.options && !field.options.includes(value)) continue;
+    value = field.type === 'checklist' ? (Array.isArray(value) ? value.join('\n') : text(value)) : text(value);
+    if (field.type !== 'checklist' && field.options && !field.options.includes(value)) continue;
     answers[field.key] = value;
   }
   if (hoaContact) {
@@ -134,10 +134,11 @@ export function proposeSubmission({ engagement, answers, files, property, owner,
     const answer = answers[key];
     if (!answer) {
       // An owner who emptied a text or number box on a corrections round expects the old value to go.
-      if (filled(property[key]) && ['text', 'textarea', 'number', 'date'].includes(field.type)) propertyFields[key] = null;
+      if (filled(property[key]) && ['text', 'textarea', 'number', 'date', 'email', 'tel', 'select', 'checklist'].includes(field.type)) propertyFields[key] = field.type === 'checklist' && key !== 'propertyAppliances' ? [] : null;
       continue;
     }
-    if (field.type === 'number') propertyFields[key] = Number(answer);
+    if (field.type === 'checklist') propertyFields[key] = key === 'propertyAppliances' ? answer : answer.split('\n');
+    else if (field.type === 'number') propertyFields[key] = Number(answer);
     else if (key === 'inspectionAlarmOff') propertyFields[key] = alarmOff[answer];
     else if (key === 'propertyAssociationApprovalRequired') propertyFields[key] = approvalRequired[answer] ?? answer;
     else if (key === 'propertyAssociationApprovalStatus') propertyFields[key] = approvalStatus[answer];
@@ -182,6 +183,14 @@ export function proposeSubmission({ engagement, answers, files, property, owner,
       if (onCard[key]?.length) followUps.push({ reason: `New file uploaded for ${label || key}; the file already on the card was kept` });
       else propertyFields[key] = added.at(-1);
     }
+  }
+
+
+  for (const [suffix,label,fileKey] of documentChecklist) {
+    const status = answers['propertyDocument'+suffix];
+    const attached = (files[fileKey]?.length || onCard[fileKey]?.length);
+    if (status === 'Will send later' || !status) followUps.push({reason: label + ' to confirm or collect'});
+    if (status === 'Attached' && !attached) followUps.push({reason: label + ' marked attached, but no file was received'});
   }
 
   const owners = ownerEditable ? {

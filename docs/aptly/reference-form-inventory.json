@@ -1,0 +1,2058 @@
+[
+  {
+    "id": "id_3",
+    "inputs": [
+      {
+        "name": "q3_ownerName3[first]",
+        "type": "text"
+      },
+      {
+        "name": "q3_ownerName3[last]",
+        "type": "text"
+      }
+    ],
+    "label": "Owner Name*"
+  },
+  {
+    "id": "id_57",
+    "inputs": [
+      {
+        "name": "q57_coownerName57[first]",
+        "type": "text"
+      },
+      {
+        "name": "q57_coownerName57[last]",
+        "type": "text"
+      }
+    ],
+    "label": "Co-Owner Name (if applicable)"
+  },
+  {
+    "id": "id_4",
+    "inputs": [
+      {
+        "name": "q4_email",
+        "type": "email"
+      }
+    ],
+    "label": "Email*"
+  },
+  {
+    "id": "id_6",
+    "inputs": [
+      {
+        "name": "q6_phoneNumber[area]",
+        "type": "tel"
+      },
+      {
+        "name": "q6_phoneNumber[phone]",
+        "type": "tel"
+      }
+    ],
+    "label": "Phone Number*"
+  },
+  {
+    "id": "id_5",
+    "inputs": [
+      {
+        "name": "q5_ownersAddress[addr_line1]",
+        "type": "text"
+      },
+      {
+        "name": "q5_ownersAddress[addr_line2]",
+        "type": "text"
+      },
+      {
+        "name": "q5_ownersAddress[city]",
+        "type": "text"
+      },
+      {
+        "name": "q5_ownersAddress[state]",
+        "type": "text"
+      },
+      {
+        "name": "q5_ownersAddress[postal]",
+        "type": "text"
+      },
+      {
+        "name": "q5_ownersAddress[country]",
+        "options": [
+          "Please Select",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+          "Angola",
+          "Anguilla",
+          "Antigua and Barbuda",
+          "Argentina",
+          "Armenia",
+          "Aruba",
+          "Australia",
+          "Austria",
+          "Azerbaijan",
+          "The Bahamas",
+          "Bahrain",
+          "Bangladesh",
+          "Barbados",
+          "Belarus",
+          "Belgium",
+          "Belize",
+          "Benin",
+          "Bermuda",
+          "Bhutan",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Brunei",
+          "Bulgaria",
+          "Burkina Faso",
+          "Burundi",
+          "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Cape Verde",
+          "Cayman Islands",
+          "Central African Republic",
+          "Chad",
+          "Chile",
+          "China",
+          "Christmas Island",
+          "Cocos (Keeling) Islands",
+          "Colombia",
+          "Comoros",
+          "Congo",
+          "Cook Islands",
+          "Costa Rica",
+          "Cote d'Ivoire",
+          "Croatia",
+          "Cuba",
+          "Curaçao",
+          "Cyprus",
+          "Czech Republic",
+          "Democratic Republic of the Congo",
+          "Denmark",
+          "Djibouti",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Eritrea",
+          "Estonia",
+          "Ethiopia",
+          "Falkland Islands",
+          "Faroe Islands",
+          "Fiji",
+          "Finland",
+          "France",
+          "French Polynesia",
+          "Gabon",
+          "The Gambia",
+          "Georgia",
+          "Germany",
+          "Ghana",
+          "Gibraltar",
+          "Greece",
+          "Greenland",
+          "Grenada",
+          "Guadeloupe",
+          "Guam",
+          "Guatemala",
+          "Guernsey",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guyana",
+          "Haiti",
+          "Honduras",
+          "Hong Kong",
+          "Hungary",
+          "Iceland",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Jamaica",
+          "Japan",
+          "Jersey",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kiribati",
+          "North Korea",
+          "South Korea",
+          "Kosovo",
+          "Kuwait",
+          "Kyrgyzstan",
+          "Laos",
+          "Latvia",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Liechtenstein",
+          "Lithuania",
+          "Luxembourg",
+          "Macau",
+          "Macedonia",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Maldives",
+          "Mali",
+          "Malta",
+          "Marshall Islands",
+          "Martinique",
+          "Mauritania",
+          "Mauritius",
+          "Mayotte",
+          "Mexico",
+          "Micronesia",
+          "Moldova",
+          "Monaco",
+          "Mongolia",
+          "Montenegro",
+          "Montserrat",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Nagorno-Karabakh",
+          "Namibia",
+          "Nauru",
+          "Nepal",
+          "Netherlands",
+          "Netherlands Antilles",
+          "New Caledonia",
+          "New Zealand",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "Niue",
+          "Norfolk Island",
+          "Turkish Republic of Northern Cyprus",
+          "Northern Mariana",
+          "Norway",
+          "Oman",
+          "Pakistan",
+          "Palau",
+          "Palestine",
+          "Panama",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Pitcairn Islands",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Qatar",
+          "Republic of the Congo",
+          "Romania",
+          "Russia",
+          "Rwanda",
+          "Saint Barthelemy",
+          "Saint Helena",
+          "Saint Kitts and Nevis",
+          "Saint Lucia",
+          "Saint Martin",
+          "Saint Pierre and Miquelon",
+          "Saint Vincent and the Grenadines",
+          "Samoa",
+          "San Marino",
+          "Sao Tome and Principe",
+          "Saudi Arabia",
+          "Senegal",
+          "Serbia",
+          "Seychelles",
+          "Sierra Leone",
+          "Singapore",
+          "Slovakia",
+          "Slovenia",
+          "Solomon Islands",
+          "Somalia",
+          "Somaliland",
+          "South Africa",
+          "South Ossetia",
+          "South Sudan",
+          "Spain",
+          "Sri Lanka",
+          "Sudan",
+          "Suriname",
+          "Svalbard",
+          "eSwatini",
+          "Sweden",
+          "Switzerland",
+          "Syria",
+          "Taiwan",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Timor-Leste",
+          "Togo",
+          "Tokelau",
+          "Tonga",
+          "Transnistria Pridnestrovie",
+          "Trinidad and Tobago",
+          "Tristan da Cunha",
+          "Tunisia",
+          "Turkey",
+          "Turkmenistan",
+          "Turks and Caicos Islands",
+          "Tuvalu",
+          "Uganda",
+          "Ukraine",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States",
+          "Uruguay",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vatican City",
+          "Venezuela",
+          "Vietnam",
+          "British Virgin Islands",
+          "Isle of Man",
+          "US Virgin Islands",
+          "Wallis and Futuna",
+          "Western Sahara",
+          "Yemen",
+          "Zambia",
+          "Zimbabwe",
+          "Other"
+        ],
+        "type": "select-one"
+      }
+    ],
+    "label": "Owner's Address*"
+  },
+  {
+    "id": "id_8",
+    "inputs": [
+      {
+        "name": "q8_ownershipEntity8",
+        "type": "text"
+      }
+    ],
+    "label": "Ownership Entity Name*"
+  },
+  {
+    "id": "id_9",
+    "inputs": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "label": "Articles of Incorporation"
+  },
+  {
+    "id": "id_10",
+    "inputs": [
+      {
+        "name": "q10_ein10",
+        "type": "text"
+      }
+    ],
+    "label": "EIN / TIN or SSN (required for 1099)*"
+  },
+  {
+    "id": "id_7",
+    "inputs": [
+      {
+        "name": "q7_rentalProperty[addr_line1]",
+        "type": "text"
+      },
+      {
+        "name": "q7_rentalProperty[addr_line2]",
+        "type": "text"
+      },
+      {
+        "name": "q7_rentalProperty[city]",
+        "type": "text"
+      },
+      {
+        "name": "q7_rentalProperty[state]",
+        "options": [
+          "Please Select",
+          "Alabama",
+          "Alaska",
+          "Arizona",
+          "Arkansas",
+          "California",
+          "Colorado",
+          "Connecticut",
+          "Delaware",
+          "District of Columbia",
+          "Florida",
+          "Georgia",
+          "Hawaii",
+          "Idaho",
+          "Illinois",
+          "Indiana",
+          "Iowa",
+          "Kansas",
+          "Kentucky",
+          "Louisiana",
+          "Maine",
+          "Maryland",
+          "Massachusetts",
+          "Michigan",
+          "Minnesota",
+          "Mississippi",
+          "Missouri",
+          "Montana",
+          "Nebraska",
+          "Nevada",
+          "New Hampshire",
+          "New Jersey",
+          "New Mexico",
+          "New York",
+          "North Carolina",
+          "North Dakota",
+          "Ohio",
+          "Oklahoma",
+          "Oregon",
+          "Pennsylvania",
+          "Rhode Island",
+          "South Carolina",
+          "South Dakota",
+          "Tennessee",
+          "Texas",
+          "Utah",
+          "Vermont",
+          "Virginia",
+          "Washington",
+          "West Virginia",
+          "Wisconsin",
+          "Wyoming"
+        ],
+        "type": "select-one"
+      },
+      {
+        "name": "q7_rentalProperty[postal]",
+        "type": "text"
+      }
+    ],
+    "label": "Rental Property Address*"
+  },
+  {
+    "id": "id_62",
+    "inputs": [
+      {
+        "name": "q62_subdivisionif62",
+        "type": "text"
+      }
+    ],
+    "label": "Subdivision (if applicable)"
+  },
+  {
+    "id": "id_64",
+    "inputs": [
+      {
+        "name": "q64_yearBuilt[month]",
+        "type": "tel"
+      },
+      {
+        "name": "q64_yearBuilt[day]",
+        "type": "tel"
+      },
+      {
+        "name": "q64_yearBuilt[year]",
+        "type": "tel"
+      },
+      {
+        "name": "",
+        "type": "text"
+      }
+    ],
+    "label": "Year Built"
+  },
+  {
+    "id": "id_65",
+    "inputs": [
+      {
+        "name": "q65_squareFootage",
+        "type": "number"
+      }
+    ],
+    "label": "Square Footage"
+  },
+  {
+    "id": "id_52",
+    "inputs": [
+      {
+        "name": "q52_areProperty",
+        "options": "Yes.",
+        "type": "radio"
+      },
+      {
+        "name": "q52_areProperty",
+        "options": "No.",
+        "type": "radio"
+      },
+      {
+        "name": "q52_areProperty",
+        "options": "I'm not sure.",
+        "type": "radio"
+      }
+    ],
+    "label": "Are property taxes paid current?*"
+  },
+  {
+    "id": "id_66",
+    "inputs": [
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "House",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Townhome",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Condo",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Duplex",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Triplex",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Fourplex",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "5+",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Rambler",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "2-story",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "3-story/level",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Multi-level",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Unfinished basement",
+        "type": "checkbox"
+      },
+      {
+        "name": "q66_propertyDesign[]",
+        "options": "Finished basement",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Property Design & Type (Check all that apply)*"
+  },
+  {
+    "id": "id_48",
+    "inputs": [
+      {
+        "name": "q48_marketingInfo",
+        "type": "textarea"
+      }
+    ],
+    "label": "Marketing Info (Nearby Schools, Parks, Amenities)"
+  },
+  {
+    "id": "id_67",
+    "inputs": [
+      {
+        "name": "q67_parking[]",
+        "options": "Garage",
+        "type": "checkbox"
+      },
+      {
+        "name": "q67_parking[]",
+        "options": "Carport",
+        "type": "checkbox"
+      },
+      {
+        "name": "q67_parking[]",
+        "options": "Driveway",
+        "type": "checkbox"
+      },
+      {
+        "name": "q67_parking[]",
+        "options": "Community Parking",
+        "type": "checkbox"
+      },
+      {
+        "name": "q67_parking[]",
+        "options": "Off Street Parking",
+        "type": "checkbox"
+      },
+      {
+        "name": "q67_parking[]",
+        "options": "None (On Street Parking)",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Parking*"
+  },
+  {
+    "id": "id_71",
+    "inputs": [
+      {
+        "name": "q71_tenantOccupied[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q71_tenantOccupied[]",
+        "options": "No",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Tenant Occupied*"
+  },
+  {
+    "id": "id_143",
+    "inputs": [
+      {
+        "name": "q143_keysfobsmailboxalarmmark[0][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[0][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[0][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[0][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[1][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[1][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[1][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[1][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[2][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[2][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[2][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[2][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[3][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[3][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[3][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[3][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[4][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[4][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[4][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[4][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[5][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[5][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[5][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[5][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[6][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[6][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[6][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[6][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[7][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[7][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[7][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[7][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[8][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[8][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[8][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[8][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[9][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[9][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[9][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[9][3]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[10][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[10][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[10][2]",
+        "type": "text"
+      },
+      {
+        "name": "q143_keysfobsmailboxalarmmark[10][3]",
+        "type": "text"
+      }
+    ],
+    "label": "Keys/Fobs/Mailbox/Alarm (mark as applicable)"
+  },
+  {
+    "id": "id_127",
+    "inputs": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "label": "If Yes, please upload documents"
+  },
+  {
+    "id": "id_146",
+    "inputs": [
+      {
+        "name": "q146_youCan[]",
+        "options": "Keypad lock $250 including keypad",
+        "type": "checkbox"
+      },
+      {
+        "name": "q146_youCan[]",
+        "options": "Keypad lock (multiple doors) $200",
+        "type": "checkbox"
+      },
+      {
+        "name": "q146_youCan[]",
+        "options": "Permanent Lockbox $125 (includes lockbox)",
+        "type": "checkbox"
+      },
+      {
+        "name": "q146_youCan[]",
+        "options": "Home already has keypad - will provide code",
+        "type": "checkbox"
+      }
+    ],
+    "label": "You can choose either a permanent key box installed on the home or a keypad lock that we can program a master code and separate codes for each tenant*"
+  },
+  {
+    "id": "id_85",
+    "inputs": [
+      {
+        "name": "q85_numberOf[]",
+        "options": "1",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "2",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "3",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "4",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "5",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "6",
+        "type": "checkbox"
+      },
+      {
+        "name": "q85_numberOf[]",
+        "options": "Studio/Efficiency",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Number of Bedrooms*"
+  },
+  {
+    "id": "id_86",
+    "inputs": [
+      {
+        "name": "q86_numberOf86[]",
+        "options": "1",
+        "type": "checkbox"
+      },
+      {
+        "name": "q86_numberOf86[]",
+        "options": "2",
+        "type": "checkbox"
+      },
+      {
+        "name": "q86_numberOf86[]",
+        "options": "3",
+        "type": "checkbox"
+      },
+      {
+        "name": "q86_numberOf86[]",
+        "options": "4",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Number of Full Bathrooms*"
+  },
+  {
+    "id": "id_87",
+    "inputs": [
+      {
+        "name": "q87_numberOf87[]",
+        "options": "1",
+        "type": "checkbox"
+      },
+      {
+        "name": "q87_numberOf87[]",
+        "options": "2",
+        "type": "checkbox"
+      },
+      {
+        "name": "q87_numberOf87[]",
+        "options": "None",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Number of 1/2 Bathrooms*"
+  },
+  {
+    "id": "id_88",
+    "inputs": [
+      {
+        "name": "q88_locationOf",
+        "type": "text"
+      }
+    ],
+    "label": "Location of Primary Bedroom*"
+  },
+  {
+    "id": "id_89",
+    "inputs": [
+      {
+        "name": "q89_basement[]",
+        "options": "Finished",
+        "type": "checkbox"
+      },
+      {
+        "name": "q89_basement[]",
+        "options": "Unfinished",
+        "type": "checkbox"
+      },
+      {
+        "name": "q89_basement[]",
+        "options": "N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Basement*"
+  },
+  {
+    "id": "id_90",
+    "inputs": [
+      {
+        "name": "q90_fireplace[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q90_fireplace[]",
+        "options": "No",
+        "type": "checkbox"
+      },
+      {
+        "name": "q90_fireplace[]",
+        "options": "N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Fireplace*"
+  },
+  {
+    "id": "id_91",
+    "inputs": [
+      {
+        "name": "q91_fireplaceLocation",
+        "type": "text"
+      }
+    ],
+    "label": "Fireplace Location"
+  },
+  {
+    "id": "id_92",
+    "inputs": [
+      {
+        "name": "q92_typeOf[]",
+        "options": "Gas",
+        "type": "checkbox"
+      },
+      {
+        "name": "q92_typeOf[]",
+        "options": "Wood Burning",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Type of Fireplace"
+  },
+  {
+    "id": "id_95",
+    "inputs": [
+      {
+        "name": "q95_range[]",
+        "options": "Gas",
+        "type": "checkbox"
+      },
+      {
+        "name": "q95_range[]",
+        "options": "Electric",
+        "type": "checkbox"
+      },
+      {
+        "name": "q95_range[]",
+        "options": "N/A",
+        "type": "checkbox"
+      },
+      {
+        "name": "q95_range[other]",
+        "options": "other",
+        "type": "checkbox"
+      },
+      {
+        "name": "q95_range[other]",
+        "type": "text"
+      }
+    ],
+    "label": "Range/Stove*"
+  },
+  {
+    "id": "id_96",
+    "inputs": [
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Refrigerator",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Ice Maker",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Dishwasher",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Microwave",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Garbage Disposal",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Water Softener",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Washing Machine",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Dryer (Electric)",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Dryer (Gas)",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Stackable Washer/Dryer",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "Washer/Dryer Connection Only",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[]",
+        "options": "No Washer/Dryer or Connections",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[other]",
+        "options": "other",
+        "type": "checkbox"
+      },
+      {
+        "name": "q96_otherAppliances[other]",
+        "type": "text"
+      }
+    ],
+    "label": "Other Appliances (check all that apply)*"
+  },
+  {
+    "id": "id_97",
+    "inputs": [
+      {
+        "name": "q97_waterHeater[]",
+        "options": "Gas",
+        "type": "checkbox"
+      },
+      {
+        "name": "q97_waterHeater[]",
+        "options": "Electric",
+        "type": "checkbox"
+      },
+      {
+        "name": "q97_waterHeater[]",
+        "options": "Tankless",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Water Heater*"
+  },
+  {
+    "id": "id_98",
+    "inputs": [
+      {
+        "name": "q98_ac[]",
+        "options": "Central Air",
+        "type": "checkbox"
+      },
+      {
+        "name": "q98_ac[]",
+        "options": "Wall Unit",
+        "type": "checkbox"
+      },
+      {
+        "name": "q98_ac[]",
+        "options": "Window Unit",
+        "type": "checkbox"
+      },
+      {
+        "name": "q98_ac[]",
+        "options": "None",
+        "type": "checkbox"
+      }
+    ],
+    "label": "A/C*"
+  },
+  {
+    "id": "id_99",
+    "inputs": [
+      {
+        "name": "q99_heatSource[]",
+        "options": "Furnace",
+        "type": "checkbox"
+      },
+      {
+        "name": "q99_heatSource[]",
+        "options": "Hot-Water/Steam",
+        "type": "checkbox"
+      },
+      {
+        "name": "q99_heatSource[]",
+        "options": "Floor (Electric)",
+        "type": "checkbox"
+      },
+      {
+        "name": "q99_heatSource[]",
+        "options": "Wall",
+        "type": "checkbox"
+      },
+      {
+        "name": "q99_heatSource[]",
+        "options": "Room Heater",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Heat Source*"
+  },
+  {
+    "id": "id_100",
+    "inputs": [
+      {
+        "name": "q100_furnaceFilter",
+        "type": "text"
+      }
+    ],
+    "label": "Furnace Filter Size"
+  },
+  {
+    "id": "id_101",
+    "inputs": [
+      {
+        "name": "q101_locationOf101",
+        "type": "text"
+      }
+    ],
+    "label": "Location of Main Water Shut Off"
+  },
+  {
+    "id": "id_144",
+    "inputs": [
+      {
+        "name": "q144_locationOf144",
+        "type": "text"
+      }
+    ],
+    "label": "Location of Sprinkler Control Box"
+  },
+  {
+    "id": "id_102",
+    "inputs": [
+      {
+        "name": "q102_locationOf102",
+        "type": "text"
+      }
+    ],
+    "label": "Location of Breaker Box/Fuses"
+  },
+  {
+    "id": "id_104",
+    "inputs": [
+      {
+        "name": "q104_nameOf",
+        "type": "text"
+      }
+    ],
+    "label": "Name of Service Provider"
+  },
+  {
+    "id": "id_105",
+    "inputs": [
+      {
+        "name": "q105_policyaccount",
+        "type": "text"
+      }
+    ],
+    "label": "Policy/Account #"
+  },
+  {
+    "id": "id_106",
+    "inputs": [
+      {
+        "name": "q106_coverageIncludes",
+        "type": "textarea"
+      }
+    ],
+    "label": "Coverage Includes:"
+  },
+  {
+    "id": "id_108",
+    "inputs": [
+      {
+        "name": "q108_pleaseProvide",
+        "type": "textarea"
+      }
+    ],
+    "label": "Please provide the name of utility companies (if known)"
+  },
+  {
+    "id": "id_109",
+    "inputs": [
+      {
+        "name": "q109_electric[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q109_electric[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q109_electric[]",
+        "options": "Association Covered",
+        "type": "checkbox"
+      },
+      {
+        "name": "q109_electric[]",
+        "options": "None or N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Electric*"
+  },
+  {
+    "id": "id_110",
+    "inputs": [
+      {
+        "name": "q110_gas[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q110_gas[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q110_gas[]",
+        "options": "Association Covered",
+        "type": "checkbox"
+      },
+      {
+        "name": "q110_gas[]",
+        "options": "None or N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Gas*"
+  },
+  {
+    "id": "id_111",
+    "inputs": [
+      {
+        "name": "q111_water[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q111_water[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q111_water[]",
+        "options": "Association Covered",
+        "type": "checkbox"
+      },
+      {
+        "name": "q111_water[]",
+        "options": "None or N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Water*"
+  },
+  {
+    "id": "id_112",
+    "inputs": [
+      {
+        "name": "q112_trash[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q112_trash[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q112_trash[]",
+        "options": "Association Covered",
+        "type": "checkbox"
+      },
+      {
+        "name": "q112_trash[]",
+        "options": "None or N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Trash*"
+  },
+  {
+    "id": "id_113",
+    "inputs": [
+      {
+        "name": "q113_trashDay[]",
+        "options": "Monday",
+        "type": "checkbox"
+      },
+      {
+        "name": "q113_trashDay[]",
+        "options": "Tuesday",
+        "type": "checkbox"
+      },
+      {
+        "name": "q113_trashDay[]",
+        "options": "Wednesday",
+        "type": "checkbox"
+      },
+      {
+        "name": "q113_trashDay[]",
+        "options": "Thursday",
+        "type": "checkbox"
+      },
+      {
+        "name": "q113_trashDay[]",
+        "options": "Friday",
+        "type": "checkbox"
+      },
+      {
+        "name": "q113_trashDay[]",
+        "options": "Unknown",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Trash Day"
+  },
+  {
+    "id": "id_114",
+    "inputs": [
+      {
+        "name": "q114_cable[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q114_cable[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q114_cable[]",
+        "options": "Association Covered",
+        "type": "checkbox"
+      },
+      {
+        "name": "q114_cable[]",
+        "options": "None or N/A",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Cable*"
+  },
+  {
+    "id": "id_115",
+    "inputs": [
+      {
+        "name": "q115_dishsatelliteAllowed[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q115_dishsatelliteAllowed[]",
+        "options": "No",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Dish/Satellite Allowed*"
+  },
+  {
+    "id": "id_116",
+    "inputs": [
+      {
+        "name": "q116_otherUtilities",
+        "type": "textarea"
+      }
+    ],
+    "label": "Other Utilities"
+  },
+  {
+    "id": "id_118",
+    "inputs": [
+      {
+        "name": "q118_lawnCare[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q118_lawnCare[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q118_lawnCare[]",
+        "options": "Association Responsible",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Lawn Care*"
+  },
+  {
+    "id": "id_119",
+    "inputs": [
+      {
+        "name": "q119_snowRemoval[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q119_snowRemoval[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q119_snowRemoval[]",
+        "options": "Association Responsible",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Snow Removal*"
+  },
+  {
+    "id": "id_120",
+    "inputs": [
+      {
+        "name": "q120_irrigationSystem[]",
+        "options": "Tenant Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q120_irrigationSystem[]",
+        "options": "Owner Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q120_irrigationSystem[]",
+        "options": "Association Responsible",
+        "type": "checkbox"
+      },
+      {
+        "name": "q120_irrigationSystem[]",
+        "options": "None",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Irrigation System*"
+  },
+  {
+    "id": "id_121",
+    "inputs": [
+      {
+        "name": "q121_fencedIn[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q121_fencedIn[]",
+        "options": "No",
+        "type": "checkbox"
+      },
+      {
+        "name": "q121_fencedIn[]",
+        "options": "Partial",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Fenced in Backyard*"
+  },
+  {
+    "id": "id_75",
+    "inputs": [
+      {
+        "name": "q75_associationName",
+        "type": "text"
+      }
+    ],
+    "label": "Association Name"
+  },
+  {
+    "id": "id_76",
+    "inputs": [
+      {
+        "name": "q76_hoaManager[first]",
+        "type": "text"
+      },
+      {
+        "name": "q76_hoaManager[last]",
+        "type": "text"
+      }
+    ],
+    "label": "HOA Manager Name"
+  },
+  {
+    "id": "id_77",
+    "inputs": [
+      {
+        "name": "q77_hoaManager77[area]",
+        "type": "tel"
+      },
+      {
+        "name": "q77_hoaManager77[phone]",
+        "type": "tel"
+      }
+    ],
+    "label": "HOA Manager Phone Number"
+  },
+  {
+    "id": "id_78",
+    "inputs": [
+      {
+        "name": "q78_hoaManager78",
+        "type": "email"
+      }
+    ],
+    "label": "HOA Manager Email"
+  },
+  {
+    "id": "id_79",
+    "inputs": [
+      {
+        "name": "q79_doYou79[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q79_doYou79[]",
+        "options": "No",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Do you have a copy of the Rules/Regs & Bylaws? (these are required)"
+  },
+  {
+    "id": "id_80",
+    "inputs": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "label": "Upload HOA Rules/Regs & Bylaws"
+  },
+  {
+    "id": "id_55",
+    "inputs": [
+      {
+        "name": "q55_areThere",
+        "options": "Yes.",
+        "type": "radio"
+      },
+      {
+        "name": "q55_areThere",
+        "options": "No.",
+        "type": "radio"
+      },
+      {
+        "name": "q55_areThere",
+        "options": "I'm not sure.",
+        "type": "radio"
+      }
+    ],
+    "label": "Are there any known Rental Restrictions?"
+  },
+  {
+    "id": "id_50",
+    "inputs": [
+      {
+        "name": "q50_areThere50",
+        "options": "Yes.",
+        "type": "radio"
+      },
+      {
+        "name": "q50_areThere50",
+        "options": "No.",
+        "type": "radio"
+      },
+      {
+        "name": "q50_areThere50",
+        "options": "I'm not sure.",
+        "type": "radio"
+      }
+    ],
+    "label": "Are there any building code violations or HOA violations against the property?*"
+  },
+  {
+    "id": "id_51",
+    "inputs": [
+      {
+        "name": "q51_ifyes",
+        "type": "textarea"
+      }
+    ],
+    "label": "If 'Yes', please explain."
+  },
+  {
+    "id": "id_81",
+    "inputs": [
+      {
+        "name": "q81_communityAmenities[]",
+        "options": "Clubouse",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[]",
+        "options": "Pool",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[]",
+        "options": "Playground",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[]",
+        "options": "Tennis Court",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[]",
+        "options": "Fitness Center",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[other]",
+        "options": "other",
+        "type": "checkbox"
+      },
+      {
+        "name": "q81_communityAmenities[other]",
+        "type": "text"
+      }
+    ],
+    "label": "Community Amenities (check all that apply)"
+  },
+  {
+    "id": "id_13",
+    "inputs": [
+      {
+        "name": "q13_doYou13",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q13_doYou13",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q13_doYou13",
+        "options": "I'm in the process of obtaining insurance",
+        "type": "radio"
+      }
+    ],
+    "label": "Do you have property and liability insurance?*"
+  },
+  {
+    "id": "id_73",
+    "inputs": [
+      {
+        "name": "q73_insuranceCarrier",
+        "type": "text"
+      }
+    ],
+    "label": "Insurance Carrier*"
+  },
+  {
+    "id": "id_72",
+    "inputs": [
+      {
+        "name": "q72_agentName[first]",
+        "type": "text"
+      },
+      {
+        "name": "q72_agentName[last]",
+        "type": "text"
+      }
+    ],
+    "label": "Agent Name*"
+  },
+  {
+    "id": "id_15",
+    "inputs": [
+      {
+        "name": "q15_haveYou15",
+        "options": "Yes.",
+        "type": "radio"
+      },
+      {
+        "name": "q15_haveYou15",
+        "options": "No.",
+        "type": "radio"
+      }
+    ],
+    "label": "Have you had Acadia Property Management added to your insurance policy as \"additionally insured\"?*"
+  },
+  {
+    "id": "id_14",
+    "inputs": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "label": "If 'Yes' to both, please upload the declaration page of the policy."
+  },
+  {
+    "id": "id_145",
+    "inputs": [
+      {
+        "name": "q145_areThere145",
+        "options": "Yes.",
+        "type": "radio"
+      },
+      {
+        "name": "q145_areThere145",
+        "options": "No.",
+        "type": "radio"
+      }
+    ],
+    "label": "Are there any bills you would like Acadia to pay on your behalf?*"
+  },
+  {
+    "id": "id_23",
+    "inputs": [
+      {
+        "name": "q23_pleaseDescribe23",
+        "type": "textarea"
+      }
+    ],
+    "label": "If Yes, please provide bill information"
+  },
+  {
+    "id": "id_38",
+    "inputs": [
+      {
+        "name": "q38_willYou38[0][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[0][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[0][2]",
+        "options": "Property Manager can decide",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[0][3]",
+        "options": [
+          "",
+          "1",
+          "2"
+        ],
+        "type": "select-one"
+      },
+      {
+        "name": "q38_willYou38[1][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[1][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[1][2]",
+        "options": "Property Manager can decide",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[1][3]",
+        "options": [
+          "",
+          "1",
+          "2"
+        ],
+        "type": "select-one"
+      },
+      {
+        "name": "q38_willYou38[2][0]",
+        "options": "Yes",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[2][1]",
+        "options": "No",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[2][2]",
+        "options": "Property Manager can decide",
+        "type": "radio"
+      },
+      {
+        "name": "q38_willYou38[2][3]",
+        "options": [
+          "",
+          "1",
+          "2"
+        ],
+        "type": "select-one"
+      }
+    ],
+    "label": "Will you allow pets?*"
+  },
+  {
+    "id": "id_59",
+    "inputs": [
+      {
+        "name": "q59_pleaseCheck59[0][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[0][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[0][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[1][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[1][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[1][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[2][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[2][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[2][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[3][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[3][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[3][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[4][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[4][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[4][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[5][0]",
+        "options": "Attached",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[5][1]",
+        "options": "NA",
+        "type": "checkbox"
+      },
+      {
+        "name": "q59_pleaseCheck59[5][2]",
+        "options": "I\\'ll send later",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Please check and upload all applicable documents that you can provide.*"
+  },
+  {
+    "id": "id_41",
+    "inputs": [
+      {
+        "name": "file",
+        "type": "file"
+      }
+    ],
+    "label": "Upload Documents"
+  },
+  {
+    "id": "id_130",
+    "inputs": [
+      {
+        "name": "q130_pleaseIndicate[]",
+        "options": "Yes",
+        "type": "checkbox"
+      },
+      {
+        "name": "q130_pleaseIndicate[]",
+        "options": "No",
+        "type": "checkbox"
+      },
+      {
+        "name": "q130_pleaseIndicate[]",
+        "options": "Let's Discuss",
+        "type": "checkbox"
+      }
+    ],
+    "label": "Please Indicate if your would like Acadia to help prep the property for Rent Ready Condition"
+  }
+]

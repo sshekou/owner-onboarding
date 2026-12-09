@@ -3,19 +3,26 @@
     "uuid": "0974d17253c54b379439c8743fcf8ba5",
     "name": "Property details",
     "fieldUuids": [
+      "3TKbQRDLq3SuEvNxJ",
       "propertyAddress",
       "propertySquareFootage",
       "propertyBedrooms",
       "propertyFullBathrooms",
       "propertyHalfBathrooms",
       "propertyBefore1978",
+      "propertySubdivision",
+      "propertyYearBuilt",
+      "propertyTaxesCurrent",
+      "propertyDesign",
+      "propertyMarketingInfo",
       "propertyOccupancy",
       "propertyMoveOutDate"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.127Z"
+    "createdAt": "2026-12-09T16:07:52.127Z",
+    "updatedAt": "2026-12-09T16:17:34.702Z"
   },
   {
     "uuid": "839b13eaf49b4f4dafc77bb0e72764e8",
@@ -25,44 +32,87 @@
       "inspectionAccessRequirements",
       "inspectionAlarmPresent",
       "inspectionAlarmOff",
-      "inspectionGatedCommunity"
+      "inspectionGatedCommunity",
+      "propertyLockPreference",
+      "propertyHouseKeysAvailable",
+      "propertyHouseKeysCount",
+      "propertyHouseKeysInfo",
+      "propertyMailboxKeysAvailable",
+      "propertyMailboxKeysCount",
+      "propertyMailboxKeysInfo",
+      "propertyGarageOpenersAvailable",
+      "propertyGarageOpenersCount",
+      "propertyGarageOpenersInfo",
+      "propertyCommunityFobsAvailable",
+      "propertyCommunityFobsCount",
+      "propertyCommunityFobsInfo",
+      "propertyMailboxNumber",
+      "propertyMailbox",
+      "propertyParkingSpot",
+      "propertyGarageKeypadAvailable",
+      "propertyAlarmCodeAvailable",
+      "propertyFrontDoorCodeAvailable",
+      "propertyAccessHandoff"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.254Z"
+    "createdAt": "2026-12-09T16:07:52.254Z",
+    "updatedAt": "2026-12-09T16:17:34.809Z"
   },
   {
     "uuid": "118d2d5ee9354c07b3c9437758815160",
     "name": "Utilities",
     "fieldUuids": [
       "propertyElectricityProvider",
+      "propertyElectricityResponsibility",
       "propertyGasProvider",
+      "propertyGasResponsibility",
       "propertyWaterProvider",
+      "propertyWaterResponsibility",
       "propertySewerProvider",
-      "propertyTrashProvider"
+      "propertySewerResponsibility",
+      "propertyTrashProvider",
+      "propertyTrashResponsibility",
+      "propertyCableProvider",
+      "propertyCableResponsibility",
+      "propertyTrashDays",
+      "propertySatelliteAllowed",
+      "propertyOtherUtilities"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.374Z"
+    "createdAt": "2026-12-09T16:07:52.374Z",
+    "updatedAt": "2026-12-09T16:17:35.021Z"
   },
   {
     "uuid": "ec721dec6ebf4736ae854294598fe9bb",
     "name": "Home features and maintenance",
     "fieldUuids": [
-      "propertyLawnCare",
-      "propertyLawnCareDetails",
+      "propertyPrimaryBedroomLocation",
+      "propertyBasement",
+      "propertyFireplace",
+      "propertyFireplaceLocation",
+      "propertyFireplaceType",
+      "propertyParkingTypes",
+      "propertyParking",
+      "propertyStove",
       "propertyAppliances",
-      "propertyWarrantyDetails",
+      "propertyOtherAppliances",
+      "propertyWaterHeater",
+      "propertyCooling",
+      "propertyHeating",
+      "propertyFilterSize",
       "propertyWaterShutoff",
-      "propertyMailbox",
-      "propertyParking"
+      "propertySprinklerControls",
+      "propertyBreakerBox"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.526Z"
+    "createdAt": "2026-12-09T16:07:52.526Z",
+    "updatedAt": "2026-12-09T16:17:34.919Z"
   },
   {
     "uuid": "42ae6120fbb64ed4ba43b0b935557d94",
@@ -70,45 +120,135 @@
     "fieldUuids": [
       "propertyHasAssociation",
       "propertyAssociationName",
-      "propertyAssociationContact",
-      "hoaContacts",
       "hoaContactName",
       "hoaContactEmail",
       "hoaContactPhone",
       "propertyAssociationRules",
+      "propertyAssociationDocuments",
       "propertyAssociationApprovalRequired",
-      "propertyAssociationApprovalStatus"
+      "propertyAssociationApprovalStatus",
+      "propertyAssociationApprovalEvidence",
+      "propertyAssociationRulesAvailable",
+      "propertyRentalRestrictions",
+      "propertyRentalRestrictionDetails",
+      "propertyCommunityAmenities",
+      "propertyOtherAmenities",
+      "propertyViolations",
+      "propertyViolationDetails",
+      "propertyAssociationContact",
+      "hoaContacts"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.652Z"
+    "createdAt": "2026-12-09T16:07:52.652Z",
+    "updatedAt": "2026-12-09T16:17:35.235Z"
   },
   {
     "uuid": "fd110c36ead54382af004a19e038d76c",
     "name": "Property documents",
     "fieldUuids": [
-      "propertyWarrantyFiles",
-      "propertyAssociationDocuments",
-      "propertyAssociationApprovalEvidence"
+      "propertyDocumentLeases",
+      "propertyLeaseFiles",
+      "propertyDocumentMoveIn",
+      "propertyTenantFiles",
+      "propertyDocumentInsurance",
+      "propertyDocumentEvictions",
+      "propertyEvictionFiles",
+      "propertyDocumentSubsidies",
+      "propertySubsidyFiles",
+      "propertyDocumentAssociation",
+      "propertyDocumentServices",
+      "propertyServiceFiles"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.794Z"
+    "createdAt": "2026-12-09T16:07:52.794Z",
+    "updatedAt": "2026-12-09T16:17:35.575Z"
   },
   {
     "uuid": "c455e197609a4ba6baf272c4b7456855",
     "name": "Submission and review",
     "fieldUuids": [
-      "propertyPricingQuestions",
+      "propertySubmittedBy",
+      "propertyInformationConfirmed",
       "propertyIntakeSubmittedAt",
       "propertyReviewCorrections",
-      "portalFollowUps"
+      "portalFollowUps",
+      "propertyPortalRequestId"
     ],
     "isTask": false,
     "required": false,
     "pinned": false,
-    "createdAt": "2026-12-09T16:07:52.918Z"
+    "createdAt": "2026-12-09T16:07:52.918Z",
+    "updatedAt": "2026-12-09T16:17:35.791Z"
+  },
+  {
+    "uuid": "058c68c5bc174003a8f54eccf1a2c71b",
+    "name": "Exterior and service coverage",
+    "fieldUuids": [
+      "propertyLawnCare",
+      "propertyLawnCareDetails",
+      "propertySnowRemoval",
+      "propertyIrrigation",
+      "propertyFencedYard",
+      "propertyWarrantyProvider",
+      "propertyWarrantyAccount",
+      "propertyWarrantyDetails",
+      "propertyWarrantyFiles"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:17:35.134Z"
+  },
+  {
+    "uuid": "96b05801b5924dc0846622529791f288",
+    "name": "Insurance and services",
+    "fieldUuids": [
+      "propertyInsuranceStatus",
+      "propertyInsuranceCarrier",
+      "propertyInsuranceAgent",
+      "propertyAdditionalInsured",
+      "propertyInsuranceFiles",
+      "propertyBillsRequested",
+      "propertyBillDetails"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:17:35.345Z"
+  },
+  {
+    "uuid": "5b66526a20ec4d7790e58d3cdf3190aa",
+    "name": "Pet preferences",
+    "fieldUuids": [
+      "propertyPetsDogs",
+      "propertyPetsDogsCount",
+      "propertyPetsCats",
+      "propertyPetsCatsCount",
+      "propertyPetsSmallAnimals",
+      "propertyPetsSmallAnimalsCount",
+      "propertyPetNotes"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:17:35.466Z"
+  },
+  {
+    "uuid": "9ffa6c3bdb754eeb94f431c4a762b785",
+    "name": "Rent-ready preparation",
+    "fieldUuids": [
+      "propertyRentReadyHelp",
+      "propertyRentReadyNotes",
+      "propertyRentReadyItems",
+      "propertyPricingQuestions"
+    ],
+    "isTask": false,
+    "required": false,
+    "pinned": false,
+    "createdAt": "2026-12-09T16:17:35.682Z"
   }
 ]

@@ -1,8 +1,9 @@
-import { AptlyError, getCard, listCards, ownerBoardId, saveCard, contactsByEmail, saveContact } from './aptly.js';
+import { AptlyError, getCard, listCards, ownerBoardId, saveCard, contactsByEmail, saveContact, uploadCardFile } from './aptly.js';
 import {
   claimOwnerIntake, claimSubmission, deleteDraft, failSubmission, finishSubmission,
-  getDraft, ownerIntakeRecord, recordOwnerIntake, reopenSubmission, saveDraft,
+  getDraft, ownerIntakeRecord, draftFiles, addDraftFile, allow, recordOwnerIntake, reopenSubmission, saveDraft,
 } from './db.js';
+import { checkUpload, maxFileBytes, readBody } from './files.js';
 import { HttpError, unavailableError } from './http.js';
 import { addressAnswers, addressFrom, personIds, stages, contactName, contactPhone, contactChanges } from './mapping.js';
 
@@ -50,12 +51,13 @@ async function view(env, boardId, card, email) {
     stage: card.stage,
     email,
     contactId: contact._id,
+    entityFiles: [...[].concat(card.ownerEntityDocuments ?? []).map(f=>({id:f.fileId,name:f.name})), ...Object.values(await draftFiles(env,draftKey(boardId,card._id))).flat()],
     review: { agreement: card.msaSignStatus || 'Not sent', w9: card.w9ReviewStatus || 'Not received', ach: card.achAuthorizationStatus || 'Not requested', paymentSetup: card.ownerPaymentSetupStatus || 'Not started' },
     confirmedName: Boolean(card.entityConfirmedAt || card.msaSignStatus === 'Fully signed'),
     corrections: card.stage === corrections ? card.ownerIntakeCorrections || '' : '',
     draft: editable ? (saved ?? {
       revision: 0, savedAt: null,
-      answers: { legalName: card.ownerLegalName || '', ...addressAnswers(card.ownerMailingAddress, 'mailing'), contactName: contactName(contact), contactPhone: contactPhone(contact), paymentMethod: card.ownerPaymentMethod || 'To confirm' },
+      answers: { legalName: card.ownerLegalName || '', coOwnerName:card.ownerCoOwnerName||'', mailingCountry:card.ownerMailingCountry||'United States', ...addressAnswers(card.ownerMailingAddress, 'mailing'), contactName: contactName(contact), contactPhone: contactPhone(contact), paymentMethod: card.ownerPaymentMethod || 'To confirm' },
     }) : null,
   };
 }
@@ -107,6 +109,7 @@ function intakeAnswers(input, card) {
   const clean = (key, max) => typeof input?.[key] === 'string' ? input[key].trim().slice(0, max) : '';
   return {
     legalName: card.entityConfirmedAt || card.msaSignStatus === 'Fully signed' ? card.ownerLegalName || '' : clean('legalName', 200),
+    coOwnerName:clean('coOwnerName',200), mailingCountry:clean('mailingCountry',100),
     contactName: clean('contactName', 200), contactPhone: clean('contactPhone', 40),
     paymentMethod: ['To confirm', 'ACH', 'Check', 'Other'].includes(input?.paymentMethod) ? input.paymentMethod : '',
     mailingStreet: clean('mailingStreet', 200), mailingUnit: clean('mailingUnit', 80), mailingCity: clean('mailingCity', 100),
@@ -160,6 +163,8 @@ export async function updateOwnerIntake(env, session, input, submitting) {
       _id: card._id,
       ...(!latest.entityConfirmedAt && latest.msaSignStatus !== 'Fully signed' ? { ownerLegalName: answers.legalName } : {}),
       ...(mailing || latest.ownerMailingAddress ? { ownerMailingAddress: mailing } : {}),
+      ownerCoOwnerName: answers.coOwnerName || null, ownerMailingCountry: answers.mailingCountry || null,
+      ownerEntityDocuments: [...new Set([...[].concat(latest.ownerEntityDocuments ?? []).map(f=>f.fileId).filter(Boolean), ...((await draftFiles(env,key)).ownerEntityDocuments ?? []).map(f=>f.id)])],
       ownerPaymentMethod: answers.paymentMethod,
       ownerIntakeSubmittedAt: now,
       ...(card.stage === corrections ? { ownerIntakeResolvedAt: now } : {}),
@@ -172,4 +177,24 @@ export async function updateOwnerIntake(env, session, input, submitting) {
   await finishSubmission(env, key, now, []);
   await deleteDraft(env, key);
   return view(env, boardId, { ...card, ...saved, stage: stages.review }, session.email);
+}
+
+export async function uploadOwnerEntityDocument(env,session,request) {
+  if(session.contactIds.length!==1) throw unavailableError();
+  const board=ownerBoardId(env),contactId=session.contactIds[0];
+  const record=await ownerIntakeRecord(env,board,contactId);
+  const card=await cardForRecord(env,board,contactId,record);
+  if(!card || !stages.ownerOpen.includes(card.stage)) throw unavailableError();
+  const key=draftKey(board,card._id);
+  const existing=(await draftFiles(env,key)).ownerEntityDocuments ?? [];
+  if(existing.length + [].concat(card.ownerEntityDocuments ?? []).length >= 5) throw new HttpError(409,'You can attach up to 5 entity documents.');
+  if(!(await allow(env,'owner-upload:'+card._id,20,3600000))) throw new HttpError(429,'Too many uploads. Try again later.');
+  const body=await readBody(request,maxFileBytes+200000);
+  let form;try{form=await new Response(body,{headers:{'Content-Type':request.headers.get('Content-Type')||''}}).formData();}catch{throw new HttpError(400,'Choose a document.');}
+  const upload=await checkUpload(form.get('file'));
+  const stored=await uploadCardFile(env,board,card._id,upload);
+  const id=stored?.fileId ?? stored?.data?.fileId;
+  if(!id) throw new HttpError(502,'The document could not be attached. Try again.');
+  if(!(await addDraftFile(env,key,'ownerEntityDocuments',{id,name:upload.name,size:upload.bytes.length},{multiple:true,limit:5}))) throw new HttpError(409,'You can attach up to 5 documents.');
+  return view(env,board,card,session.email);
 }

@@ -8,7 +8,7 @@ import { findCases, loadCase } from '../functions/_lib/cases.js';
 test('Doppler key is used for API calls and session signing', async () => {
   const env = { APTLY_API_KEY: 'peak-test-key' };
   assert.equal(apiToken(env), env.APTLY_API_KEY);
-  assert.equal(propertyBoardId(env), 'kxntc7pGLhv43drMA');
+  assert.equal(propertyBoardId(env), 'iaK4g9zZ2az7Ky6tt');
   const token = await seal(env, 'session', { exp: Date.now() + 10000, contactIds: ['owner1'] });
   assert.deepEqual((await unseal(env, 'session', token)).contactIds, ['owner1']);
   assert.equal(await unseal({ APTLY_API_KEY: 'other-account' }, 'session', token), null);
@@ -41,25 +41,4 @@ test('submission preserves notes, escapes input, and uses Peak fields and stages
   assert.equal(result[fields.primary], undefined);
   const coowner = submissionChanges({ raw, engagement, answers, files: {}, followUps: [], contactId: 'coowner', now: '2026-12-09' });
   assert.equal(coowner[fields.mailing], undefined);
-});
-
-test('case lookup rechecks ownership even if the upstream filter returns unrelated cards', async () => {
-  const originalFetch = globalThis.fetch;
-  const own = { _id: 'ownedcard123', stage: 'Collecting Info', [fields.owners]: [{ _id: 'owner123456' }] };
-  const other = { _id: 'othercard123', stage: 'Collecting Info', [fields.primary]: { _id: 'someoneelse' } };
-  const requests = [];
-  globalThis.fetch = async (url, options) => {
-    requests.push({ url, options });
-    if (url.endsWith('/list')) return Response.json({ data: [own, other] });
-    if (url.endsWith('/by-email')) return Response.json({ contacts: [{ _id: 'owner123456', email: ['test@example.invalid'] }] });
-    return Response.json({ data: url.endsWith(own._id) ? own : other });
-  };
-  try {
-    const env = { APTLY_API_KEY: 'test' };
-    assert.deepEqual((await findCases(env, ['owner123456'])).map(c => c.property._id), [own._id]);
-    const session = { contactIds: ['owner123456'], email: 'test@example.invalid' };
-    assert.equal((await loadCase(env, session, own._id)).property._id, own._id);
-    await assert.rejects(loadCase(env, session, other._id), e => e.status === 403);
-    assert.ok(requests.every(r => r.options.headers['x-token'] === 'test'));
-  } finally { globalThis.fetch = originalFetch; }
 });

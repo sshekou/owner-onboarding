@@ -39,6 +39,7 @@
       "name": "Additional owner contacts",
       "type": "persons",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -54,6 +55,7 @@
       "name": "Owner mailing address",
       "type": "address",
       "optional": true,
+      "pinned": false,
       "startCard": true
     },
     {
@@ -61,15 +63,19 @@
       "name": "Owner relationship",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "data": [
         {
-          "label": "Needs review"
+          "label": "Needs review",
+          "uuid": "Js6hKPRDYyYMcPDsc"
         },
         {
-          "label": "New entity"
+          "label": "New entity",
+          "uuid": "SrPkWK33MkGEvw9dW"
         },
         {
-          "label": "Existing entity"
+          "label": "Existing entity",
+          "uuid": "XqDim9wzp2vp6wqi8"
         }
       ],
       "startCard": true,
@@ -80,6 +86,7 @@
       "name": "Legal entity confirmed at",
       "type": "datetime-local",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -87,21 +94,27 @@
       "name": "Management agreement signature status",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "data": [
         {
-          "label": "Not sent"
+          "label": "Not sent",
+          "uuid": "Yv2aC4eotKjHchS8w"
         },
         {
-          "label": "Sent"
+          "label": "Sent",
+          "uuid": "dXejZXHuZnpjuDCdc"
         },
         {
-          "label": "Partially signed"
+          "label": "Partially signed",
+          "uuid": "ZTxW8SHop8tkLitdY"
         },
         {
-          "label": "Fully signed"
+          "label": "Fully signed",
+          "uuid": "4PBEqomDQZY6NZwu9"
         },
         {
-          "label": "Declined"
+          "label": "Declined",
+          "uuid": "xGfbqLjXSQkCQMkX5"
         }
       ],
       "startCard": false
@@ -111,6 +124,7 @@
       "name": "Management agreement",
       "type": "file",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -118,6 +132,7 @@
       "name": "Owner intake submitted at",
       "type": "datetime-local",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -125,6 +140,7 @@
       "name": "Owner corrections resolved at",
       "type": "datetime-local",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -132,6 +148,7 @@
       "name": "Owner intake corrections",
       "type": "text",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -139,6 +156,7 @@
       "name": "Owner portal follow-ups",
       "type": "text",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -146,15 +164,19 @@
       "name": "W-9 applicability",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "data": [
         {
-          "label": "Required"
+          "label": "Required",
+          "uuid": "QioHaKG2TGagwkKfa"
         },
         {
-          "label": "Not required"
+          "label": "Not required",
+          "uuid": "CbyjASJYdLB5aueHN"
         },
         {
-          "label": "To confirm"
+          "label": "To confirm",
+          "uuid": "etTxk4zvisCS7LuBo"
         }
       ],
       "startCard": false
@@ -164,18 +186,23 @@
       "name": "W-9 review status",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "data": [
         {
-          "label": "Not received"
+          "label": "Not received",
+          "uuid": "tByAsSRPTkw5cPjDR"
         },
         {
-          "label": "Received"
+          "label": "Received",
+          "uuid": "7Mo5Tisz92cGLnhFL"
         },
         {
-          "label": "Needs correction"
+          "label": "Needs correction",
+          "uuid": "bAR5PktfPGifXvHMr"
         },
         {
-          "label": "Accepted"
+          "label": "Accepted",
+          "uuid": "rTzNPniybvrEY86Xp"
         }
       ],
       "startCard": false
@@ -185,15 +212,19 @@
       "name": "W-9 existing copy",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "data": [
         {
-          "label": "On file"
+          "label": "On file",
+          "uuid": "tRfRtzm8Xvgn8pBgr"
         },
         {
-          "label": "Not on file"
+          "label": "Not on file",
+          "uuid": "WHWSbQvG6kkwm27y8"
         },
         {
-          "label": "To confirm"
+          "label": "To confirm",
+          "uuid": "HwDD2JgPYMexx9CWs"
         }
       ],
       "startCard": false
@@ -203,6 +234,7 @@
       "name": "W-9 document",
       "type": "file",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -210,19 +242,24 @@
       "name": "Owner payment method",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "startCard": false,
       "data": [
         {
-          "label": "To confirm"
+          "label": "To confirm",
+          "uuid": "PhFzGMKoqgiAoL8ML"
         },
         {
-          "label": "ACH"
+          "label": "ACH",
+          "uuid": "Wy6FN8Lk9EoDr6Y4D"
         },
         {
-          "label": "Check"
+          "label": "Check",
+          "uuid": "RwZsoGzZRs7ePxD2S"
         },
         {
-          "label": "Other"
+          "label": "Other",
+          "uuid": "A7ukEsdZkZxTsWkdL"
         }
       ]
     },
@@ -231,22 +268,28 @@
       "name": "ACH authorization status",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "startCard": false,
       "data": [
         {
-          "label": "Not requested"
+          "label": "Not requested",
+          "uuid": "cjCNFnjo8L6py6jp6"
         },
         {
-          "label": "Requested"
+          "label": "Requested",
+          "uuid": "FHGgJKm7Rd7ZrjciP"
         },
         {
-          "label": "Received"
+          "label": "Received",
+          "uuid": "dJo42cf6wMeg7WJ27"
         },
         {
-          "label": "Needs correction"
+          "label": "Needs correction",
+          "uuid": "ENYoFB4pb4KR7EMwo"
         },
         {
-          "label": "Approved"
+          "label": "Approved",
+          "uuid": "AGPDtCL8JJic6mfrJ"
         }
       ]
     },
@@ -255,6 +298,7 @@
       "name": "ACH authorization received at",
       "type": "datetime-local",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -262,6 +306,7 @@
       "name": "ACH authorization reviewed by",
       "type": "user",
       "optional": true,
+      "pinned": false,
       "startCard": false
     },
     {
@@ -269,19 +314,24 @@
       "name": "Payment setup status",
       "type": "singleselect",
       "optional": true,
+      "pinned": false,
       "startCard": false,
       "data": [
         {
-          "label": "Not started"
+          "label": "Not started",
+          "uuid": "pHv2itsZeJct4Xxf6"
         },
         {
-          "label": "Waiting for authorization"
+          "label": "Waiting for authorization",
+          "uuid": "eKdHncKRadS3ddQJH"
         },
         {
-          "label": "Needs attention"
+          "label": "Needs attention",
+          "uuid": "JLTcDxnenSxYzbqmA"
         },
         {
-          "label": "Ready for payments"
+          "label": "Ready for payments",
+          "uuid": "3tDsCWEin6CrTAGhR"
         }
       ]
     },
@@ -290,6 +340,31 @@
       "name": "Payment setup follow-up notes",
       "type": "text",
       "optional": true,
+      "pinned": false,
+      "startCard": false
+    },
+    {
+      "uuid": "ownerCoOwnerName",
+      "name": "Co-owner name",
+      "type": "string",
+      "optional": true,
+      "pinned": false,
+      "startCard": false
+    },
+    {
+      "uuid": "ownerMailingCountry",
+      "name": "Mailing country",
+      "type": "string",
+      "optional": true,
+      "pinned": false,
+      "startCard": false
+    },
+    {
+      "uuid": "ownerEntityDocuments",
+      "name": "Entity formation documents",
+      "type": "files",
+      "optional": true,
+      "pinned": false,
       "startCard": false
     }
   ]

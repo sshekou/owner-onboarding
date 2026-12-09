@@ -1,86 +1,25 @@
-> Current owner intake: the portal creates/resumes cards on the new **Owner Onboarding** board and maps owner form submissions to its typed fields. Property APIs remain on the legacy combined board until the separate property phase is wired. See the latest section in `docs/FUTUREBUILT-BUILD-PLAN.md`.
+# Peak Properties owner portal
 
-# Peak Properties owner onboarding
+Owner intake followed by one or more property intakes, backed by Aptly and D1. Plain HTML/CSS/JavaScript with Cloudflare-compatible server handlers.
 
-Static HTML/CSS/JavaScript with the existing Cloudflare Pages Functions backend.
+- [Current FutureBuilt build plan](docs/FUTUREBUILT-BUILD-PLAN.md): architecture, setup questions, authentication, mappings, recreation instructions and demo checklist.
+- [Reference form coverage](docs/REFERENCE-FORM-MAPPING.md): all property questions, Aptly keys, adaptations and verification limits.
+- [Verified Aptly schemas](docs/aptly/): fields and groups read back from Peak after configuration.
 
-For the workshop walkthrough, mapping questionnaire, and reusable AI-coder prompt,
-see [the FutureBuilt build plan](docs/FUTUREBUILT-BUILD-PLAN.md).
+## Current workflow
 
-## Account and workflow
+Email lookup → create an Owner contact if missing → Aptly email-code verification → create/reuse the linked Owner Onboarding card. Submit owner information first, then add Property Onboarding cards from My Properties. Each property links to exactly one owner card; one owner may have many properties.
 
-The backend uses `APTLY_API_KEY` from Doppler project `peak-properties`, config `prd`.
-`APTLY_API_TOKEN` remains an alternate binding name. Never put either credential in
-browser code, Git, or command-line arguments.
+Owner board: `iR26Sp874uyGEWF66`. Property board: `iaK4g9zZ2az7Ky6tt`. Property-to-owner relationship: `3TKbQRDLq3SuEvNxJ`. These may be overridden with server variables `APTLY_OWNER_BOARD_ID`, `APTLY_PROPERTY_BOARD_ID`, and `APTLY_OWNER_RELATION_FIELD`. The legacy combined board is not used by new intake and is not automatically migrated.
 
-Peak's existing **Owner / Property Onboarding** board is `kxntc7pGLhv43drMA`.
-The portal uses its Primary Owner, Owners, and Co-Owner(s) contact links for access.
-Related Contacts alone do not grant access. Entering an email now looks up the
-contact and creates an Owner contact if missing, then requests a verification code.
-After verification, a contact without linked onboarding gets one combined card in
-Collecting Info, linked to that verified contact as Primary Owner. Existing cases
-are reused. Ambiguous multi-contact or closed workflows require staff assistance.
+Use `APTLY_API_KEY` as a server-only secret, sourced for Peak from Doppler project `peak-properties`, configuration `prd`. Never expose it in browser assets, Git, arguments or logs. A signed session plus current verified-contact linkage authorizes every request; generic related contacts do not confer access.
 
-- `New Asset` and `Collecting Info`: the owner can complete the form.
-- `Info Received`: submission receipt; further editing is disabled.
-- `Onboarded`, `Canceled`, archived, or unlinked cards: unavailable.
-- Submission appends a labeled, HTML-escaped response and follow-up list to
-  **Onboarding Notes**, preserving prior staff notes. It sets **Form Complete**
-  to `Yes` and moves the card to **Info Received**.
-- Uploaded files remain attached to the card and are identified by field in the
-  submission notes. The existing Completed Onboarding Form field is preserved.
-- The property address is updated; the primary owner's mailing address is updated
-  only when the signed-in contact is that primary owner. Contact corrections and
-  all other answers are recorded for staff review, without overwriting mirrored
-  unit data or changing owner links.
-- Staff can return a card to `Collecting Info` to request another submission;
-  saved answers remain available in D1.
+Submission writes typed fields and advances the relevant card to Ready for review. Corrections needed reopens it. Staff alone maintain agreement, W-9, ACH and payment-readiness statuses. Tax/bank details and entry codes use separately arranged secure collection. Co-owner and HOA contact names supplied in the form do not grant access.
 
-## Local preview
+## Validation and hosting
 
-With Node.js, npm, and an authenticated Doppler CLI:
+Run `node --test tests/*.test.mjs`. The Sites checkout additionally runs `npm run build`, producing a Worker with embedded browser assets. Sites applies D1 migrations; the GitHub/Pages checkout retains its existing database initialization and GitHub deployment workflow. Do not overwrite one host's database setup with the other's when syncing.
 
-```sh
-node scripts/preview.mjs
-```
+`node scripts/preview.mjs`, where available in the GitHub checkout, uses real Peak API credentials and local D1 state; sending codes or submitting there performs real account operations. UI verification for the reference-form expansion instead used a temporary synthetic backend, plus automated authorization and mapping tests. Real email delivery and production owner/card saves require an authorized live acceptance test.
 
-Open `http://127.0.0.1:4174`. Set `PORT` to change the port. This uses the real Peak
-Aptly API and local D1 session/draft storage. Sending a code or submitting a form
-performs real account operations. Restart after code edits.
-
-The script copies only browser assets into a temporary public directory, runs the
-existing Pages Functions through Wrangler, and loads the key into a mode-0600
-temporary `.dev.vars` outside that public directory. It removes the temporary
-directory on normal shutdown. Local D1 state is ignored by Git.
-
-## Hosted configuration
-
-The existing GitHub Actions workflow is preserved and deploys only `main` to the
-Cloudflare Pages project named `owner-onboarding`. Before a hosted release:
-
-1. Set repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-2. Bind a dedicated Cloudflare D1 database as `DB` in the Pages project.
-3. Set the Pages secret `APTLY_API_KEY` from Doppler `peak-properties/prd`.
-   Doppler is used to provision the server secret; the browser never calls it.
-4. Optionally set `PORTAL_REPLY_TO` to a verified Peak support address and
-   `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET` together for the deployed hostname.
-
-`APTLY_ONBOARDING_BOARD_ID` can override the board ID only for an identical schema.
-No old account board IDs or support addresses are used.
-
-## Checks
-
-```sh
-node --experimental-default-type=module --test tests/*.test.mjs
-```
-
-Tests cover credential/session isolation, owner authorization, address mapping,
-workflow stages, and preservation/escaping of submission notes. Live checks are
-read-only; no real owner submission or verification email is sent by the tests.
-
-## Current onboarding flow
-
-Email → find or create contact → email code → verify → reuse or create a linked
-onboarding card → complete the six-step wizard. No separate registration step is
-required. A newly created card sets Do not send onboarding emails to true to avoid
-duplicate board welcome emails; the portal requests its own verification code.
+The published ChatGPT Site remains owner-private at https://peak-owner-onboarding.sshekou.chatgpt.site/.
