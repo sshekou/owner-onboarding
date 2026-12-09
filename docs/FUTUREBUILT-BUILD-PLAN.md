@@ -319,3 +319,16 @@ Implement this behavior in place of the historical sign-in/registration split ab
 Regression checks must cover missing-contact creation, existing-contact reuse,
 verified-contact-only card linking, repeat-start card reuse, and ambiguous identity
 rejection. Real email acceptance is not proof of inbox delivery; verify with the user.
+
+
+## Owner portal sidebar and account sections (December 9, 2026)
+
+After successful email verification, display a rounded 260px floating sidebar inspired by https://www.boardui.com/components/sidebar, implemented in the existing vanilla JS/CSS. Include the verified contact name, email, primary phone, My Profile, My Properties, help, and sign out. Stack navigation above content on small screens. Keep this sidebar visible during onboarding.
+
+My Profile reads `POST /api/contacts/by-email` on the server, intersects results with verified session contact IDs, and exposes only first name, last name, primary phone, and verified email. If several contacts share the verified email, require selecting the contact being edited. Save with `POST /api/contacts` using the authorized `_id`, `firstname`, `lastname`, and `phone` array. Preserve primary phone metadata and secondary numbers. Do not accept arbitrary fields, contact types, or email changes from the browser. Keep email read-only until a separately designed reverification flow is implemented. Use the existing same-origin and session checks on every write.
+
+My Properties reads the Units board (`unit`) using its confirmed `owners` persons field. Query for each verified contact ID, independently recheck each result's owners, omit archived/inactive units, and deduplicate by unit ID. Return only address, status, bedrooms, and bathrooms; never return tenant contacts, access codes, financial data, or full raw cards. Separately show active onboarding records from the configured combined board, with a View button opening the existing form. Preserve automatic contact creation and automatic intake-card creation for eligible new owners.
+
+For another account, ask: Which board holds managed units? Which explicit owner relationship field authorizes access? Are owner links direct or inherited through portfolios? Which inactive/archive flags should hide a unit? Which address/status/bed/bath fields should be shown? Which contact fields may owners edit? How should contacts representing companies be handled? Do not infer ownership from email mentions, tenants, relatedContacts, or a property address. Peak currently uses direct Units → Owners relationships; units without that explicit link will not appear.
+
+Acceptance checks: unauthorized contact IDs fail; email/role fields cannot be overwritten; other phone numbers survive saves; unrelated, tenant-only, inactive and archived unit results are excluded even when returned by upstream; profile save updates the sidebar; navigation saves dirty onboarding drafts first; empty portfolios show guidance; production credentials never enter browser code. Local browser checks use synthetic records, not real owner mutations.

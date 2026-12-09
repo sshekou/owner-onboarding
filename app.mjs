@@ -14,6 +14,10 @@ const escape = (value = '') => String(value ?? '').replace(/[&<>"']/g, char => (
 const route = path => window.history.replaceState(null, '', path);
 const sessionExpired = 'Your session expired. Verify your access again to resume.';
 let state;
+let profiles = [];
+let profileId;
+let managed = [];
+let portalSection = 'properties';
 let ownerIntake;
 let cases = [];
 let caseId;
@@ -88,6 +92,7 @@ function exitScreen(note, keepEdits = true) {
   }
   clearTimeout(expiryTimer);
   state = undefined;
+  profiles = [];
   ownerIntake = undefined;
   cases = [];
   caseId = undefined;
@@ -231,29 +236,74 @@ function renderChooser(focus = false) {
     <p class="form-status" role="alert" tabindex="-1"></p>
     <div class="form-buttons"><button type="button" class="text-button" data-action="exit">Sign out</button></div>
   </article>`;
+  portalShell();
   if (focus) focusTitle();
 }
 
 async function openCase(id) {
+  if (!profiles.length) await loadProfiles();
   caseId = id;
   applyState(await api('case/' + encodeURIComponent(id)));
   route('/onboarding');
   renderWizard(true);
 }
 
+async function loadProfiles() {
+  profiles = (await api('profile')).profiles;
+  if (!profiles.some(p => p.id === profileId)) profileId = profiles[0]?.id;
+}
+
+function portalShell(section = 'properties') {
+  if (!profiles.length || main.querySelector('.portal-layout')) return;
+  portalSection = section;
+  const profile = profiles.find(p => p.id === profileId) || profiles[0];
+  const content = document.createElement('div');
+  content.className = 'portal-content';
+  while (main.firstChild) content.append(main.firstChild);
+  main.innerHTML = `<div class="portal-layout"><aside class="portal-sidebar" aria-label="Owner portal">
+    <div class="portal-brand"><img src="/assets/peak-logo.png" alt="Peak Properties"><span>Owner portal</span></div>
+    <div class="portal-contact"><span class="owner-avatar" aria-hidden="true">${escape((profile.firstname?.[0] || profile.email[0]).toUpperCase())}${escape(profile.lastname?.[0] || '')}</span><strong>${escape(profile.name || 'Welcome, owner')}</strong><span>${escape(profile.email)}</span>${profile.phone ? `<span>${escape(profile.phone)}</span>` : ''}<small>Verified email</small></div>
+    <nav aria-label="Your account"><button type="button" data-action="profile" ${section === 'profile' ? 'aria-current="page"' : ''}>${icon('info', 20)} My Profile</button><button type="button" data-action="properties" ${section === 'properties' ? 'aria-current="page"' : ''}>${icon('home', 20)} My Properties</button></nav>
+    <div class="portal-sidebar-bottom"><p>Here for you and your home.</p><a href="/help">Contact &amp; help</a><button type="button" class="text-button" data-action="portal-exit">Sign out</button></div>
+  </aside></div>`;
+  main.querySelector('.portal-layout').append(content);
+}
+
+function renderProfile(focus = true) {
+  mode = 'profile';
+  const profile = profiles.find(p => p.id === profileId) || profiles[0];
+  main.innerHTML = `<article class="portal-page"><p class="eyebrow">YOUR ACCOUNT</p><h1 tabindex="-1">My Profile</h1><p class="lead">Keep your contact details up to date with Peak Properties.</p>
+    <form id="profile-form" class="profile-card">
+    ${profiles.length > 1 ? `<label>Contact profile<select id="profile-select">${profiles.map(p => `<option value="${escape(p.id)}" ${p.id === profile.id ? 'selected' : ''}>${escape(p.name || p.email)}</option>`).join('')}</select></label>` : ''}
+    <h2>Personal information</h2><p class="profile-note">These details are saved to your Aptly contact.</p><div class="profile-fields">
+    <label>First name<input name="firstname" autocomplete="given-name" required maxlength="100" value="${escape(profile.firstname)}"></label><label>Last name<input name="lastname" autocomplete="family-name" required maxlength="100" value="${escape(profile.lastname)}"></label>
+    <label>Email address<input type="email" value="${escape(profile.email)}" readonly aria-describedby="email-note"><small id="email-note">Verified. Contact Peak Properties to change this address.</small></label><label>Primary phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" value="${escape(profile.phone)}"></label></div>
+    <p class="form-status" role="status" tabindex="-1"></p><button class="button primary" type="submit">Save profile</button></form></article>`;
+  portalShell('profile');
+  if (focus) focusTitle();
+}
+
+async function renderProperties(focus = true) {
+  const result = await api('properties');
+  managed = result.properties;
+  mode = 'properties';
+  main.innerHTML = `<article class="portal-page"><p class="eyebrow">YOUR PORTFOLIO</p><h1 tabindex="-1">My Properties</h1><p class="lead">Your homes, all in one place. Review managed properties and complete your onboarding.</p>
+    <section class="property-section"><div class="section-heading"><h2>Managed properties</h2><span>${managed.length}</span></div>
+    ${managed.length ? `<div class="managed-grid">${managed.map(p => `<article class="managed-card"><div class="property-card-icon">${icon('home', 26)}</div><span class="property-status">${escape(p.status)}</span><h3>${escape(p.address)}</h3><p>${[p.beds !== null ? escape(p.beds) + ' beds' : '', p.baths !== null ? escape(p.baths) + ' baths' : ''].filter(Boolean).join(' · ') || 'Managed by Peak Properties'}</p></article>`).join('')}</div>` : '<div class="portal-empty"><h3>No managed properties linked yet</h3><p>Your properties appear here when Peak Properties links your contact as an owner. You can still complete onboarding below.</p></div>'}</section>
+    <section class="property-section"><div class="section-heading"><h2>Onboarding</h2><span>${cases.length}</span></div><ul class="case-list">${cases.map(c => `<li><button type="button" class="case-item" data-action="open-case" data-case="${escape(c.id)}"><span><strong>${escape(c.address || 'New property onboarding')}</strong><small>${statusLabels[c.status] || escape(c.status)}</small></span><span>View</span></button></li>`).join('')}</ul>${!cases.length ? '<div class="portal-empty"><p>No active onboarding requests. Contact Peak Properties if you expected to see one.</p></div>' : ''}</section><p class="form-status" role="alert" tabindex="-1"></p></article>`;
+  portalShell();
+  if (focus) focusTitle();
+}
+
 async function showCases(next, focus = true) {
+  await loadProfiles();
   cases = next;
-  if (cases.length === 1) {
-    await openCase(cases[0].id);
-  } else if (cases.length) {
-    route('/onboarding');
-    renderChooser(focus);
-  } else {
+  if (!cases.length) {
     let result = await api('owner-intake');
     if (result.intake.status === 'available') result = await api('owner-intake/start', {});
-    if (result.intake.status === 'case') return openCase(result.intake.caseId);
-    renderOwnerIntake(result.intake, focus);
+    if (result.intake.status === 'case') cases = (await api('cases')).cases;
   }
+  await renderProperties(focus);
 }
 
 function renderOwnerIntake(intake, focus = true) {
@@ -521,6 +571,7 @@ function renderWizard(focus = false) {
       </div>
     </div>`;
   }
+  portalShell();
   if (focus) focusTitle();
 }
 
@@ -602,6 +653,16 @@ async function upload(key, file) {
 
 main.addEventListener('submit', event => {
   event.preventDefault();
+  if (event.target.id === 'profile-form') {
+    const values = Object.fromEntries(new FormData(event.target));
+    run(async () => {
+      const result = await api('profile/save', { ...values, id: profileId });
+      profiles = profiles.map(p => p.id === result.profile.id ? result.profile : p);
+      renderProfile(false);
+      status('Profile saved.', 'info', true);
+    });
+    return;
+  }
   if (event.target.id === 'access-form') {
     const formData = new FormData(event.target);
     run(async () => {
@@ -733,7 +794,18 @@ main.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || busy) return;
   const { action, key } = button.dataset;
-  if (action === 'auth-back' || action === 'register') {
+  if (action === 'profile' || action === 'properties' || action === 'portal-exit') {
+    run(async () => {
+      if (mode === 'profile' && document.querySelector('#profile-form')?.dataset.dirty === 'true') {
+        if (!window.confirm('Leave without saving your profile changes?')) return;
+      }
+      if (mode === 'wizard' && dirty && !state.receipt) await save(step);
+      if (action === 'portal-exit') { await api('auth/exit', {}); exitScreen('You are signed out.', false); return; }
+      route('/onboarding');
+      if (action === 'profile') { await loadProfiles(); renderProfile(); }
+      else { cases = (await api('cases')).cases; await renderProperties(); }
+    });
+  } else if (action === 'auth-back' || action === 'register') {
     stage = 0;
     registering = action === 'register';
     challenge = undefined;
@@ -815,3 +887,15 @@ if (path === '/' || path === '/onboarding' || path === '/register') {
 } else {
   renderInfo(path);
 }
+
+main.addEventListener('input', event => {
+  if (event.target.closest('#profile-form') && event.target.id !== 'profile-select') event.target.closest('form').dataset.dirty = 'true';
+});
+main.addEventListener('change', event => {
+  if (event.target.id === 'profile-select') {
+    const form = event.target.closest('form');
+    if (form.dataset.dirty === 'true' && !window.confirm('Leave without saving your profile changes?')) { event.target.value = profileId; return; }
+    profileId = event.target.value;
+    renderProfile(false);
+  }
+});
