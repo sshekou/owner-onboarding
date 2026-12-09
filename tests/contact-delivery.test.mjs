@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deliver } from '../functions/_lib/contact-auth.js';
 
-test('unknown sign-in does not claim delivery or create a contact; registration creates then requests a code', async () => {
+test('unknown email creates a contact and requests a code; a repeat reuses the contact', async () => {
   const original = globalThis.fetch;
   const calls = [];
   let created = false;
@@ -23,12 +23,14 @@ test('unknown sign-in does not claim delivery or create a contact; registration 
   try {
     const env = { APTLY_API_KEY: 'test', DB };
     await deliver(env, 'challenge', 'owner@example.invalid', null);
-    assert.equal(calls.length, 1);
-    assert.equal(saved, false);
+    assert.equal(created, true);
+    assert.equal(saved, true);
+    assert.ok(calls.at(-1).endsWith('/verify-email'));
     await deliver(env, 'challenge', 'owner@example.invalid', { firstname: 'Test', lastname: 'Owner' });
     assert.equal(created, true);
     assert.equal(saved, true);
     assert.ok(calls.at(-1).endsWith('/verify-email'));
+    assert.equal(calls.filter(url => url.endsWith('/api/contacts')).length, 1);
   } finally { globalThis.fetch = original; }
 });
 

@@ -106,10 +106,10 @@ function exitScreen(note, keepEdits = true) {
 }
 
 function accessDescription() {
-  if (stage === 1) return 'If this email is registered, enter the six-digit code sent to it. New owners must register first.';
+  if (stage === 1) return 'Enter the six-digit code sent to your email. It expires in ten minutes.';
   return registering
     ? 'Enter your name and the email address you want to use with Peak Properties.'
-    : 'Already registered? Enter the email address Peak Properties has for you. First time here? Choose Register as an owner below.';
+    : 'Enter your email to get started. If you are new to Peak Properties, we will create your owner contact, verify your email, and collect your onboarding details.';
 }
 
 function renderAuth(focus = false) {
@@ -150,7 +150,7 @@ function renderAuth(focus = false) {
             </div>` :
           `<div class="field"><label for="access-code">Verification code</label>
             <input class="control" id="access-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
-            <div class="hint">For a registered email, a code has been requested for ${escape(email)}. Codes expire in ten minutes. Check spam, or choose Register as an owner if this is your first visit.</div>
+            <div class="hint">A code has been requested for ${escape(email)}. It expires in ten minutes. Check your spam folder if you do not see it.</div>
           </div>
           <div class="form-buttons">
             <button class="button primary" type="submit">Verify and continue ${icon('arrow')}</button>
@@ -249,7 +249,9 @@ async function showCases(next, focus = true) {
     route('/onboarding');
     renderChooser(focus);
   } else {
-    const result = await api('owner-intake');
+    let result = await api('owner-intake');
+    if (result.intake.status === 'available') result = await api('owner-intake/start', {});
+    if (result.intake.status === 'case') return openCase(result.intake.caseId);
     renderOwnerIntake(result.intake, focus);
   }
 }
@@ -752,7 +754,8 @@ main.addEventListener('click', event => {
   } else if (action === 'start-owner-intake') {
     run(async () => {
       const result = await api('owner-intake/start', {});
-      renderOwnerIntake(result.intake);
+      if (result.intake.status === 'case') await openCase(result.intake.caseId);
+      else renderOwnerIntake(result.intake);
     });
   } else if (action === 'correction') {
     answers[key] = answers[key] === 'Yes' ? '' : 'Yes';

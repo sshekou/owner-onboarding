@@ -13,9 +13,11 @@ browser code, Git, or command-line arguments.
 
 Peak's existing **Owner / Property Onboarding** board is `kxntc7pGLhv43drMA`.
 The portal uses its Primary Owner, Owners, and Co-Owner(s) contact links for access.
-Related Contacts alone do not grant access. Staff must link the verified owner
-contact to the card before it appears. Registration creates a contact, not a new
-onboarding card, to avoid duplicate workflows and welcome automations.
+Related Contacts alone do not grant access. Entering an email now looks up the
+contact and creates an Owner contact if missing, then requests a verification code.
+After verification, a contact without linked onboarding gets one combined card in
+Collecting Info, linked to that verified contact as Primary Owner. Existing cases
+are reused. Ambiguous multi-contact or closed workflows require staff assistance.
 
 - `New Asset` and `Collecting Info`: the owner can complete the form.
 - `Info Received`: submission receipt; further editing is disabled.
@@ -74,16 +76,9 @@ Tests cover credential/session isolation, owner authorization, address mapping,
 workflow stages, and preservation/escaping of submission notes. Live checks are
 read-only; no real owner submission or verification email is sent by the tests.
 
-## ChatGPT Sites demo deployment
+## Current onboarding flow
 
-The portal is published privately at https://peak-owner-onboarding.sshekou.chatgpt.site.
-The Sites source checkout is the sibling `peak-owner-onboarding-site` directory,
-with its own hosted source repository and `.openai/hosting.json`. It bundles these
-Pages route handlers into a Worker, embeds an allowlist of browser assets, and
-uses Sites-managed D1 migrations and a server-only Aptly secret. The original
-Cloudflare Pages workflow in this repository remains available.
-
-The Sites deployment is owner-private, not an externally accessible owner portal.
-Use **Register as an owner** the first time an email is used in Peak's account.
-Sign-in alone does not create a missing contact. Email-service failures now return
-an actionable error instead of silently leaving the owner on the code screen.
+Email → find or create contact → email code → verify → reuse or create a linked
+onboarding card → complete the six-step wizard. No separate registration step is
+required. A newly created card sets Do not send onboarding emails to true to avoid
+duplicate board welcome emails; the portal requests its own verification code.

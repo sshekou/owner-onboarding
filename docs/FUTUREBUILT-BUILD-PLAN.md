@@ -1,5 +1,13 @@
 # Build an Aptly owner onboarding portal
 
+> **Current behavior update:** The entry flow now automatically creates a missing
+> Owner contact from the entered email, then requests the email code. Once verified,
+> a contact with no linked workflow gets a combined onboarding card and proceeds
+> directly to the six-step form. Existing contacts/cards are reused. A separate
+> registration choice and staff-created card are no longer prerequisites. The
+> historical snapshot below documents the earlier version; use the current source
+> and the updated implementation specification at the end for new builds.
+
 FutureBuilt workshop • December 8, 2026
 
 This is a reusable implementation brief for Claude, Codex, or another AI coding assistant. It explains the Peak Properties implementation, the decisions required for another account, and how to verify the result. It contains configuration identifiers, never credentials.
@@ -194,7 +202,7 @@ Required behavior includes owner-detail acknowledgement; required property addre
 
 Implement separate sign-in and registration actions. Registration requires first/last name and email. Normalize the email, look up exact contact-email matches, create a contact only in the registration path when no match exists, and requery after creation. Reuse existing contacts without renaming them during registration.
 
-Create an opaque challenge in D1 and return the same public response regardless of whether a contact exists. In the original reference snapshot the email request runs in background work. The subsequent delivery fix awaits that request and returns an actionable error if the service fails or omits a request ID. Store the returned Aptly request ID and matching contact IDs server-side; do not silently swallow delivery errors.
+Create an opaque challenge in D1 and return the same public response regardless of whether a contact exists. Initiate the email request in background work and store the returned Aptly request ID and matching contact IDs server-side.
 
 On code submission, validate six digits, challenge expiry, rate limits, and attempt count. Ask Aptly to confirm the request. Intersect the contact IDs returned by Aptly with those bound to the challenge and those still matching the email now. Issue a session only when the intersection is nonempty. Consume the challenge.
 
@@ -282,16 +290,32 @@ For the workshop, arrange an approved inbox and test contact/card in advance. Li
 >
 > Run the acceptance checks, distinguish mocked/read-only checks from real delivery/submission tests, and leave a reproducible README, mapping sheet, setup instructions, and test report. Report the preview URL, branch/commit, live-test results, and any remaining launch requirements. Do not claim production readiness based only on a local preview.
 
-## Update: ChatGPT Sites demo hosting
+## Current implementation specification: automatic onboarding
 
-The demo was subsequently deployed to https://peak-owner-onboarding.sshekou.chatgpt.site
-with owner-private access. Its separate source checkout bundles the same route handlers
-as a Worker ES module and uses Sites-managed D1 (`DB`) with ordered SQL migrations.
-The Aptly key is a hosted secret provisioned from Doppler. Do not create migration-owned
-tables during request handling. No Vercel migration was made.
+Implement this behavior in place of the historical sign-in/registration split above:
 
-An actual missing-code report was traced to an unknown email using **Sign in**,
-which intentionally does not create contacts. The copy now explains registration;
-email-service failures are awaited and surfaced. Registration and service-error
-regression tests were added. Actual mailbox delivery still requires an authorized
-registration/email test; deployment success alone does not prove inbox delivery.
+1. Accept email on the single entry screen. Normalize and look up exact contact
+   matches in the selected Aptly account. If no match exists, create an Owner contact
+   with that email (and supplied name, if available), then requery to confirm it.
+2. Request the verification code for both new and existing contacts. Await delivery
+   initiation and return a retryable error on failure; do not reveal account existence.
+3. Verify the code using the same bound-contact and current-email checks. No card
+   or property access is granted before verification.
+4. Load existing authorized cases. If none exist and exactly one verified contact
+   has no linked workflow, create one combined card: Primary Owner = verified
+   contact; New or Existing Owner = New Owner; Stage = Collecting Info; Form
+   Complete = No; Do not send onboarding emails = true. The last flag avoids a
+   duplicate welcome-email automation, not the requested OTP.
+5. Track creation in the owner_intakes table; use an atomic claim and recover a
+   matching portal-created card after an interrupted response. Reuse that card on
+   refresh/retry. Do not attach the contact to unrelated existing properties.
+6. Open the full wizard immediately and collect the owner's name, contact/property
+   details, and documents there. Keep the established submission mapping.
+7. Ask the builder to confirm contact auto-creation, new-card field mappings, the
+   initial stage, and automation-suppression field. Default to this automatic flow
+   when reproducing the current portal. Retain staff assistance for ambiguous
+   multiple contacts or already-linked closed workflows.
+
+Regression checks must cover missing-contact creation, existing-contact reuse,
+verified-contact-only card linking, repeat-start card reuse, and ambiguous identity
+rejection. Real email acceptance is not proof of inbox delivery; verify with the user.

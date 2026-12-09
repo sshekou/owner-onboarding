@@ -31,11 +31,11 @@ function ownerDetails(input) {
 export async function deliver(env, challenge, email, registration) {
   try {
     let ids = matchingContactIds(await contactsByEmail(env, email), email);
-    if (!ids.length && registration) {
+    if (!ids.length) {
       await saveContact(env, { ...registration, email, contactType: 'Owner' });
       ids = matchingContactIds(await contactsByEmail(env, email), email);
     }
-    if (!ids.length) return;
+    if (!ids.length) throw new AptlyError(502, 'contact creation could not be verified');
 
     const sent = await startEmailVerification(env, email, {
       emailSubject: 'Your Peak Properties owner portal code',
@@ -68,10 +68,10 @@ export async function startContactAuth({ request, env }, register = false) {
   const emailHash = await sha256(email);
   const addressHash = await sha256(address);
   await checkSendLimits(env, addressHash, emailHash);
-  if (register) {
-    if (!(await allow(env, 'register-ip:' + addressHash, 3, minutes(15))) ||
-        !(await allow(env, 'register-email:' + emailHash, 1, minutes(15)))) throw tooMany(900);
-  } else if (!(await allow(env, 'start-gap:' + emailHash, 1, minutes(1)))) throw tooMany(60);
+  // Either entry point can create a contact. Apply the same limits to both.
+  if (!(await allow(env, 'register-ip:' + addressHash, 3, minutes(15))) ||
+      !(await allow(env, 'register-email:' + emailHash, 1, minutes(15)))) throw tooMany(900);
+
 
   const challenge = randomId();
   await createChallenge(env, challenge, email, Date.now() + minutes(10));
