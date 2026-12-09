@@ -73,3 +73,17 @@ node --experimental-default-type=module --test tests/*.test.mjs
 Tests cover credential/session isolation, owner authorization, address mapping,
 workflow stages, and preservation/escaping of submission notes. Live checks are
 read-only; no real owner submission or verification email is sent by the tests.
+
+## ChatGPT Sites demo deployment
+
+The portal is published privately at https://peak-owner-onboarding.sshekou.chatgpt.site.
+The Sites source checkout is the sibling `peak-owner-onboarding-site` directory,
+with its own hosted source repository and `.openai/hosting.json`. It bundles these
+Pages route handlers into a Worker, embeds an allowlist of browser assets, and
+uses Sites-managed D1 migrations and a server-only Aptly secret. The original
+Cloudflare Pages workflow in this repository remains available.
+
+The Sites deployment is owner-private, not an externally accessible owner portal.
+Use **Register as an owner** the first time an email is used in Peak's account.
+Sign-in alone does not create a missing contact. Email-service failures now return
+an actionable error instead of silently leaving the owner on the code screen.

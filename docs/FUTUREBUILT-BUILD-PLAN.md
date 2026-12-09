@@ -194,7 +194,7 @@ Required behavior includes owner-detail acknowledgement; required property addre
 
 Implement separate sign-in and registration actions. Registration requires first/last name and email. Normalize the email, look up exact contact-email matches, create a contact only in the registration path when no match exists, and requery after creation. Reuse existing contacts without renaming them during registration.
 
-Create an opaque challenge in D1 and return the same public response regardless of whether a contact exists. Initiate the email request in background work and store the returned Aptly request ID and matching contact IDs server-side.
+Create an opaque challenge in D1 and return the same public response regardless of whether a contact exists. In the original reference snapshot the email request runs in background work. The subsequent delivery fix awaits that request and returns an actionable error if the service fails or omits a request ID. Store the returned Aptly request ID and matching contact IDs server-side; do not silently swallow delivery errors.
 
 On code submission, validate six digits, challenge expiry, rate limits, and attempt count. Ask Aptly to confirm the request. Intersect the contact IDs returned by Aptly with those bound to the challenge and those still matching the email now. Issue a session only when the intersection is nonempty. Consume the challenge.
 
@@ -281,3 +281,17 @@ For the workshop, arrange an approved inbox and test contact/card in advance. Li
 > Replace account-specific identifiers and branding everywhere, including the preview script and session namespace. Do not infer access from an address, create boards, alter workflow semantics, or send live test emails without the relevant user authorization. If I choose a different board shape or authentication method, identify and implement the required adaptation explicitly.
 >
 > Run the acceptance checks, distinguish mocked/read-only checks from real delivery/submission tests, and leave a reproducible README, mapping sheet, setup instructions, and test report. Report the preview URL, branch/commit, live-test results, and any remaining launch requirements. Do not claim production readiness based only on a local preview.
+
+## Update: ChatGPT Sites demo hosting
+
+The demo was subsequently deployed to https://peak-owner-onboarding.sshekou.chatgpt.site
+with owner-private access. Its separate source checkout bundles the same route handlers
+as a Worker ES module and uses Sites-managed D1 (`DB`) with ordered SQL migrations.
+The Aptly key is a hosted secret provisioned from Doppler. Do not create migration-owned
+tables during request handling. No Vercel migration was made.
+
+An actual missing-code report was traced to an unknown email using **Sign in**,
+which intentionally does not create contacts. The copy now explains registration;
+email-service failures are awaited and surfaced. Registration and service-error
+regression tests were added. Actual mailbox delivery still requires an authorized
+registration/email test; deployment success alone does not prove inbox delivery.

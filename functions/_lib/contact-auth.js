@@ -27,8 +27,8 @@ function ownerDetails(input) {
   return { firstname, lastname };
 }
 
-/** Sends or initiates registration after returning an identical response for every syntactically valid address. */
-async function deliver(env, challenge, email, registration) {
+/** Sends or initiates registration before returning an identical response for every syntactically valid address. */
+export async function deliver(env, challenge, email, registration) {
   try {
     let ids = matchingContactIds(await contactsByEmail(env, email), email);
     if (!ids.length && registration) {
@@ -42,10 +42,12 @@ async function deliver(env, challenge, email, registration) {
       ...(env.PORTAL_REPLY_TO ? { replyTo: env.PORTAL_REPLY_TO } : {}),
     });
     const requestId = sent?.requestId ?? sent?.data?.requestId;
-    if (requestId) await fillChallenge(env, challenge, requestId, ids);
+    if (!requestId) throw new AptlyError(502, 'missing verification request ID');
+    await fillChallenge(env, challenge, requestId, ids);
   } catch (error) {
     console.error('portal error', registration ? 'OwnerRegistrationFailed' : 'SendCodeFailed',
       error instanceof AptlyError ? error.status : error?.name, error?.label ?? '');
+    throw new HttpError(502, 'We could not request a verification email. Please try again shortly.');
   }
 }
 
@@ -54,7 +56,7 @@ async function checkSendLimits(env, addressHash, emailHash) {
       !(await allow(env, 'start-email:' + emailHash, 3, requestLifetime))) throw tooMany(900);
 }
 
-export async function startContactAuth({ request, env, waitUntil }, register = false) {
+export async function startContactAuth({ request, env }, register = false) {
   apiToken(env);
   const body = await readJson(request, 4000);
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
@@ -73,12 +75,12 @@ export async function startContactAuth({ request, env, waitUntil }, register = f
 
   const challenge = randomId();
   await createChallenge(env, challenge, email, Date.now() + minutes(10));
-  waitUntil(deliver(env, challenge, email, registration));
+  await deliver(env, challenge, email, registration);
   return json({ challenge });
 }
 
 /** A resend carries forward the existing challenge’s address and security check. */
-export async function resendContactAuth({ request, env, waitUntil }) {
+export async function resendContactAuth({ request, env }) {
   apiToken(env);
   const { challenge: previousId } = await readJson(request, 4000);
   const restart = new HttpError(403, 'Start a new verification to receive another code.');
@@ -97,6 +99,6 @@ export async function resendContactAuth({ request, env, waitUntil }) {
 
   const challenge = randomId();
   if (!(await replaceChallenge(env, previousId, challenge, now, now + minutes(10), since))) throw restart;
-  waitUntil(deliver(env, challenge, previous.email, null));
+  await deliver(env, challenge, previous.email, null);
   return json({ challenge });
 }

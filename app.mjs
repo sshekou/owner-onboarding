@@ -106,10 +106,10 @@ function exitScreen(note, keepEdits = true) {
 }
 
 function accessDescription() {
-  if (stage === 1) return 'Enter the six-digit code from your email. It expires in ten minutes.';
+  if (stage === 1) return 'If this email is registered, enter the six-digit code sent to it. New owners must register first.';
   return registering
     ? 'Enter your name and the email address you want to use with Peak Properties.'
-    : 'Enter the email address Peak Properties has for you. We will email you a verification code.';
+    : 'Already registered? Enter the email address Peak Properties has for you. First time here? Choose Register as an owner below.';
 }
 
 function renderAuth(focus = false) {
@@ -150,7 +150,7 @@ function renderAuth(focus = false) {
             </div>` :
           `<div class="field"><label for="access-code">Verification code</label>
             <input class="control" id="access-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
-            <div class="hint">If the request went through, a code is on its way to ${escape(email)}. Check your spam folder if you do not see it.</div>
+            <div class="hint">For a registered email, a code has been requested for ${escape(email)}. Codes expire in ten minutes. Check spam, or choose Register as an owner if this is your first visit.</div>
           </div>
           <div class="form-buttons">
             <button class="button primary" type="submit">Verify and continue ${icon('arrow')}</button>
